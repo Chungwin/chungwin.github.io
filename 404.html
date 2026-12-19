@@ -1,23 +1,44 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found · Chung Huynh</title><link rel="icon" href="/favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&amp;family=IBM+Plex+Sans:wght@400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chung Huynh · Being improved</title>
+<meta name="description" content="This site is being improved. A new version is on its way.">
+<link rel="icon" href="/favicon.ico">
 <style>
-.v{font-weight:500;color:#ECEEEF}
-@media (max-width:600px){h1{font-size:38px!important}}
-body{margin:0;background:#0B0F12}
-a{color:#ECEEEF;text-decoration:none}a:hover{color:#CFA451}
-.ph{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#CFA451;border:1px dashed #4A5761;border-radius:4px;padding:1px 6px;white-space:nowrap}
-.card:hover{border-color:#4A5761}
+  :root { --bg: #f7f5f0; --fg: #1d1c1a; --muted: #6b675f; --line: #dcd7cc; --accent: #a8823a; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151412; --fg: #ece8df; --muted: #9b968b; --line: #34312c; --accent: #c9a25a; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    padding: 2rem 1.5rem; line-height: 1.6;
+  }
+  main { max-width: 34rem; width: 100%; }
+  .name {
+    font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); margin-bottom: 2rem;
+  }
+  .name span { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); margin-right: 0.6rem; vertical-align: 0.05rem; }
+  h1 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-weight: 500; font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.2; margin-bottom: 1rem;
+  }
+  p.lead { font-size: 1.1rem; color: var(--fg); }
+  p.small { margin-top: 3rem; font-size: 0.78rem; color: var(--muted); }
 </style>
-</head><body>
-<div style="background:#0B0F12;color:#ECEEEF;font-family:'IBM Plex Sans',sans-serif;min-height:100vh"><div style="max-width:1120px;margin:0 auto;padding:0 32px 64px"><header style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid #242C32">
-<a href="/" style="font-family:'Source Serif 4',Georgia,serif;font-size:22px">Chung Huynh</a>
-<nav style="display:flex;flex-wrap:wrap;gap:24px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase">
-<a href="/#desk" style="color:#BFC7CB">Desk</a><a href="/#experts" style="color:#BFC7CB">Experts</a><a href="/#writing" style="color:#BFC7CB">Writing</a><a href="/#about" style="color:#BFC7CB">About</a>
-</nav>
-</header>
-<div style="padding:96px 0"><h1 style="font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:44px;margin:0 0 16px">This page isn't here.</h1><p style="color:#8A969C;font-size:17px;margin:0 0 28px">The site was rebuilt in December 2026, and many older pages are gone.</p><a href="/" style="background:#CFA451;color:#0B0F12;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:14px 20px;border-radius:4px">Go to the homepage →</a></div>
-<footer style="margin-top:56px;padding-top:20px;border-top:1px solid #242C32;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:13px;color:#8A969C">
-<span><a href="https://github.com/Chungwin" style="color:#8A969C">GitHub</a></span>
-<span style="max-width:520px">Educational research, not personal financial advice. Small mining companies can lose most of their value.</span>
-</footer></div></div></body></html>
+</head>
+<body>
+<main>
+  <div class="name"><span aria-hidden="true"></span>Chung Huynh</div>
+  <h1>We're improving this site.</h1>
+  <p class="lead">A new version is on its way. Thanks for your patience.</p>
+  <p class="small">Educational research, never personal financial advice.</p>
+</main>
+</body>
+</html>
