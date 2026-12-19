@@ -6,152 +6,200 @@
 <title>Chung Huynh · Independent research on scarce-inputs miners</title>
 <meta name="description" content="Independent research on the small gold, silver, copper and critical-minerals miners behind scarce inputs. Educational research, not personal financial advice.">
 <link rel="icon" href="/favicon.ico">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&amp;family=IBM+Plex+Sans:wght@400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-.v{font-weight:500;color:#ECEEEF}
-@media (max-width:600px){h1{font-size:38px!important}}
-body{margin:0;background:#0B0F12}
-a{color:#ECEEEF;text-decoration:none}a:hover{color:#CFA451}
-.ph{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#CFA451;border:1px dashed #4A5761;border-radius:4px;padding:1px 6px;white-space:nowrap}
-.card:hover{border-color:#4A5761}
+:root{--bg:#0A0D10;--panel:#11161A;--panel2:#161C21;--line:#222A30;--line2:#334049;--ink:#ECEEEF;--ink2:#BFC7CB;--mute:#8C989E;--gold:#CFA451;--teal:#4FB3A3;--violet:#A99BF0;--red:#E58A70;--serif:"Source Serif 4","Iowan Old Style",Georgia,serif;--sans:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.k{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+header.top{position:sticky;top:0;z-index:5;background:rgba(10,13,16,.92);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;height:64px}
+.brand{font-family:var(--serif);font-size:21px;display:flex;align-items:center;gap:10px}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--gold)}
+nav{display:flex;gap:28px}nav a{color:var(--ink2);padding:12px 0}nav a:hover{color:var(--gold)}
+.hero{position:relative;border-bottom:1px solid var(--line);overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.35;-webkit-mask-image:radial-gradient(ellipse at 20% 0%,#000 0%,transparent 65%);mask-image:radial-gradient(ellipse at 20% 0%,#000 0%,transparent 65%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:56px;padding-top:72px;padding-bottom:72px;align-items:start}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--ink2);border:1px solid var(--line2);border-radius:99px;padding:7px 14px;margin:0 0 28px;background:var(--panel)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--teal)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.2vw,64px);line-height:1.04;letter-spacing:-.015em;margin:0 0 24px}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{font-family:var(--serif);font-size:22px;line-height:1.35;margin:0 0 14px}
+.lede{color:var(--mute);font-size:16.5px;line-height:1.65;max-width:540px;margin:0 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding:15px 22px;border-radius:6px;border:1px solid var(--line2);transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--gold)}.btn.pri{background:var(--gold);border-color:var(--gold);color:#0A0D10;font-weight:500}.btn.pri:hover{background:#DDB566}
+.today{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04);overflow:hidden}
+.today-h{display:flex;justify-content:space-between;gap:12px;padding:16px 24px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.today-h .l{color:var(--gold);display:flex;align-items:center;gap:8px}.today-h .l i{width:6px;height:6px;border-radius:50%;background:var(--gold)}.today-h .r{color:var(--mute)}
+.blk{padding:22px 24px;border-bottom:1px solid var(--line)}.blk:last-child{border-bottom:0}
+.blk-t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}.blk-t h2{font-family:var(--serif);font-weight:400;font-size:19px;margin:0}.blk-t span{color:var(--mute);font-size:11px}
+.temp{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center}
+.gwrap{position:relative}.gauge{display:block;width:100%}
+.gnum{position:absolute;left:0;right:0;bottom:-34px;text-align:center}
+.gscale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.temp p.lvl{font-family:var(--serif);font-size:34px;line-height:1;margin:0 0 10px;color:var(--gold)}.lvl small{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.08em;margin-left:8px}
+.temp p{margin:0 0 12px;color:var(--ink2);font-size:14px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--ink2);display:inline-flex;align-items:center;gap:6px}.chip i{width:6px;height:6px;border-radius:50%;background:var(--teal)}.chip.off{color:var(--mute)}.chip.off i{background:var(--red)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 12px 10px;min-width:0}
+.tile-h{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink2)}.tile-h i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px}.unit{font-family:var(--mono);font-size:10px;color:var(--mute)}
+.tile-p{font-family:var(--serif);font-size:25px;line-height:1.2;margin-top:4px}
+.spark{display:block;width:100%;height:44px;margin:6px 0}
+.tile-f{display:flex;flex-direction:column;gap:1px;font-size:11.5px;color:var(--mute)}.up{color:var(--teal)}.dn{color:var(--red)}
+.src{font-size:10px;color:var(--mute);margin-top:6px;opacity:.9}
+.next{list-style:none;margin:0;padding:0;display:grid;gap:10px}.next li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;font-size:14px;color:var(--ink2)}.next time{font-family:var(--mono);font-size:12px;color:var(--gold);padding-top:2px}.next small{color:var(--mute);font-size:13px}
+section.sec{padding:80px 0 0}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.sec-h .k{color:var(--gold);display:block;margin-bottom:10px}.sec-h h2{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.1;letter-spacing:-.01em;margin:0}.sec-h p{margin:0;color:var(--mute);max-width:440px;font-size:15px}
+.key{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0 0 20px;font-size:14px;color:var(--ink2)}.key i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:8px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;min-height:186px;box-shadow:inset 0 1px 0 rgba(255,255,255,.03);transition:border-color .15s,transform .15s}
+a.card:hover{border-color:var(--line2);transform:translateY(-2px)}
+.card-t{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--line2)}
+.g-m .ico,.g-m .lab{color:var(--gold)}.g-c .ico,.g-c .lab{color:var(--teal)}.g-i .ico,.g-i .lab{color:var(--violet)}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);border:1px solid var(--line2);border-radius:99px;padding:3px 9px}.tag.soon{color:var(--mute)}
+.lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.card h3{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.2;margin:4px 0 8px}.card p{margin:0;color:var(--mute);font-size:14px;line-height:1.5}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.03);overflow:hidden;display:flex;flex-direction:column}
+.zkey,.note{margin-top:auto}
+.box-h{padding:22px 26px 18px;border-bottom:1px solid var(--line);background:var(--panel2)}.box-h .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.box-h h2{font-family:var(--serif);font-weight:400;font-size:25px;margin:0}.box-h .k{color:var(--mute);font-size:11px}.box-h p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.plan,.ex{padding:20px 26px;border-bottom:1px solid var(--line)}.plan:last-of-type,.ex:last-of-type{border-bottom:0}
+.plan-h,.ex-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.plan-n,.ex-n{display:block;font-size:16.5px;font-weight:500}.plan-t,.ex-w{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.plan-p,.ex-r{text-align:right;white-space:nowrap}.plan-p b,.ex-r b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;line-height:1}.plan-p span,.ex-r span{font-size:11.5px;color:var(--mute)}
+.zbar{position:relative;display:flex;height:10px;border-radius:5px;gap:2px}.zbar span{height:100%}.zc{background:var(--teal);border-radius:5px 0 0 5px}.zf{background:var(--gold)}.zw{background:#2C363D;border-radius:0 5px 5px 0}
+.zbar i{position:absolute;top:-5px;width:4px;height:20px;margin-left:-2px;background:var(--ink);border-radius:2px;box-shadow:0 0 0 3px var(--panel)}
+.zlab{position:relative;height:18px;margin-top:6px;font-family:var(--mono);font-size:11px;color:var(--mute)}.zlab span{position:absolute;transform:translateX(-50%)}
+.plan-z{margin-top:6px}.pill{display:inline-block;font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid}.z-c{color:var(--teal);border-color:rgba(79,179,163,.45)}.z-f{color:var(--gold);border-color:rgba(207,164,81,.45)}.z-w{color:var(--ink2);border-color:var(--line2)}
+.zkey{display:flex;flex-wrap:wrap;gap:6px 18px;padding:14px 26px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}.zkey i,.ex-c i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.exbar{display:flex;gap:2px;height:8px;border-radius:4px;overflow:hidden;background:#2C363D}
+.ex-c{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:12px;color:var(--mute)}
+.note{padding:14px 26px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+.runs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));position:relative}
+.runs:before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:var(--line2)}
+.runs li{position:relative;padding:26px 12px 0 0}.runs li:before{content:"";position:absolute;top:0;left:0;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.runs time{display:block;font-family:var(--mono);font-size:13px;color:var(--gold)}.runs span{font-size:14px;color:var(--ink2);line-height:1.35;display:block;margin-top:2px}
+.also{display:flex;flex-wrap:wrap;gap:10px 32px;margin-top:28px;font-size:14px;color:var(--ink2)}.also b{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--gold);margin-right:8px}
+.principle{margin:28px 0 0;padding:20px 24px;border-left:2px solid var(--gold);background:var(--panel);border-radius:0 10px 10px 0;font-family:var(--serif);font-size:19px;line-height:1.5;max-width:820px}
+.posts a{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}.posts a:hover h3{color:var(--gold)}
+.posts time{font-family:var(--mono);font-size:12px;color:var(--mute)}.posts h3{font-family:var(--serif);font-weight:400;font-size:21px;margin:0 0 2px}.posts p{margin:0;color:var(--mute);font-size:14px}.posts .arr{color:var(--mute)}
+.about p{color:var(--ink2);margin:0 0 16px}.quote{padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+footer{margin-top:88px;border-top:1px solid var(--line)}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:40px;font-size:13px;color:var(--mute)}footer a:hover{color:var(--gold)}
+@media(max-width:1020px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:48px;padding-bottom:48px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.runs{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:28px}.runs:before{display:none}}
+@media(max-width:620px){.wrap{padding:0 20px}nav{gap:16px}nav a:nth-child(2){display:none}.temp{grid-template-columns:minmax(0,1fr)}.gwrap{max-width:220px;margin:0 auto}.tiles{grid-template-columns:minmax(0,1fr)}.tile{display:grid;grid-template-columns:minmax(0,1fr) 110px;column-gap:12px}.tile-h,.tile-f,.src{grid-column:1/-1}.spark{margin:0;align-self:center}.cards{grid-template-columns:minmax(0,1fr)}.card{min-height:0}.runs{grid-template-columns:repeat(2,minmax(0,1fr))}.posts a{grid-template-columns:minmax(0,1fr)}.posts .arr{display:none}section.sec{padding-top:56px}.sec-h h2{font-size:28px}.blk,.plan,.ex{padding-left:18px;padding-right:18px}.box-h,.today-h,.zkey,.note{padding-left:18px;padding-right:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn{transition:none}}
 </style>
-
 </head>
 <body>
-<div style="background:#0B0F12;color:#ECEEEF;font-family:'IBM Plex Sans',-apple-system,sans-serif;min-height:100vh">
-<div style="max-width:1120px;margin:0 auto;padding:0 32px 64px">
+<header class="top"><div class="wrap"><a class="brand" href="#top"><i></i>Chung Huynh</a><nav class="k"><a href="#desk">Desk</a><a href="#experts">Experts</a><a href="#writing">Writing</a><a href="#about">About</a></nav></div></header>
 
-<header style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid #242C32">
-<a href="#top" style="font-family:'Source Serif 4',Georgia,serif;font-size:22px">Chung Huynh</a>
-<nav style="display:flex;flex-wrap:wrap;gap:24px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase">
-<a href="#desk" style="color:#BFC7CB">Desk</a><a href="#experts" style="color:#BFC7CB">Experts</a><a href="#writing" style="color:#BFC7CB">Writing</a><a href="#about" style="color:#BFC7CB">About</a>
-</nav>
-</header>
-
-<section id="top" style="display:flex;flex-wrap:wrap;gap:48px;padding:56px 0 48px">
-<div style="flex:1 1 520px;min-width:0">
-<p style="margin:0 0 20px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#BFC7CB"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#1D9E75;margin-right:8px"></span>296 companies · updated every trading day</p>
-<h1 style="margin:0 0 20px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,58px);line-height:1.08">Independent research on the small miners behind <span style="color:#CFA451">scarce inputs</span>.</h1>
-<p style="margin:0 0 12px;font-family:'Source Serif 4',Georgia,serif;font-size:22px;color:#ECEEEF">Read from the companies' own filings. Every number dated and sourced.</p>
-<p style="margin:0 0 28px;font-size:16px;line-height:1.65;color:#8A969C;max-width:560px">Gold, silver, copper and critical-minerals juniors: every news release, every financing, every economic study, and step-by-step entry plans for the few worth owning. Plus a market thermometer and a scorecard of the experts.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px">
-<a href="#desk" style="background:#CFA451;color:#0B0F12;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:14px 20px;border-radius:4px">Open the desk →</a>
-<a href="#plans" style="border:1px solid #334049;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:14px 20px;border-radius:4px">Entry plans →</a>
-<a href="#experts" style="border:1px solid #334049;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:14px 20px;border-radius:4px">Who's been right →</a>
-</div>
+<div class="hero" id="top"><div class="wrap">
+<div>
+<p class="eyebrow k"><i></i>296 companies · updated every trading day</p>
+<h1>Independent research on the small miners behind <em>scarce inputs</em>.</h1>
+<p class="sub">Read from the companies' own filings. Every number dated and sourced.</p>
+<p class="lede">Gold, silver, copper and critical-minerals juniors: every news release, every financing, every economic study, and step-by-step entry plans for the few worth owning. Plus a market thermometer and a scorecard of the experts.</p>
+<div class="cta"><a class="btn pri" href="#desk">Open the desk →</a><a class="btn" href="#plans">Entry plans</a><a class="btn" href="#experts">Who's been right</a></div>
 </div>
 
-<aside style="flex:1 1 340px;min-width:0;align-self:flex-start;background:#141A1E;border:1px solid #242C32;border-radius:8px;padding:24px">
-<div style="display:flex;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #242C32;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase"><span style="color:#CFA451">Today on the desk</span><span style="color:#8A969C">closes of 17 Dec</span></div>
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid #242C32"><span><span style="font-family:'Source Serif 4',Georgia,serif;font-size:19px">Market temperature</span><br><span style="font-size:13px;color:#8A969C">Juniors open in gold, silver, copper, uranium; closed in rare earths. Reading of 22 Nov.</span></span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#CFA451;white-space:nowrap">Elevated · 3/5</span></div>
-<div style="padding:16px 0;border-bottom:1px solid #242C32"><span style="font-family:'Source Serif 4',Georgia,serif;font-size:19px">Metals</span>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px;font-size:13px;color:#8A969C">
-<span><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#CFA451;margin-right:6px"></i>Gold <b class="v">US$3,734.60</b></span>
-<span><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#BFC7CB;margin-right:6px"></i>Silver <b class="v">US$43.72</b></span>
-<span><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#4FB3A3;margin-right:6px"></i>Copper <b class="v">US$11,892.50/t</b></span>
-</div><p style="margin:8px 0 0;font-size:11px;color:#8A969C">Gold and silver: COMEX front-month close (FMP). Copper: LME cash settlement (Westmetall).</p></div>
-<div style="padding:16px 0 0">
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px"><span style="font-family:'Source Serif 4',Georgia,serif;font-size:19px">Coming up</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8A969C">dated catalysts</span></div>
-<div style="display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px 12px;font-size:14px;line-height:1.45">
-<span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#CFA451;padding-top:2px">22 Dec</span><span style="color:#BFC7CB">Monthly temperature reading: can the level change?</span>
-<span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#CFA451;padding-top:2px">31 Dec</span><span style="color:#BFC7CB">Copper Giant's first PEA <span style="color:#8A969C">· company's target</span></span>
-<span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#CFA451;padding-top:2px">31 Dec</span><span style="color:#BFC7CB">NexGold's updated Goldboro study <span style="color:#8A969C">· company's target</span></span>
-<span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#CFA451;padding-top:2px">Jan</span><span style="color:#BFC7CB">Experts' Q4 calls get scored</span>
+<aside class="today" aria-label="Today on the desk">
+<div class="today-h k"><span class="l"><i></i>Today on the desk</span><span class="r">Closes of 17 Dec 2026</span></div>
+<div class="blk">
+<div class="blk-t"><h2>Market temperature</h2><span class="k">Reading of 22 Nov</span></div>
+<div class="temp">
+<div class="gwrap"><svg viewBox="0 0 260 150" class="gauge" role="img" aria-label="Market temperature: level 3 of 5, Elevated"><path d="M18.0 130.0A112 112 0 0 1 38.1 65.9L61.1 81.9A84 84 0 0 0 46.0 130.0Z" fill="#4FB3A3" opacity="0.22"/><path d="M40.7 62.4A112 112 0 0 1 93.4 24.2L102.5 50.6A84 84 0 0 0 63.0 79.3Z" fill="#93BE86" opacity="0.22"/><path d="M97.4 22.8A112 112 0 0 1 162.6 22.8L154.4 49.6A84 84 0 0 0 105.6 49.6Z" fill="#CFA451" opacity="1"/><path d="M166.6 24.2A112 112 0 0 1 219.3 62.4L197.0 79.3A84 84 0 0 0 157.5 50.6Z" fill="#DB8D58" opacity="0.22"/><path d="M221.9 65.9A112 112 0 0 1 242.0 130.0L214.0 130.0A84 84 0 0 0 198.9 81.9Z" fill="#E07A5F" opacity="0.22"/><line x1="130" y1="130" x2="130.0" y2="60.0" stroke="#ECEEEF" stroke-width="2.5" stroke-linecap="round"/><circle cx="130" cy="130" r="6" fill="#ECEEEF"/></svg><div class="gscale"><span>Fear · buy</span><span>Overheated</span></div></div>
+<div><p class="lvl">Elevated<small>3 OF 5</small></p><p>Hold at least a fifth in cash. Junior miners may be bought where the line is open.</p>
+<div class="chips"><span class="chip"><i></i>Gold</span><span class="chip"><i></i>Silver</span><span class="chip"><i></i>Copper</span><span class="chip"><i></i>Uranium</span><span class="chip off"><i></i>Rare earths closed</span></div></div>
 </div>
+</div>
+<div class="blk">
+<div class="blk-t"><h2>Metals</h2><span class="k">Trend since 2 Nov</span></div>
+<div class="tiles"><div class="tile"><div class="tile-h"><span><i style="background:#CFA451"></i>Gold</span><span class="unit">US$/oz</span></div>
+<div class="tile-p">3,734.60</div><svg viewBox="0 0 220 56" preserveAspectRatio="none" class="spark" aria-hidden="true"><polygon points="0,56 0.0,17.1 6.9,19.4 13.8,9.2 20.6,6.1 27.5,9.0 34.4,6.0 41.2,12.5 48.1,14.8 55.0,23.6 61.9,23.5 68.8,26.1 75.6,25.2 82.5,34.6 89.4,38.9 96.2,52.0 103.1,41.6 110.0,48.4 116.9,50.4 123.8,40.2 130.6,40.5 137.5,43.4 144.4,39.4 151.2,32.4 158.1,31.4 165.0,31.3 171.9,30.4 178.8,30.0 185.6,34.3 192.5,34.5 199.4,38.6 206.2,34.9 213.1,42.5 220.0,35.2 220,56" fill="#CFA451" opacity=".10"/><polyline points="0.0,17.1 6.9,19.4 13.8,9.2 20.6,6.1 27.5,9.0 34.4,6.0 41.2,12.5 48.1,14.8 55.0,23.6 61.9,23.5 68.8,26.1 75.6,25.2 82.5,34.6 89.4,38.9 96.2,52.0 103.1,41.6 110.0,48.4 116.9,50.4 123.8,40.2 130.6,40.5 137.5,43.4 144.4,39.4 151.2,32.4 158.1,31.4 165.0,31.3 171.9,30.4 178.8,30.0 185.6,34.3 192.5,34.5 199.4,38.6 206.2,34.9 213.1,42.5 220.0,35.2" fill="none" stroke="#CFA451" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
+<div class="tile-f"><span>1 day <span class="up">+2.6%</span></span><span>since 2 Nov <span class="dn">−5.9%</span></span></div><div class="src">COMEX front-month close · FMP</div></div><div class="tile"><div class="tile-h"><span><i style="background:#C9D1D5"></i>Silver</span><span class="unit">US$/oz</span></div>
+<div class="tile-p">43.72</div><svg viewBox="0 0 220 56" preserveAspectRatio="none" class="spark" aria-hidden="true"><polygon points="0,56 0.0,12.6 6.9,16.7 13.8,7.5 20.6,7.2 27.5,8.7 34.4,6.0 41.2,11.3 48.1,8.5 55.0,15.6 61.9,19.0 68.8,27.2 75.6,25.4 82.5,33.8 89.4,36.3 96.2,48.3 103.1,40.7 110.0,49.4 116.9,52.0 123.8,38.7 130.6,39.8 137.5,40.3 144.4,35.0 151.2,29.0 158.1,29.9 165.0,33.8 171.9,32.7 178.8,30.8 185.6,36.5 192.5,38.8 199.4,44.5 206.2,40.1 213.1,45.8 220.0,38.7 220,56" fill="#C9D1D5" opacity=".10"/><polyline points="0.0,12.6 6.9,16.7 13.8,7.5 20.6,7.2 27.5,8.7 34.4,6.0 41.2,11.3 48.1,8.5 55.0,15.6 61.9,19.0 68.8,27.2 75.6,25.4 82.5,33.8 89.4,36.3 96.2,48.3 103.1,40.7 110.0,49.4 116.9,52.0 123.8,38.7 130.6,39.8 137.5,40.3 144.4,35.0 151.2,29.0 158.1,29.9 165.0,33.8 171.9,32.7 178.8,30.8 185.6,36.5 192.5,38.8 199.4,44.5 206.2,40.1 213.1,45.8 220.0,38.7" fill="none" stroke="#C9D1D5" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
+<div class="tile-f"><span>1 day <span class="up">+4.7%</span></span><span>since 2 Nov <span class="dn">−14.1%</span></span></div><div class="src">COMEX front-month close · FMP</div></div><div class="tile"><div class="tile-h"><span><i style="background:#4FB3A3"></i>Copper</span><span class="unit">US$/t</span></div>
+<div class="tile-p">11,892</div><svg viewBox="0 0 220 56" preserveAspectRatio="none" class="spark" aria-hidden="true"><polygon points="0,56 0.0,6.0 6.7,10.3 13.3,8.9 20.0,10.3 26.7,12.8 33.3,11.6 40.0,12.2 46.7,14.1 53.3,16.7 60.0,18.3 66.7,22.1 73.3,24.5 80.0,32.1 86.7,35.0 93.3,40.5 100.0,41.5 106.7,43.6 113.3,48.9 120.0,44.7 126.7,39.2 133.3,41.3 140.0,39.5 146.7,39.4 153.3,39.7 160.0,42.4 166.7,42.9 173.3,42.6 180.0,41.0 186.7,39.8 193.3,44.0 200.0,49.0 206.7,52.0 213.3,50.0 220.0,45.9 220,56" fill="#4FB3A3" opacity=".10"/><polyline points="0.0,6.0 6.7,10.3 13.3,8.9 20.0,10.3 26.7,12.8 33.3,11.6 40.0,12.2 46.7,14.1 53.3,16.7 60.0,18.3 66.7,22.1 73.3,24.5 80.0,32.1 86.7,35.0 93.3,40.5 100.0,41.5 106.7,43.6 113.3,48.9 120.0,44.7 126.7,39.2 133.3,41.3 140.0,39.5 146.7,39.4 153.3,39.7 160.0,42.4 166.7,42.9 173.3,42.6 180.0,41.0 186.7,39.8 193.3,44.0 200.0,49.0 206.7,52.0 213.3,50.0 220.0,45.9" fill="none" stroke="#4FB3A3" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
+<div class="tile-f"><span>1 day <span class="up">+2.2%</span></span><span>since 2 Nov <span class="dn">−17.3%</span></span></div><div class="src">LME cash settlement · Westmetall</div></div></div>
+</div>
+<div class="blk">
+<div class="blk-t"><h2>Coming up</h2><span class="k">Dated catalysts</span></div>
+<ul class="next">
+<li><time>22 Dec</time><span>Monthly temperature reading: can the level change?</span></li>
+<li><time>31 Dec</time><span>Copper Giant's first economic study <small>· company's target</small></span></li>
+<li><time>31 Dec</time><span>NexGold's updated Goldboro study <small>· company's target</small></span></li>
+<li><time>Jan</time><span>Experts' Q4 calls get scored</span></li>
+</ul>
 </div>
 </aside>
+</div></div>
+
+<div class="wrap">
+<section class="sec" id="desk">
+<div class="sec-h"><div><span class="k">01 · The desk</span><h2>Eight tabs, three questions</h2></div><p>The working pages behind this site. Public versions are on the way; the thesis is open now.</p></div>
+<div class="key"><span><i style="background:var(--gold)"></i>The market: is now a good time to buy?</span><span><i style="background:var(--teal)"></i>The companies: what did they announce, what is it worth?</span><span><i style="background:var(--violet)"></i>The ideas: why these metals, whom to listen to?</span></div>
+<div class="cards"><div class="card g-m"><div class="card-t"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/></svg></span><span class="tag soon">Soon</span></div><span class="lab">Market</span><h3>Market temperature</h3><p>15 gauges read monthly, a crash watch every morning</p></div><div class="card g-m"><div class="card-t"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 8-9"/><path d="M15 6h5v5"/></svg></span><span class="tag soon">Soon</span></div><span class="lab">Market</span><h3>Metal prices</h3><p>Each metal against its miners and the S&amp;P 500</p></div><div class="card g-c"><div class="card-t"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h11v14H5z"/><path d="M16 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg></span><span class="tag soon">Soon</span></div><span class="lab">Companies</span><h3>News</h3><p>Every release from 296 companies, newest first</p></div><div class="card g-c"><div class="card-t"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.500-1.500-2.500-1.500-1.500 0-2.500.8-2.500 2s1 1.700 2.500 2 2.500.800 2.500 2-1 2-2.500 2c-1 0-2-.5-2.500-1.500M12 6.500v11"/></svg></span><span class="tag soon">Soon</span></div><span class="lab">Companies</span><h3>Financings</h3><p>Who raised, how much, at what discount</p></div><div class="card g-c"><div class="card-t"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 17v-3M12 17v-6M15 17v-4"/></svg></span><span class="tag soon">Soon</span></div><span class="lab">Companies</span><h3>Studies</h3><p>PEA, PFS and DFS: value against market cap</p></div><div class="card g-c"><div class="card-t"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h4v-4h4v-4h4V7h4"/></svg></span><span class="tag soon">Soon</span></div><span class="lab">Companies</span><h3>Entry plans</h3><p>When to buy, and in what pieces</p></div><div class="card g-i"><div class="card-t"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="tag soon">Soon</span></div><span class="lab">Ideas</span><h3>Experts</h3><p>Philosophy, theses and forecasters’ track records</p></div><a class="card g-i" href="/scarce-inputs-thesis/"><div class="card-t"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v13"/></svg></span><span class="tag">Read →</span></div><span class="lab">Ideas</span><h3>The Scarce Inputs Thesis</h3><p>Why metals, why small companies, what would prove it wrong</p></a></div>
 </section>
 
-<section id="desk" style="border-top:1px solid #242C32;padding:40px 0 8px">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:24px"><h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:30px">The desk</h2><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8A969C">Eight tabs · public pages on the way</span></div>
-<div style="display:flex;flex-wrap:wrap;gap:8px 28px;margin:-8px 0 20px;font-size:14px;color:#BFC7CB">
-<span><i style="display:inline-block;width:10px;height:2px;background:#CFA451;vertical-align:middle;margin-right:8px"></i>The market: is now a good time to buy?</span>
-<span><i style="display:inline-block;width:10px;height:2px;background:#4FB3A3;vertical-align:middle;margin-right:8px"></i>The companies: what did they announce, what is it worth?</span>
-<span><i style="display:inline-block;width:10px;height:2px;background:#A99BF0;vertical-align:middle;margin-right:8px"></i>The ideas: why these metals, whom to listen to?</span>
+<section class="sec">
+<div class="sec-h"><div><span class="k">02 · Right now</span><h2>Where things stand</h2></div><p>Two scoreboards the desk keeps in public: prices against plan, and forecasts against outcomes.</p></div>
+<div class="two">
+<div class="box" id="plans">
+<div class="box-h"><div class="row"><h2>Entry plans now</h2><span class="k">Checked daily</span></div><p>Each plan buys in steps. The bar shows the last close against the plan's two price lines.</p></div>
+<div class="plan"><div class="plan-h"><div><span class="plan-n">Dakota Gold</span><span class="plan-t">NYSE American: DC · Gold</span></div><div class="plan-p"><b>US$4.15</b><span>close 17 Dec</span></div></div>
+<div class="zbar" role="img" aria-label="Dakota Gold: US$4.15, Fair to start. Cheap below US$3.35, fair to start up to US$4.50"><span class="zc" style="width:31.2%"></span><span class="zf" style="width:26.8%"></span><span class="zw" style="flex:1"></span><i style="left:49.9%"></i></div>
+<div class="zlab"><span style="left:31.2%">US$3.35</span><span style="left:58.0%">US$4.50</span></div>
+<div class="plan-z"><span class="pill z-f">Fair to start</span></div></div><div class="plan"><div class="plan-h"><div><span class="plan-n">FireFly Metals</span><span class="plan-t">ASX: FFM · Copper-gold</span></div><div class="plan-p"><b>A$1.385</b><span>close 15 Dec</span></div></div>
+<div class="zbar" role="img" aria-label="FireFly Metals: A$1.385, Fair to start. Cheap below A$1.150, fair to start up to A$1.400"><span class="zc" style="width:36.2%"></span><span class="zf" style="width:19.7%"></span><span class="zw" style="flex:1"></span><i style="left:54.7%"></i></div>
+<div class="zlab"><span style="left:36.2%">A$1.150</span><span style="left:55.9%">A$1.400</span></div>
+<div class="plan-z"><span class="pill z-f">Fair to start</span></div></div><div class="plan"><div class="plan-h"><div><span class="plan-n">Copper Giant Resources</span><span class="plan-t">TSXV: CGNT · Copper-molybdenum</span></div><div class="plan-p"><b>C$0.63</b><span>close 17 Dec</span></div></div>
+<div class="zbar" role="img" aria-label="Copper Giant Resources: C$0.63, Above the line · wait for an event. Cheap below C$0.40, fair to start up to C$0.55"><span class="zc" style="width:30.2%"></span><span class="zf" style="width:28.3%"></span><span class="zw" style="flex:1"></span><i style="left:73.6%"></i></div>
+<div class="zlab"><span style="left:30.2%">C$0.40</span><span style="left:58.5%">C$0.55</span></div>
+<div class="plan-z"><span class="pill z-w">Above the line · wait for an event</span></div></div>
+<div class="zkey"><span><i style="background:var(--teal)"></i>Cheap</span><span><i style="background:var(--gold)"></i>Fair to start</span><span><i style="background:#2C363D"></i>Above the line: wait for an event</span><span><i style="background:var(--ink);width:4px;height:12px;vertical-align:-2px"></i>Last close</span></div>
 </div>
-<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px">
-<div class="card" style="display:flex;flex-direction:column;gap:8px;background:#141A1E;border:1px solid #242C32;border-top:2px solid #CFA451;border-radius:0 0 8px 8px;padding:18px;min-height:132px;box-sizing:border-box"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#CFA451">Market</span><span style="font-family:'Source Serif 4',Georgia,serif;font-size:21px">Market temperature</span><span style="font-size:14px;line-height:1.5;color:#8A969C">15 gauges monthly, a crash watch every morning</span></div>
-<div class="card" style="display:flex;flex-direction:column;gap:8px;background:#141A1E;border:1px solid #242C32;border-top:2px solid #CFA451;border-radius:0 0 8px 8px;padding:18px;min-height:132px;box-sizing:border-box"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#CFA451">Market</span><span style="font-family:'Source Serif 4',Georgia,serif;font-size:21px">Metal prices</span><span style="font-size:14px;line-height:1.5;color:#8A969C">Each metal against its miners and the S&amp;P 500</span></div>
-<div class="card" style="display:flex;flex-direction:column;gap:8px;background:#141A1E;border:1px solid #242C32;border-top:2px solid #4FB3A3;border-radius:0 0 8px 8px;padding:18px;min-height:132px;box-sizing:border-box"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#4FB3A3">Companies</span><span style="font-family:'Source Serif 4',Georgia,serif;font-size:21px">News</span><span style="font-size:14px;line-height:1.5;color:#8A969C">Every release from 296 companies, newest first</span></div>
-<div class="card" style="display:flex;flex-direction:column;gap:8px;background:#141A1E;border:1px solid #242C32;border-top:2px solid #4FB3A3;border-radius:0 0 8px 8px;padding:18px;min-height:132px;box-sizing:border-box"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#4FB3A3">Companies</span><span style="font-family:'Source Serif 4',Georgia,serif;font-size:21px">Financings</span><span style="font-size:14px;line-height:1.5;color:#8A969C">Who raised, how much, at what discount</span></div>
-<div class="card" style="display:flex;flex-direction:column;gap:8px;background:#141A1E;border:1px solid #242C32;border-top:2px solid #4FB3A3;border-radius:0 0 8px 8px;padding:18px;min-height:132px;box-sizing:border-box"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#4FB3A3">Companies</span><span style="font-family:'Source Serif 4',Georgia,serif;font-size:21px">Studies</span><span style="font-size:14px;line-height:1.5;color:#8A969C">PEA, PFS and DFS: value against market cap</span></div>
-<div class="card" style="display:flex;flex-direction:column;gap:8px;background:#141A1E;border:1px solid #242C32;border-top:2px solid #4FB3A3;border-radius:0 0 8px 8px;padding:18px;min-height:132px;box-sizing:border-box"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#4FB3A3">Companies</span><span style="font-family:'Source Serif 4',Georgia,serif;font-size:21px">Entry plans</span><span style="font-size:14px;line-height:1.5;color:#8A969C">When to buy, and in what pieces</span></div>
-<div class="card" style="display:flex;flex-direction:column;gap:8px;background:#141A1E;border:1px solid #242C32;border-top:2px solid #A99BF0;border-radius:0 0 8px 8px;padding:18px;min-height:132px;box-sizing:border-box"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#A99BF0">Ideas</span><span style="font-family:'Source Serif 4',Georgia,serif;font-size:21px">Experts</span><span style="font-size:14px;line-height:1.5;color:#8A969C">Philosophy, theses and forecasters' track records</span></div>
-<div class="card" style="display:flex;flex-direction:column;gap:8px;background:#141A1E;border:1px solid #242C32;border-top:2px solid #A99BF0;border-radius:0 0 8px 8px;padding:18px;min-height:132px;box-sizing:border-box"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#A99BF0">Ideas</span><span style="font-family:'Source Serif 4',Georgia,serif;font-size:21px">The Scarce Inputs Thesis</span><span style="font-size:14px;line-height:1.5;color:#8A969C">Why metals, why small companies, what would prove it wrong</span></div>
+<div class="box" id="experts">
+<div class="box-h"><div class="row"><h2>Who's been right</h2><span class="k">Re-scored every Sunday</span></div><p>Dated calls from video interviews, 2022–2026. A call is scored only once its own deadline has passed.</p></div>
+<div class="ex"><div class="ex-h"><div><span class="ex-n">Mohamed El-Erian</span><span class="ex-w">37 calls scored · 6 still open</span></div><div class="ex-r"><b>54%</b><span>right</span></div></div>
+<div class="exbar" role="img" aria-label="20 right, 8 partly, 9 wrong, 6 open"><span style="width:46.5%;background:#4FB3A3"></span><span style="width:18.6%;background:#CFA451"></span><span style="width:20.9%;background:#E07A5F"></span></div>
+<div class="ex-c"><span><i style="background:#4FB3A3"></i>20 right</span><span><i style="background:#CFA451"></i>8 partly</span><span><i style="background:#E07A5F"></i>9 wrong</span><span><i style="background:#334049"></i>6 open</span></div></div><div class="ex"><div class="ex-h"><div><span class="ex-n">Dan Niles</span><span class="ex-w">46 calls scored · 7 still open</span></div><div class="ex-r"><b>37%</b><span>right</span></div></div>
+<div class="exbar" role="img" aria-label="17 right, 9 partly, 20 wrong, 7 open"><span style="width:32.1%;background:#4FB3A3"></span><span style="width:17.0%;background:#CFA451"></span><span style="width:37.7%;background:#E07A5F"></span></div>
+<div class="ex-c"><span><i style="background:#4FB3A3"></i>17 right</span><span><i style="background:#CFA451"></i>9 partly</span><span><i style="background:#E07A5F"></i>20 wrong</span><span><i style="background:#334049"></i>7 open</span></div></div><div class="ex"><div class="ex-h"><div><span class="ex-n">Tom Lee</span><span class="ex-w">25 calls scored · 4 still open</span></div><div class="ex-r"><b>44%</b><span>right</span></div></div>
+<div class="exbar" role="img" aria-label="11 right, 6 partly, 8 wrong, 4 open"><span style="width:37.9%;background:#4FB3A3"></span><span style="width:20.7%;background:#CFA451"></span><span style="width:27.6%;background:#E07A5F"></span></div>
+<div class="ex-c"><span><i style="background:#4FB3A3"></i>11 right</span><span><i style="background:#CFA451"></i>6 partly</span><span><i style="background:#E07A5F"></i>8 wrong</span><span><i style="background:#334049"></i>4 open</span></div></div><div class="ex"><div class="ex-h"><div><span class="ex-n">Rick Rule</span><span class="ex-w">7 calls scored · 16 still open</span></div><div class="ex-r"><b>43%</b><span>right</span></div></div>
+<div class="exbar" role="img" aria-label="3 right, 2 partly, 2 wrong, 16 open"><span style="width:13.0%;background:#4FB3A3"></span><span style="width:8.7%;background:#CFA451"></span><span style="width:8.7%;background:#E07A5F"></span></div>
+<div class="ex-c"><span><i style="background:#4FB3A3"></i>3 right</span><span><i style="background:#CFA451"></i>2 partly</span><span><i style="background:#E07A5F"></i>2 wrong</span><span><i style="background:#334049"></i>16 open</span></div></div>
+<div class="note">Counts as of 14–15 Dec 2026. "% right" = fully right calls as a share of scored calls; partly right counts as not right.</div>
 </div>
-</section>
-
-<section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px;padding:48px 0 8px">
-<div id="plans" style="background:#141A1E;border:1px solid #242C32;border-radius:8px;padding:24px">
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px"><h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:24px">Entry plans now</h2><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A969C">checked daily</span></div>
-<p style="margin:0 0 16px;font-size:14px;color:#8A969C">Each plan buys in steps as the price falls through its two lines. Last close against those lines:</p>
-<div style="display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #242C32;font-size:15px"><span>Dakota Gold <span style="color:#8A969C;font-size:13px">· NYSE American</span></span><span style="text-align:right"><b class="v">US$4.15</b> <span style="color:#8A969C;font-size:13px">17 Dec</span><br><span style="color:#8A969C;font-size:12px;font-family:'IBM Plex Mono',monospace">lines US$3.35 · US$4.50</span></span></div>
-<div style="display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #242C32;font-size:15px"><span>FireFly Metals <span style="color:#8A969C;font-size:13px">· ASX</span></span><span style="text-align:right"><b class="v">A$1.385</b> <span style="color:#8A969C;font-size:13px">15 Dec</span><br><span style="color:#8A969C;font-size:12px;font-family:'IBM Plex Mono',monospace">lines A$1.15 · A$1.40</span></span></div>
-<div style="display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #242C32;font-size:15px"><span>Copper Giant Resources <span style="color:#8A969C;font-size:13px">· TSXV</span></span><span style="text-align:right"><b class="v">C$0.63</b> <span style="color:#8A969C;font-size:13px">17 Dec</span><br><span style="color:#8A969C;font-size:12px;font-family:'IBM Plex Mono',monospace">lines C$0.40 · C$0.55</span></span></div>
-</div>
-<div id="experts" style="background:#141A1E;border:1px solid #242C32;border-radius:8px;padding:24px">
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px"><h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:24px">Who's been right</h2><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A969C">re-scored every Sunday</span></div>
-<p style="margin:0 0 16px;font-size:14px;color:#8A969C">Each call is scored only once its own deadline has passed.</p>
-<div style="padding:12px 0;border-top:1px solid #242C32">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:15px;margin-bottom:8px"><span>Mohamed El-Erian</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A969C"><span style="color:#4FB3A3">20 right</span> · <span style="color:#CFA451">8 partly</span> · <span style="color:#E07A5F">9 wrong</span> · 6 open</span></div>
-<div role="img" aria-label="20 right, 8 partly, 9 wrong, 6 open of 43 calls" style="display:flex;height:6px;border-radius:3px;overflow:hidden;background:#242C32"><span style="width:46.5%;background:#4FB3A3"></span><span style="width:18.6%;background:#CFA451"></span><span style="width:20.9%;background:#E07A5F"></span></div>
-</div>
-<div style="padding:12px 0;border-top:1px solid #242C32">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:15px;margin-bottom:8px"><span>Dan Niles</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A969C"><span style="color:#4FB3A3">17 right</span> · <span style="color:#CFA451">9 partly</span> · <span style="color:#E07A5F">20 wrong</span> · 7 open</span></div>
-<div role="img" aria-label="17 right, 9 partly, 20 wrong, 7 open of 53 calls" style="display:flex;height:6px;border-radius:3px;overflow:hidden;background:#242C32"><span style="width:32.1%;background:#4FB3A3"></span><span style="width:17.0%;background:#CFA451"></span><span style="width:37.7%;background:#E07A5F"></span></div>
-</div>
-<div style="padding:12px 0;border-top:1px solid #242C32">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:15px;margin-bottom:8px"><span>Tom Lee</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A969C"><span style="color:#4FB3A3">11 right</span> · <span style="color:#CFA451">6 partly</span> · <span style="color:#E07A5F">8 wrong</span> · 4 open</span></div>
-<div role="img" aria-label="11 right, 6 partly, 8 wrong, 4 open of 29 calls" style="display:flex;height:6px;border-radius:3px;overflow:hidden;background:#242C32"><span style="width:37.9%;background:#4FB3A3"></span><span style="width:20.7%;background:#CFA451"></span><span style="width:27.6%;background:#E07A5F"></span></div>
-</div>
-<div style="padding:12px 0;border-top:1px solid #242C32">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:15px;margin-bottom:8px"><span>Rick Rule</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A969C"><span style="color:#4FB3A3">3 right</span> · <span style="color:#CFA451">2 partly</span> · <span style="color:#E07A5F">2 wrong</span> · 16 open</span></div>
-<div role="img" aria-label="3 right, 2 partly, 2 wrong, 16 open of 23 calls" style="display:flex;height:6px;border-radius:3px;overflow:hidden;background:#242C32"><span style="width:13.0%;background:#4FB3A3"></span><span style="width:8.7%;background:#CFA451"></span><span style="width:8.7%;background:#E07A5F"></span></div>
-</div>
-
-<p style="margin:12px 0 0;font-size:12px;color:#8A969C">Counts as of 14–15 Dec, from video interviews 2022–2026.</p>
 </div>
 </section>
 
-<section style="padding:48px 0 8px">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:20px;border-bottom:1px solid #242C32;padding-bottom:14px"><h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:30px">How the desk runs</h2><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8A969C">Hamburg time · in public</span></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));row-gap:12px;border-left:1px solid #242C32">
-<div style="padding:4px 16px 16px;border-right:1px solid #242C32"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#CFA451">07:45</span><br><span style="font-size:14px">Market crash check</span></div>
-<div style="padding:4px 16px 16px;border-right:1px solid #242C32"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#CFA451">07:52</span><br><span style="font-size:14px">News, 296 companies</span></div>
-<div style="padding:4px 16px 16px;border-right:1px solid #242C32"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#CFA451">08:19</span><br><span style="font-size:14px">Late metal prices</span></div>
-<div style="padding:4px 16px 16px;border-right:1px solid #242C32"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#CFA451">09:12</span><br><span style="font-size:14px">Entry plans</span></div>
-<div style="padding:4px 16px 16px;border-right:1px solid #242C32"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#CFA451">10:41</span><br><span style="font-size:14px">Financings</span></div>
-<div style="padding:4px 16px 16px;border-right:1px solid #242C32"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#CFA451">11:23</span><br><span style="font-size:14px">New studies</span></div>
-<div style="padding:4px 16px 16px;border-right:1px solid #242C32"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#CFA451">16:23</span><br><span style="font-size:14px">Newsletter cross-check</span></div>
-<div style="padding:4px 16px 16px;border-right:1px solid #242C32"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#CFA451">23:50</span><br><span style="font-size:14px">Closing prices</span></div>
-<div style="padding:4px 16px 16px;border-right:1px solid #242C32"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#CFA451">Sun</span><br><span style="font-size:14px">Expert forecasts scored</span></div>
-<div style="padding:4px 16px 16px;border-right:1px solid #242C32"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#CFA451">22nd</span><br><span style="font-size:14px">Monthly temperature reading</span></div>
-
-</div>
-<p style="margin:16px 0 0;font-size:14px;line-height:1.6;color:#8A969C;max-width:720px">Every run reads the source fresh, works the numbers by script, and leaves a gap rather than a guess. A second, independent read checks every verdict before it goes up.</p>
+<section class="sec">
+<div class="sec-h"><div><span class="k">03 · Method</span><h2>How the desk runs</h2></div><p>The same schedule every trading day, Hamburg time.</p></div>
+<ol class="runs"><li><time>07:45</time><span>Market crash check</span></li><li><time>07:52</time><span>News, 296 companies</span></li><li><time>08:19</time><span>Late metal prices</span></li><li><time>09:12</time><span>Entry plans</span></li><li><time>10:41</time><span>Financings</span></li><li><time>11:23</time><span>New studies</span></li><li><time>16:23</time><span>Newsletter cross-check</span></li><li><time>23:50</time><span>Closing prices</span></li></ol>
+<div class="also"><span><b>SUNDAYS</b>Expert forecasts scored</span><span><b>22ND</b>Monthly temperature reading, all 15 gauges</span></div>
+<p class="principle">Every run reads the source fresh, works the numbers by script, and leaves a gap rather than a guess. A second, independent read checks every verdict before it goes up.</p>
 </section>
 
-<section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:48px;padding:48px 0 8px">
-<div id="writing">
-<h2 style="margin:0 0 16px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:24px;padding-bottom:12px;border-bottom:1px solid #242C32">Writing</h2>
-<a href="/scarce-inputs-thesis/" style="display:block;padding:12px 0;border-bottom:1px solid #242C32"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A969C">Sep 2026 · essay</span><br><span style="font-family:'Source Serif 4',Georgia,serif;font-size:19px">The Scarce Inputs Thesis</span></a>
-<a href="/the-token-isnt-the-business/" style="display:block;padding:12px 0;border-bottom:1px solid #242C32"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A969C">Sep 2026 · essay</span><br><span style="font-family:'Source Serif 4',Georgia,serif;font-size:19px">The Token Isn't the Business</span></a>
-</div>
-<div id="about">
-<h2 style="margin:0 0 16px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:24px;padding-bottom:12px;border-bottom:1px solid #242C32">About</h2>
-<p style="margin:0 0 16px;font-size:15px;line-height:1.65;color:#BFC7CB">Chung Huynh writes from Hamburg about markets and technology, investing on a ten-year horizon in the scarce inputs every plausible future depends on.</p>
-<p style="margin:0;padding:16px 18px;background:#141A1E;border:1px solid #242C32;border-radius:8px;font-size:15px;line-height:1.6;color:#ECEEEF">I set the rules and make the judgement calls. Claude, an AI by Anthropic, does the reading every day and writes down why.</p>
-</div>
+<section class="sec two" style="gap:56px">
+<div id="writing"><div class="sec-h"><div><span class="k">04 · Writing</span><h2>Essays</h2></div></div>
+<div class="posts">
+<a href="/scarce-inputs-thesis/"><time>18 Sep 2026</time><div><h3>The Scarce Inputs Thesis</h3><p>An investment framework for hard assets in a multipolar, energy-constrained world.</p></div><span class="arr">→</span></a>
+<a href="/the-token-isnt-the-business/"><time>19 Sep 2026</time><div><h3>The Token Isn't the Business</h3><p>Why blockchain utility almost never makes a token valuable.</p></div><span class="arr">→</span></a>
+</div></div>
+<div id="about" class="about"><div class="sec-h"><div><span class="k">05 · About</span><h2>Who writes this</h2></div></div>
+<p>Chung Huynh writes from Hamburg about markets and technology, investing on a ten-year horizon in the scarce inputs every plausible future depends on.</p>
+<p class="quote">I set the rules and make the judgement calls. Claude, an AI by Anthropic, does the reading every day and writes down why.</p></div>
 </section>
-
-<footer style="margin-top:56px;padding-top:20px;border-top:1px solid #242C32;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:13px;color:#8A969C">
-<span><a href="https://github.com/Chungwin" style="color:#8A969C">GitHub</a></span>
-<span style="max-width:520px">Educational research, not personal financial advice. Small mining companies can lose most of their value.</span>
-</footer>
-
 </div>
-</div>
+
+<footer><div class="wrap"><span>© 2026 Chung Huynh · <a href="https://github.com/Chungwin">GitHub</a></span><span style="max-width:560px">Educational research, not personal financial advice. Small mining companies can lose most of their value.</span></div></footer>
 </body>
 </html>
