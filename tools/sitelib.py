@@ -44,6 +44,7 @@ def publish_html(s):
     if FONT_LINK not in s:
         s = re.sub(r'(<head[^>]*>)', lambda m: m.group(1) + '\n' + FONT_LINK, s, count=1)
 
+    s = re.sub(r'<meta name="claude:[^>]*>\s*', '', s)  # notes for Claude's own search, not for the public page
     # links inside the site: same tab, no "opens in a new tab" hint
     def a_tag(m):
         t = m.group(0)
