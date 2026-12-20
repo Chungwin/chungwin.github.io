@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chungwin.com landing page v2 · click dummy</title>
+<meta name="claude:search" content="Click-through draft of the chungwin.com landing page, version 2. A dark research homepage for a mining-equities desk with a market temperature dial, metal price tiles with trend lines, entry-plan zone bars, an expert scoreboard and links to the desk pages. Homepage mockup, landing page prototype.">
+<meta name="description" content="Independent research on the small gold, silver, copper and critical-minerals miners behind scarce inputs. Educational research, not personal financial advice.">
+<style>
+:root{--bg:#0A0D10;--panel:#11161A;--panel2:#161C21;--line:#222A30;--line2:#334049;--ink:#ECEEEF;--ink2:#BFC7CB;--mute:#8C989E;--gold:#CFA451;--teal:#4FB3A3;--violet:#A99BF0;--red:#E58A70;--serif:"Source Serif 4","Iowan Old Style",Georgia,serif;--sans:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.k{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+header.top{position:sticky;top:0;z-index:5;background:rgba(10,13,16,.92);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;height:64px}
+.brand{font-family:var(--serif);font-size:21px;display:flex;align-items:center;gap:10px}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--gold)}
+nav{display:flex;gap:28px}nav a{color:var(--ink2);padding:12px 0}nav a:hover{color:var(--gold)}
+.hero{position:relative;border-bottom:1px solid var(--line);overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.35;-webkit-mask-image:radial-gradient(ellipse at 20% 0%,#000 0%,transparent 65%);mask-image:radial-gradient(ellipse at 20% 0%,#000 0%,transparent 65%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:56px;padding-top:72px;padding-bottom:72px;align-items:start}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--ink2);border:1px solid var(--line2);border-radius:99px;padding:7px 14px;margin:0 0 28px;background:var(--panel)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--teal)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.2vw,64px);line-height:1.04;letter-spacing:-.015em;margin:0 0 24px}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{font-family:var(--serif);font-size:22px;line-height:1.35;margin:0 0 14px}
+.lede{color:var(--mute);font-size:16.5px;line-height:1.65;max-width:540px;margin:0 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding:15px 22px;border-radius:6px;border:1px solid var(--line2);transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--gold)}.btn.pri{background:var(--gold);border-color:var(--gold);color:#0A0D10;font-weight:500}.btn.pri:hover{background:#DDB566}
+.today{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04);overflow:hidden}
+.today-h{display:flex;justify-content:space-between;gap:12px;padding:16px 24px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.today-h .l{color:var(--gold);display:flex;align-items:center;gap:8px}.today-h .l i{width:6px;height:6px;border-radius:50%;background:var(--gold)}.today-h .r{color:var(--mute)}
+.blk{padding:22px 24px;border-bottom:1px solid var(--line)}.blk:last-child{border-bottom:0}
+.blk-t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}.blk-t h2{font-family:var(--serif);font-weight:400;font-size:19px;margin:0}.blk-t span{color:var(--mute);font-size:11px}
+.temp{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center}
+.gwrap{position:relative}.gauge{display:block;width:100%}
+.gnum{position:absolute;left:0;right:0;bottom:-34px;text-align:center}
+.gscale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.temp p.lvl{font-family:var(--serif);font-size:34px;line-height:1;margin:0 0 10px;color:var(--gold)}.lvl small{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.08em;margin-left:8px}
+.temp p{margin:0 0 12px;color:var(--ink2);font-size:14px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--ink2);display:inline-flex;align-items:center;gap:6px}.chip i{width:6px;height:6px;border-radius:50%;background:var(--teal)}.chip.off{color:var(--mute)}.chip.off i{background:var(--red)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 12px 10px;min-width:0}
+.tile-h{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink2)}.tile-h i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px}.unit{font-family:var(--mono);font-size:10px;color:var(--mute)}
+.tile-p{font-family:var(--serif);font-size:25px;line-height:1.2;margin-top:4px}
+.spark{display:block;width:100%;height:44px;margin:6px 0}
+.tile-f{display:flex;flex-direction:column;gap:1px;font-size:11.5px;color:var(--mute)}.up{color:var(--teal)}.dn{color:var(--red)}
+.src{font-size:10px;color:var(--mute);margin-top:6px;opacity:.9}
+.hero .wrap{row-gap:0}
+.hero .wrap>div:first-child{grid-column:1;grid-row:1}
+.hero .wrap>.soon{grid-column:1;grid-row:2;align-self:end}
+.hero .wrap>.today{grid-column:2;grid-row:1/span 2;align-self:stretch;display:flex;flex-direction:column}
+.hero .wrap>.today .blk:last-child{flex:1;display:flex;flex-direction:column}
+.hero .wrap>.today .blk:last-child .ovw{flex:1;display:flex;flex-direction:column;justify-content:center}
+.soon{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);max-width:540px}
+.soon-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.soon-h h2{font-family:var(--serif);font-weight:400;font-size:19px;margin:0}
+.soon-h a{color:var(--gold);font-size:11px;text-decoration:none}
+.soon-h a:hover{text-decoration:underline}
+.soon .next li{grid-template-columns:84px minmax(0,1fr);padding:6px 0;border-bottom:1px solid var(--line)}
+.soon .next{gap:0}
+.soon .next li:last-child{border-bottom:0}
+.next{list-style:none;margin:0;padding:0;display:grid;gap:10px}.next li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;font-size:14px;color:var(--ink2)}.next time{font-family:var(--mono);font-size:12px;color:var(--gold);padding-top:2px}.next small{color:var(--mute);font-size:13px}
+section.sec{padding:80px 0 0}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.sec-h .k{color:var(--gold);display:block;margin-bottom:10px}.sec-h h2{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.1;letter-spacing:-.01em;margin:0}.sec-h p{margin:0;color:var(--mute);max-width:440px;font-size:15px}
+.key{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0 0 20px;font-size:14px;color:var(--ink2)}.key i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:8px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;min-height:186px;box-shadow:inset 0 1px 0 rgba(255,255,255,.03);transition:border-color .15s,transform .15s}
+a.card:hover{border-color:var(--line2);transform:translateY(-2px)}
+.card-t{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--line2)}
+.g-m .ico,.g-m .lab{color:var(--gold)}.g-c .ico,.g-c .lab{color:var(--teal)}.g-i .ico,.g-i .lab{color:var(--violet)}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);border:1px solid var(--line2);border-radius:99px;padding:3px 9px}.tag.soon{color:var(--mute)}
+.lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.card h3{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.2;margin:4px 0 8px}.card p{margin:0;color:var(--mute);font-size:14px;line-height:1.5}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.03);overflow:hidden;display:flex;flex-direction:column}
+.zkey,.note{margin-top:auto}
+.box-h{padding:22px 26px 18px;border-bottom:1px solid var(--line);background:var(--panel2)}.box-h .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.box-h h2{font-family:var(--serif);font-weight:400;font-size:25px;margin:0}.box-h .k{color:var(--mute);font-size:11px}.box-h p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.plan,.ex{padding:20px 26px;border-bottom:1px solid var(--line)}.plan:last-of-type,.ex:last-of-type{border-bottom:0}
+.plan-h,.ex-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.plan-n,.ex-n{display:block;font-size:16.5px;font-weight:500}.plan-t,.ex-w{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.plan-p,.ex-r{text-align:right;white-space:nowrap}.plan-p b,.ex-r b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;line-height:1}.plan-p span,.ex-r span{font-size:11.5px;color:var(--mute)}
+.zbar{position:relative;display:flex;height:10px;border-radius:5px;gap:2px}.zbar span{height:100%}.zc{background:var(--teal);border-radius:5px 0 0 5px}.zf{background:var(--gold)}.zw{background:#2C363D;border-radius:0 5px 5px 0}
+.zbar i{position:absolute;top:-5px;width:4px;height:20px;margin-left:-2px;background:var(--ink);border-radius:2px;box-shadow:0 0 0 3px var(--panel)}
+.zlab{position:relative;height:18px;margin-top:6px;font-family:var(--mono);font-size:11px;color:var(--mute)}.zlab span{position:absolute;transform:translateX(-50%)}
+.plan-z{margin-top:6px}.pill{display:inline-block;font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid}.z-c{color:var(--teal);border-color:rgba(79,179,163,.45)}.z-f{color:var(--gold);border-color:rgba(207,164,81,.45)}.z-w{color:var(--ink2);border-color:var(--line2)}
+.zkey{display:flex;flex-wrap:wrap;gap:6px 18px;padding:14px 26px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}.zkey i,.ex-c i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.exbar{display:flex;gap:2px;height:8px;border-radius:4px;overflow:hidden;background:#2C363D}
+.ex-c{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:12px;color:var(--mute)}
+.note{padding:14px 26px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+.runs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));position:relative}
+.runs:before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:var(--line2)}
+.runs li{position:relative;padding:26px 12px 0 0}.runs li:before{content:"";position:absolute;top:0;left:0;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.runs time{display:block;font-family:var(--mono);font-size:13px;color:var(--gold)}.runs span{font-size:14px;color:var(--ink2);line-height:1.35;display:block;margin-top:2px}
+.also{display:flex;flex-wrap:wrap;gap:10px 32px;margin-top:28px;font-size:14px;color:var(--ink2)}.also b{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--gold);margin-right:8px}
+.principle{margin:28px 0 0;padding:20px 24px;border-left:2px solid var(--gold);background:var(--panel);border-radius:0 10px 10px 0;font-family:var(--serif);font-size:19px;line-height:1.5;max-width:820px}
+.posts a{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}.posts a:hover h3{color:var(--gold)}
+.posts time{font-family:var(--mono);font-size:12px;color:var(--mute)}.posts h3{font-family:var(--serif);font-weight:400;font-size:21px;margin:0 0 2px}.posts p{margin:0;color:var(--mute);font-size:14px}.posts .arr{color:var(--mute)}
+.about p{color:var(--ink2);margin:0 0 16px}.quote{padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+footer{margin-top:88px;border-top:1px solid var(--line)}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:40px;font-size:13px;color:var(--mute)}footer a:hover{color:var(--gold)}
+@media(min-width:1021px) and (max-width:1240px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,470px);column-gap:40px}.hero h1{font-size:clamp(40px,4.3vw,54px)}.sub{font-size:20px}.temp{grid-template-columns:170px minmax(0,1fr);gap:16px}}
+@media(max-width:1020px){.hero .wrap{row-gap:40px}.hero .wrap>div:first-child,.hero .wrap>.soon,.hero .wrap>.today{grid-column:1;grid-row:auto}.hero .wrap>.today{order:2}.hero .wrap>.soon{order:3;max-width:none;margin-top:0}}
+@media(max-width:1020px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:48px;padding-bottom:48px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.runs{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:28px}.runs:before{display:none}}
+@media(max-width:620px){.wrap{padding:0 20px}nav{gap:16px}nav a:nth-child(2){display:none}.temp{grid-template-columns:minmax(0,1fr)}.gwrap{max-width:220px;margin:0 auto}.tiles{grid-template-columns:minmax(0,1fr)}.tile{display:grid;grid-template-columns:minmax(0,1fr) 110px;column-gap:12px}.tile-h,.tile-f,.src{grid-column:1/-1}.spark{margin:0;align-self:center}.cards{grid-template-columns:minmax(0,1fr)}.card{min-height:0}.runs{grid-template-columns:repeat(2,minmax(0,1fr))}.posts a{grid-template-columns:minmax(0,1fr)}.posts .arr{display:none}section.sec{padding-top:56px}.sec-h h2{font-size:28px}.blk,.plan,.ex{padding-left:18px;padding-right:18px}.box-h,.today-h,.zkey,.note{padding-left:18px;padding-right:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn{transition:none}}
+a.hl{display:inline-flex;align-items:baseline;gap:8px}a.hl span{font-family:var(--mono);font-size:13px;color:var(--mute);transition:transform .15s,color .15s}a.hl:hover{color:var(--gold)}a.hl:hover span{color:var(--gold);transform:translateX(3px)}
+a.row{display:block;transition:background .15s}a.row:hover{background:var(--panel2)}a.row:hover .plan-n,a.row:hover .ex-n{color:var(--gold)}
+a.card{cursor:pointer}a.card:hover{border-color:var(--gold)}
+.temp p.what{color:var(--mute);font-size:13.5px}.temp p.do{margin:0;color:var(--ink);font-size:14.5px;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-left:2px solid var(--gold);border-radius:0 8px 8px 0}.temp p.do b{font-weight:500;color:var(--gold)}
+.ovw{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 12px 8px;margin:12px 0 8px}.ovh{margin:0 0 6px;font-size:13px;color:var(--ink2)}.ovh span{display:block;font-size:11px;color:var(--mute)}.ovl{display:block;width:100%;height:auto}.ovl text{font-family:var(--mono);font-size:10px;fill:var(--mute)}.ovl text.el{font-family:var(--sans);font-size:11.5px;font-weight:500}
+.prow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;font-size:13px;color:var(--ink2)}.prow i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px}.prow b{font-family:var(--serif);font-weight:400;font-size:15.5px;color:var(--ink);margin-left:3px}.prow small{color:var(--mute);font-size:11px}
+/* Card polish, 19 Dec 2026: group colour on the card edge and icon tile; zone colour as a rail on plan rows */
+.g-m{--g:var(--gold)}.g-c{--g:var(--teal)}.g-i{--g:var(--violet)}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel) 62%);box-shadow:inset 0 2px 0 var(--g),inset 0 1px 0 rgba(255,255,255,.03)}
+.card .ico{background:color-mix(in srgb,var(--g) 14%,transparent);border-color:color-mix(in srgb,var(--g) 38%,transparent)}
+.card .tag{transition:color .15s,border-color .15s}
+a.card:hover{border-color:color-mix(in srgb,var(--g) 60%,var(--line2));box-shadow:inset 0 2px 0 var(--g),0 14px 32px rgba(0,0,0,.35)}
+a.card:hover .tag{color:var(--g);border-color:color-mix(in srgb,var(--g) 50%,transparent)}
+.box{box-shadow:inset 0 2px 0 var(--gold),inset 0 1px 0 rgba(255,255,255,.03)}
+.plan:has(.z-c){box-shadow:inset 3px 0 0 var(--teal)}.plan:has(.z-f){box-shadow:inset 3px 0 0 var(--gold)}.plan:has(.z-w){box-shadow:inset 3px 0 0 #4A5761}
+.exbar{height:10px;border-radius:5px}.ex-r b{color:var(--ink)}
+/* Grid backdrop, 19 Dec 2026: one continuous faint grid behind the whole page (replaces the hero's own grid) */
+body{position:relative}
+body:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;background-position:center top;opacity:.2}
+.hero:before{display:none}
+.nws{display:grid}.nw{display:grid;grid-template-columns:56px 86px minmax(0,1fr) 14px;gap:12px;align-items:baseline;padding:11px 8px;margin:0 -8px;border-bottom:1px solid var(--line);border-radius:6px;color:var(--ink2);font-size:14.5px;line-height:1.4;transition:background .15s}
+.nw:last-child{border-bottom:0}.nw:hover{background:var(--panel)}.nw:hover b,.nw:hover .na{color:var(--gold)}
+.nw time{font-family:var(--mono);font-size:12px;color:var(--mute)}.nw b{font-weight:500;color:var(--ink)}.na{color:var(--mute);font-size:12px}
+.nt{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:2px 0;text-align:center;border-radius:99px;border:1px solid}
+.nt.st{color:var(--gold);border-color:rgba(207,164,81,.45)}.nt.fi{color:var(--teal);border-color:rgba(79,179,163,.45)}.nt.de{color:var(--violet);border-color:rgba(169,155,240,.45)}.nt.re{color:#C9D1D5;border-color:var(--line2)}
+.soon.latest{color:inherit}.soon.latest .soon-h h2{font-size:21px;color:var(--ink)}.nnote{margin:10px 0 0;font-size:12px;color:var(--mute)}
+.today .blk .next li{grid-template-columns:76px minmax(0,1fr);padding:5px 0;border-bottom:0}
+@media(max-width:620px){.nw{grid-template-columns:52px minmax(0,1fr);row-gap:4px}.nw .nt{justify-self:start;padding:2px 8px;grid-column:2}.nw .nx{grid-column:1/-1}.nw .na{display:none}}
+.gcal{list-style:none;margin:0;padding:0;display:grid}
+.ge{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}.ge:first-child{border-top:0;padding-top:2px}.ge:last-child{padding-bottom:0}
+.gd{align-self:start;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 4px 6px;text-align:center;line-height:1.1}
+.gd b{display:block;font-family:var(--serif);font-weight:400;font-size:19px;color:var(--ink);white-space:nowrap}.gd span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-top:3px}.gd small{display:block;font-size:10px;color:var(--mute);margin-top:3px}
+.gt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:5px}.gt span{font-size:15px;font-weight:500;color:var(--ink);line-height:1.3}
+.gf{font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line2);border-radius:99px;padding:2px 7px;white-space:nowrap}
+.gb p{display:grid;grid-template-columns:12px minmax(0,1fr);gap:6px;margin:2px 0 0;font-size:12.5px;line-height:1.45;color:var(--mute)}.gb p b{font-weight:500;color:var(--ink2)}.gb i{font-style:normal;font-size:8px;padding-top:4px}.gb i.up{color:var(--teal)}.gb i.dn{color:var(--red)}
+.temp p.what{margin:0 0 14px}
+.act{margin:0;display:grid;border-top:1px solid var(--line)}.act div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}.act div:last-child{border-bottom:0;padding-bottom:0}
+.act dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}.act dd{margin:0;font-size:14px;color:var(--ink);line-height:1.4}
+.soon.latest{align-self:start!important}
+@media(min-width:1021px){.hero .wrap{grid-template-rows:auto 1fr}.soon.latest{margin-top:34px}}
+</style>
+<style id="polish-1220">
+.nw{margin:0;padding:19px 0;border-radius:0}@media(max-width:1020px){.nw{padding:13px 0}}.nw:hover{background:none}
+.prow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.prow>span{padding:10px 12px 11px;border-left:1px solid var(--line);white-space:nowrap}.prow>span:first-child{border-left:0}
+.prow em{display:flex;align-items:center;font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.prow b{margin-left:0;font-size:17px}
+.ovk{display:none}
+.gd b.rg{font-size:15.5px;letter-spacing:-.02em;padding:2px 0}
+.two>.box{display:flex;flex-direction:column}.two>.box>.row{flex:1;display:flex;flex-direction:column;justify-content:center}
+.principle{max-width:none}
+.cards{grid-auto-rows:1fr}
+@media(min-width:1021px){.hero .wrap{padding-bottom:56px}.soon.latest{margin-top:46px}}
+@media(max-width:620px){
+.eyebrow{font-size:10px;letter-spacing:.08em;padding:6px 11px;white-space:nowrap}
+.today-h{font-size:10px;letter-spacing:.08em;white-space:nowrap}
+.prow b{font-size:15px}.prow>span{padding:9px 8px 10px}.prow small{font-size:10px}
+.ovw{overflow:hidden}.ovl{width:121%;max-width:none}.ovl text{font-size:12px}.ovl text.el{display:none}
+.ovk{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 2px;font-size:12.5px;color:var(--ink2)}
+.ovk i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}.ovk b{font-weight:500;color:var(--ink)}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cards{grid-auto-rows:auto}.card{padding:14px}.card .tag{display:none}.card-t{margin-bottom:12px}.card h3{font-size:18px}.card p{font-size:13px;line-height:1.4}
+}
+#desk .card-t{margin-bottom:14px}#desk .card{min-height:0}
+</style>
+</head>
+<body>
+<style id="desk-tabs-home">nav.dtabs .dt-sp{flex:1 0 12px}nav.dtabs a.dt-r{color:#8D999E}nav.dtabs a.dt-r:hover{color:#E8EBEC}nav.dtabs a.dt-home[aria-current=page]{box-shadow:inset 0 -2px 0 #D9A94A;align-self:stretch}[id]{scroll-margin-top:60px}nav.dtabs .dtabs-in{max-width:1180px}nav.dtabs .dt-x{display:none}nav.dtabs a.dt{padding:0 9px}</style><style id="desk-tabs-css">/* Desk v2 shared tab bar (30 Nov 2026; order of 6 Dec 2026): the same on all five desk pages. */nav.dtabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;display:block;box-sizing:border-box;height:44px;margin:0;padding:0;background:#111517;border-bottom:1px solid #323B40;color-scheme:dark;font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}nav.dtabs .dtabs-in{display:flex;align-items:stretch;gap:2px;box-sizing:border-box;height:100%;max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));overflow-x:auto;scrollbar-width:none}nav.dtabs .dtabs-in::-webkit-scrollbar{display:none}nav.dtabs a.dt{flex:none;display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;margin:0 0 -1px;padding:0 12px;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;box-shadow:none;color:#C2C9CC;text-decoration:none;font-family:inherit;font-size:14.5px;font-weight:500;font-style:normal;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap}nav.dtabs a.dt:hover{color:#E8EBEC;text-decoration:none}nav.dtabs a.dt:focus-visible{color:#E8EBEC;outline:2px solid #D9A94A;outline-offset:-2px}nav.dtabs a.dt[aria-current=page]{color:#E8EBEC;border-bottom-color:#D9A94A;font-weight:600}nav.dtabs .dt-w,nav.dtabs .dt-s{font:inherit;color:inherit}nav.dtabs .dt-s{display:none}nav.dtabs .dt-x{color:#8D999E;font-size:12px;font-weight:400}nav.dtabs a.dt-home{flex:none;display:inline-flex;align-items:center;gap:8px;margin:0 16px 0 0;padding:0;color:#E8EBEC;text-decoration:none;font-family:'Source Serif 4','Iowan Old Style','Palatino Linotype',Georgia,serif;font-size:17px;font-weight:400;line-height:1;white-space:nowrap}nav.dtabs a.dt-home:hover{color:#D9A94A}nav.dtabs a.dt-home:focus-visible{outline:2px solid #D9A94A;outline-offset:-2px}@media (max-width:760px){nav.dtabs .dtabs-in{gap:0;padding:0 12px}nav.dtabs a.dt{padding:0 9px;font-size:13.5px}nav.dtabs .dt-w,nav.dtabs .dt-x{display:none}nav.dtabs .dt-s{display:inline}nav.dtabs a.dt-home{margin-right:8px;font-size:15.5px}}</style><nav class="dtabs" aria-label="The desk's pages"><div class="dtabs-in"><a class="dt-home" href="#top" aria-current="page" title="You are on the landing page">Chung Huynh</a><a class="dt" href="/temperature/"><span class="dt-w">Market temperature</span><span class="dt-s">Temp.</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="/metals/"><span class="dt-w">Metal prices</span><span class="dt-s">Metals</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="/gold-calendar/"><span class="dt-w">Gold Calendar</span><span class="dt-s">Gold cal.</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="/news/"><span class="dt-w">News</span><span class="dt-s">News</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="/news/#financings"><span class="dt-w">Financings</span><span class="dt-s">Financings</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="/news/#studies"><span class="dt-w">Studies</span><span class="dt-s">Studies</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="/news/#entry-plans"><span class="dt-w">Entry plans</span><span class="dt-s">Plans</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="/experts/"><span class="dt-w">Experts</span><span class="dt-s">Experts</span> <span class="dt-x" aria-hidden="true">↗</span></a><span class="dt-sp" aria-hidden="true"></span><a class="dt dt-r" href="#writing">Writing</a><a class="dt dt-r" href="#about">About</a></div></nav>
+
+<div class="hero" id="top"><div class="wrap">
+<div>
+<p class="eyebrow k"><i></i>296 companies · updated every trading day</p>
+<h1>Independent research on the small miners behind <em>scarce inputs</em>.</h1>
+<p class="sub">Read from the companies' own filings. Every number dated and sourced.</p>
+<p class="lede">Gold, silver, copper and critical-minerals juniors: every news release, every financing, every economic study, and step-by-step entry plans for the few worth owning. Plus a market thermometer and a scorecard of the experts.</p>
+<div class="cta"><a class="btn pri" href="/news/">Open the desk →</a><a class="btn" href="/scarce-inputs-thesis/">Why these metals? Read the thesis</a></div>
+</div>
+<div class="soon latest" aria-label="Latest from the desk">
+<div class="soon-h"><h2>Latest from the desk</h2><a class="k" href="/news/">All news →</a></div>
+<div class="nws"><!--@NEWS--></div>
+<p class="nnote">Studies, financings, deals and resource updates from the past week. Each line opens the original release.</p>
+</div>
+
+<aside class="today" aria-label="Today on the desk">
+<div class="today-h k"><span class="l"><i></i>Today on the desk</span><span class="r"><!--@CLOSE_DATE_Y--></span></div>
+<div class="blk">
+<div class="blk-t"><h2><a class="hl" href="/temperature/">Market temperature <span>→</span></a></h2><span class="k"><!--@TEMP_DATE--></span></div>
+<!--@TEMP-->
+</div>
+<div class="blk">
+<div class="blk-t"><h2><a class="hl" href="/metals/">Metals <span>→</span></a></h2><span class="k"><!--@CLOSE_DATE--></span></div>
+<!--@PROW-->
+<div class="ovw"><!--@CHART--></div>
+
+<p class="src">Gold, silver: COMEX front-month close (FMP). Copper: LME cash settlement (Westmetall). S&amp;P 500: index close (FMP).</p>
+</div>
+<div class="blk">
+<div class="blk-t"><h2><a class="hl" href="/gold-calendar/">Coming up for gold <span>→</span></a></h2><span class="k">Next key dates</span></div>
+<!--@GCAL-->
+</div>
+</aside>
+</div></div>
+
+<div class="wrap">
+<section class="sec" id="desk">
+<div class="sec-h"><div><span class="k">01 · The desk</span><h2>Eight tabs, three questions</h2></div></div>
+<div class="key"><span><i style="background:var(--gold)"></i>The market: is now a good time to buy?</span><span><i style="background:var(--teal)"></i>The companies: what did they announce, what is it worth?</span><span><i style="background:var(--violet)"></i>The ideas: why these metals, whom to listen to?</span></div>
+<div class="cards"><a class="card g-m" href="/temperature/"><div class="card-t"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/></svg></span></div><span class="lab">Market</span><h3>Market temperature</h3><p>15 gauges read monthly, a crash watch every morning</p></a><a class="card g-m" href="/metals/"><div class="card-t"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 8-9"/><path d="M15 6h5v5"/></svg></span></div><span class="lab">Market</span><h3>Metal prices</h3><p>Each metal against its miners and the S&amp;P 500</p></a><a class="card g-c" href="/news/"><div class="card-t"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h11v14H5z"/><path d="M16 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg></span></div><span class="lab">Companies</span><h3>News</h3><p>Every release from 296 companies, newest first</p></a><a class="card g-c" href="/news/#financings"><div class="card-t"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.500-1.500-2.500-1.500-1.500 0-2.500.8-2.500 2s1 1.700 2.500 2 2.500.800 2.500 2-1 2-2.500 2c-1 0-2-.5-2.500-1.500M12 6.500v11"/></svg></span></div><span class="lab">Companies</span><h3>Financings</h3><p>Who raised, how much, at what discount</p></a><a class="card g-c" href="/news/#studies"><div class="card-t"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 17v-3M12 17v-6M15 17v-4"/></svg></span></div><span class="lab">Companies</span><h3>Studies</h3><p>PEA, PFS and DFS: value against market cap</p></a><a class="card g-c" href="/news/#entry-plans"><div class="card-t"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h4v-4h4v-4h4V7h4"/></svg></span></div><span class="lab">Companies</span><h3>Entry plans</h3><p>When to buy, and in what pieces</p></a><a class="card g-i" href="/experts/"><div class="card-t"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span></div><span class="lab">Ideas</span><h3>Experts</h3><p>Philosophy, theses and forecasters’ track records</p></a><a class="card g-i" href="/scarce-inputs-thesis/"><div class="card-t"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v13"/></svg></span></div><span class="lab">Ideas</span><h3>The Scarce Inputs Thesis</h3><p>Why these metals, and what would prove it wrong</p></a></div>
+</section>
+
+<section class="sec">
+<div class="sec-h"><div><span class="k">02 · Right now</span><h2>Where things stand</h2></div><p>Two scoreboards the desk keeps in public: prices against plan, and forecasts against outcomes.</p></div>
+<div class="two">
+<div class="box" id="plans">
+<div class="box-h"><div class="row"><h2><a class="hl" href="/news/#entry-plans">Entry plans now <span>→</span></a></h2><span class="k">Checked daily</span></div><p>Each plan buys in steps. The bar shows the last close against the plan's two price lines.</p></div>
+<!--@PLANS-->
+<div class="zkey"><span><i style="background:var(--teal)"></i>Cheap</span><span><i style="background:var(--gold)"></i>Fair to start</span><span><i style="background:#2C363D"></i>Above the line: wait for an event</span><span><i style="background:var(--ink);width:4px;height:12px;vertical-align:-2px"></i>Last close</span></div>
+</div>
+<div class="box" id="experts">
+<div class="box-h"><div class="row"><h2><a class="hl" href="/experts/">Who's been right <span>→</span></a></h2><span class="k">Re-scored every Sunday</span></div><p>Dated calls from video interviews, 2022–2026. A call is scored only once its own deadline has passed.</p></div>
+<!--@EXPERTS-->
+<div class="note"><!--@EXPERTS_NOTE--></div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="sec-h"><div><span class="k">03 · Method</span><h2>How the desk runs</h2></div><p>The same schedule every trading day, Hamburg time.</p></div>
+<ol class="runs"><li><time>07:45</time><span>Market crash check</span></li><li><time>07:52</time><span>News, 296 companies</span></li><li><time>08:19</time><span>Late metal prices</span></li><li><time>09:12</time><span>Entry plans</span></li><li><time>10:41</time><span>Financings</span></li><li><time>11:23</time><span>New studies</span></li><li><time>16:23</time><span>Newsletter cross-check</span></li><li><time>23:50</time><span>Closing prices</span></li></ol>
+<div class="also"><span><b>SUNDAYS</b>Expert forecasts scored</span><span><b>22ND</b>Monthly temperature reading, all 15 gauges</span></div>
+<p class="principle">Every run reads the source fresh, works the numbers by script, and leaves a gap rather than a guess. A second, independent read checks every verdict before it goes up.</p>
+</section>
+
+<section class="sec two" style="gap:56px">
+<div id="writing"><div class="sec-h"><div><span class="k">04 · Writing</span><h2>Essays</h2></div></div>
+<div class="posts">
+<a href="/scarce-inputs-thesis/"><time>18 Sep 2026</time><div><h3>The Scarce Inputs Thesis</h3><p>An investment framework for hard assets in a multipolar, energy-constrained world.</p></div><span class="arr">→</span></a>
+<a href="/the-token-isnt-the-business/"><time>19 Sep 2026</time><div><h3>The Token Isn't the Business</h3><p>Why blockchain utility almost never makes a token valuable.</p></div><span class="arr">→</span></a>
+</div></div>
+<div id="about" class="about"><div class="sec-h"><div><span class="k">05 · About</span><h2>Who writes this</h2></div></div>
+<p>Chung Huynh writes from Hamburg about markets and technology, investing on a ten-year horizon in the scarce inputs every plausible future depends on.</p>
+<p class="quote">I set the rules and make the judgement calls. Claude, an AI by Anthropic, does the reading every day and writes down why.</p></div>
+</section>
+</div>
+
+<footer><div class="wrap"><span>© 2026 Chung Huynh · <a href="https://github.com/Chungwin">GitHub</a></span><span style="max-width:560px">Educational research, not personal financial advice. Small mining companies can lose most of their value.</span></div></footer>
+</body>
+</html>

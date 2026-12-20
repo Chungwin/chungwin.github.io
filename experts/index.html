@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experts</title>
+<meta name="claude:search" content="A landing page that collects what the Equity Research desk learns from outside experts, in three sections: investment philosophy (Howard Marks), investment theses (Rick Rule on precious metals and natural resources, the AI trade with Steve Eisman and other voices, and a fact-checked gold thesis from Bravos Research on China and the gold price), and analyst track records that score the forecasts of Mohamed El-Erian, Dan Niles, Rick Rule and Tom Lee against what happened. Each card has the core idea in one sentence, dated positions, cautions and a link to the full page. Expert directory, investor profiles, thesis tracker. A fourth section lists who predicted what for the current quarter and for 2027.">
+<style>
+/* Desk style v1 (13 Dec 2026): one dark look on every desk page (tokens, header, cards). */
+:root{color-scheme:dark;--bg:#111517;--panel:#181D20;--raised:#1E2427;--line:#262E32;--line2:#323B40;--ink:#E8EBEC;--ink2:#C2C9CC;--muted:#8D999E;
+--accent:#D9A94A;--story:#E9A27A;--blue:#89A8DC;--good:#5FB596;--warn:#E2B04A;--bad:#E0674B;
+--sans:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3,h4{text-wrap:balance;margin:0}
+p{margin:0 0 .8rem}a{color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+b{font-weight:600}
+.s1{--c:var(--accent)}.s2{--c:var(--story)}.s3{--c:var(--blue)}
+
+.head{padding:0 0 22px;border-bottom:1px solid var(--line)}
+.eyebrow{margin:24px 0 0;font-size:13px;color:var(--muted);letter-spacing:.02em}
+.head h1{font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.01em;margin:4px 0 8px}
+.head .lede{color:var(--ink2);max-width:72ch;margin:0 0 8px}
+.head .meta,.head .notice{color:var(--muted);font-size:13.5px;margin:6px 0 0}
+
+/* contents strip */
+.toc{display:grid;margin:24px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toc a{display:block;padding:14px 18px 16px;text-decoration:none;color:var(--ink2);border-top:1px solid var(--line);box-shadow:inset 0 2px 0 var(--c)}
+.toc a:first-child{border-top:0}
+@media (min-width:760px){.toc{grid-template-columns:repeat(4,minmax(0,1fr))}.toc a{border-top:0;border-left:1px solid var(--line)}.toc a:first-child{border-left:0}}
+.toc a:hover{background:var(--raised)}
+.no{font:500 13px var(--mono);letter-spacing:.06em;color:var(--c)}
+.toc .no{display:flex;justify-content:space-between;margin-bottom:6px}.toc .no i{font-style:normal;color:var(--muted)}
+.toc b{display:block;color:var(--ink);font-size:17px;line-height:1.3}
+.toc .d{display:block;font-size:14px;line-height:1.4;margin-top:3px}
+.toc .w{display:block;font-size:13px;color:var(--muted);line-height:1.4;margin-top:10px}
+
+/* sections */
+.sec{padding:44px 0 0;scroll-margin-top:36px}
+.sech{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding-bottom:12px;border-bottom:1px solid var(--line2)}
+.sech h2{font-size:22px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+.sech .ct{margin-left:auto;font-size:13px;color:var(--muted)}
+.sech p{flex:0 0 100%;max-width:none;color:var(--ink2);font-size:14.5px;margin:0}
+.grid{display:grid;gap:12px;padding:14px 0 0}
+@media (min-width:860px){.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* cards */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.kick{font-size:13px;color:var(--muted);letter-spacing:.02em}
+.card h3{font-size:21px;line-height:1.25;font-weight:600;margin-top:2px}
+.who{color:var(--muted);font-size:14.5px;line-height:1.45;margin:4px 0 0;max-width:72ch}
+.thesis{background:var(--raised);border-left:2px solid var(--c);border-radius:0 6px 6px 0;padding:10px 14px 12px}
+.thesis span{display:block;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.02em;margin-bottom:2px}
+.thesis p{margin:0;font-size:16px;line-height:1.45;max-width:78ch}
+.card h4{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.02em;margin:0 0 6px}
+.card ul{margin:0;padding-left:18px;color:var(--ink2);font-size:15px}li{margin:4px 0;line-height:1.45}li b{color:var(--ink)}
+.card li::marker{color:var(--line2)}
+.cols{display:grid;gap:16px}
+@media (min-width:760px){.wide .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}}
+.care{font-size:14px;line-height:1.5;color:var(--ink2);margin:0}
+.care b{color:var(--ink)}
+.cf{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-top:14px;border-top:1px solid var(--line)}
+.go{display:inline-flex;align-items:center;gap:6px;font:500 14.5px var(--sans);color:var(--accent);text-decoration:none;padding:6px 14px;border:1px solid var(--line2);border-radius:999px;white-space:nowrap}
+.go:hover{border-color:var(--accent)}
+.meta{font-size:13px;color:var(--muted);margin:0}
+.cf .meta{flex:1 1 16rem}
+
+/* score */
+.bar{display:flex;gap:2px;height:8px;border-radius:999px;overflow:hidden}
+.bar i{display:block;min-width:2px}
+.score{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:14px;color:var(--ink2)}
+.score span{white-space:nowrap}.score b{font:500 15px var(--mono);margin-right:4px}
+
+
+.foot{padding:24px 0 48px;color:var(--ink2);font-size:14.5px;border-top:1px solid var(--line);margin-top:32px}
+.foot h2{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.02em;margin-bottom:6px}
+.foot p{max-width:72ch}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style id="site-fix">nav.dtabs .dt-x{display:none}</style>
+</head>
+<body id="top">
+<style id="desk-tabs-css">/* Desk v2 shared tab bar (30 Nov 2026; order of 6 Dec 2026): the same on all five desk pages. */nav.dtabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;display:block;box-sizing:border-box;height:44px;margin:0;padding:0;background:#111517;border-bottom:1px solid #323B40;color-scheme:dark;font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}nav.dtabs .dtabs-in{display:flex;align-items:stretch;gap:2px;box-sizing:border-box;height:100%;max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));overflow-x:auto;scrollbar-width:none}nav.dtabs .dtabs-in::-webkit-scrollbar{display:none}nav.dtabs a.dt{flex:none;display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;margin:0 0 -1px;padding:0 12px;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;box-shadow:none;color:#C2C9CC;text-decoration:none;font-family:inherit;font-size:14.5px;font-weight:500;font-style:normal;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap}nav.dtabs a.dt:hover{color:#E8EBEC;text-decoration:none}nav.dtabs a.dt:focus-visible{color:#E8EBEC;outline:2px solid #D9A94A;outline-offset:-2px}nav.dtabs a.dt[aria-current=page]{color:#E8EBEC;border-bottom-color:#D9A94A;font-weight:600}nav.dtabs .dt-w,nav.dtabs .dt-s{font:inherit;color:inherit}nav.dtabs .dt-s{display:none}nav.dtabs .dt-x{color:#8D999E;font-size:12px;font-weight:400}nav.dtabs a.dt-home{flex:none;display:inline-flex;align-items:center;gap:8px;margin:0 16px 0 0;padding:0;color:#E8EBEC;text-decoration:none;font-family:'Source Serif 4','Iowan Old Style','Palatino Linotype',Georgia,serif;font-size:17px;font-weight:400;line-height:1;white-space:nowrap}nav.dtabs a.dt-home:hover{color:#D9A94A}nav.dtabs a.dt-home:focus-visible{outline:2px solid #D9A94A;outline-offset:-2px}@media (max-width:760px){nav.dtabs .dtabs-in{gap:0;padding:0 12px}nav.dtabs a.dt{padding:0 9px;font-size:13.5px}nav.dtabs .dt-w,nav.dtabs .dt-x{display:none}nav.dtabs .dt-s{display:inline}nav.dtabs a.dt-home{margin-right:8px;font-size:15.5px}}</style><nav class="dtabs" aria-label="The desk's pages"><div class="dtabs-in"><a class="dt-home" href="/">Chung Huynh</a><a class="dt" href="/temperature/"><span class="dt-w">Market temperature</span><span class="dt-s">Temp.</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="/metals/"><span class="dt-w">Metal prices</span><span class="dt-s">Metals</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="/gold-calendar/"><span class="dt-w">Gold Calendar</span><span class="dt-s">Gold cal.</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="/news/"><span class="dt-w">News</span><span class="dt-s">News</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="/news/#financings"><span class="dt-w">Financings</span><span class="dt-s">Financings</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="/news/#studies"><span class="dt-w">Studies</span><span class="dt-s">Studies</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="/news/#entry-plans"><span class="dt-w">Entry plans</span><span class="dt-s">Plans</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="#top" aria-current="page"><span class="dt-w">Experts</span><span class="dt-s">Experts</span></a></div></nav>
+
+<header class="head"><div class="wrap">
+<p class="eyebrow">Metals desk · Chung Huynh</p>
+<h1>Experts</h1>
+<p class="lede">What we learn from investors and analysts outside the desk: how they think, what they expect, and how often their forecasts came true. Every card links to the full page.</p>
+<p class="meta">1 philosophy · 3 theses · 4 track records · 50 dated predictions · updated 19 Dec 2026</p>
+<p class="notice">These are the experts' views, not ours. Educational research, not personal financial advice.</p>
+</div></header>
+
+<main class="wrap">
+
+<nav class="toc" aria-label="On this page">
+<a class="s1" href="#philosophy"><span class="no">01 <i>1 investor</i></span><b>Investment philosophy</b><span class="d">How to think about risk, price and market cycles.</span><span class="w">Howard Marks</span></a>
+<a class="s2" href="#theses"><span class="no">02 <i>3 theses</i></span><b>Investment theses</b><span class="d">Where one market is heading, and the positions that follow.</span><span class="w">Rick Rule on precious metals · The AI trade (Steve Eisman and others) · Gold Thesis (Bravos Research)</span></a>
+<a class="s3" href="#track"><span class="no">03 <i>4 forecasters</i></span><b>Analyst track records</b><span class="d">Past forecasts scored against what happened.</span><span class="w">Mohamed El-Erian · Dan Niles · Rick Rule · Tom Lee</span></a>
+<a class="s4" href="#calendar"><span class="no">04 <i>47 predictions</i></span><b>Predictions on the calendar</b><span class="d">Who expects what for this quarter and for 2027.</span><span class="w">20 due this quarter · 27 for 2027</span></a>
+</nav>
+
+<section class="sec s1" id="philosophy">
+<div class="sech"><span class="no">01</span><h2>Investment philosophy</h2><span class="ct">1 investor</span><p>How to think about risk, price and market cycles, whatever you invest in.</p></div>
+<div class="grid">
+
+<article class="card wide" id="marks">
+<div><span class="kick">Cycles, risk and investor psychology</span>
+<h3>Howard Marks</h3>
+<p class="who">Co-founder of Oaktree Capital, a lender and bond investor since 1978. Has written memos to clients for about 35 years.</p></div>
+<div class="thesis"><span>Core idea</span><p>Prices swing far more than values because of investor mood. Judge what something is worth, see where the crowd stands, and lean the other way.</p></div>
+<div class="cols">
+<div><h4>What he teaches</h4><ul>
+<li>Risk is the chance of losing money for good. Price wiggles are something else.</li>
+<li>What you pay matters more than what you buy.</li>
+<li>Most people have no edge and should take the market's average return.</li>
+<li>Shift between offence and defence in small steps. Never go to extremes.</li>
+</ul></div>
+<div><h4>Where he stood</h4><ul>
+<li><b>Aug 2025, US stocks:</b> expensive enough to cut aggressive holdings and add defensive ones (step 5 on his six-step scale).</li>
+<li><b>Dec 2025, AI:</b> probably a bubble by the pattern of history, though nobody can know yet. Hold a moderate position, and own shares in preference to lending.</li>
+<li><b>Nov 2026, AI:</b> the least predictable development in a generation. He takes no side and asks for humility and price discipline (see <a href="/experts/ai-trade/">The AI trade</a>).</li>
+</ul></div>
+</div>
+<p class="care"><b>Keep in mind.</b> He says he is no expert in stocks or technology, and bonds are his firm's business. His method has little to say about gold.</p>
+<div class="cf"><p class="meta">Based on 5 memos and talks, Aug 2024 to Dec 2025 · his Nov 2026 AI memo is covered on the AI trade page</p>
+<a class="go" href="/experts/howard-marks/">Read the seven lessons →</a></div>
+</article>
+
+</div>
+</section>
+
+<section class="sec s2" id="theses">
+<div class="sech"><span class="no">02</span><h2>Investment theses</h2><span class="ct">3 theses</span><p>A view on where one market is heading, with the positions that follow from it.</p></div>
+<div class="grid two">
+
+<article class="card" id="rule">
+<div><span class="kick">Precious metals and natural resources</span>
+<h3>Rick Rule</h3>
+<p class="who">Natural-resource investor and speculator who says he has been in the gold market since 1974. Rates mining shares in public interviews.</p></div>
+<div class="thesis"><span>Thesis</span><p>Gold moves opposite to faith in the dollar. He expects that faith to fall a long way, so he saves in gold and buys miners when they are cheap against the cash they will earn.</p></div>
+<div><h4>What he teaches</h4><ul>
+<li>Value a miner by its future cash flows against the price of the whole company.</li>
+<li>Distrust ounces in the ground, profit multiples and today's cost figures.</li>
+<li>Buy what is hated and sell what is loved.</li>
+<li>Put seven questions to every mining company, starting with price and people.</li>
+</ul></div>
+<div><h4>Where he stood</h4><ul>
+<li><b>6 Dec 2026, gold:</b> expects the dollar to lose about 75% of its buying power from 2024 to 2034 and gold to rise two to four times.</li>
+<li><b>Near term:</b> one or two more US rate rises that hurt gold and stocks, then a forced rate cut and a rally. No date given.</li>
+<li><b>Doing:</b> holding extra cash, buying gold on dips and selected mining shares.</li>
+<li><b>10 to 13 Dec 2026:</b> buying again. He is replacing the small miners he sold from October 2025 and expects gold and mining shares to stay soft until about June 2027 (his guess).</li>
+<li><b>14 to 19 Dec 2026:</b> one or two more rate rises, then a political push to cut rates in late 2027 (a day later: 2027 or 2028). Small miners as cheap as in his 50-year career, though he expects the ones he just bought to be 20 to 25% lower in 2027. Says he should have sold oil in 2026.</li>
+</ul></div>
+<p class="care"><b>Keep in mind.</b> He owns what he talks about and says his timing is weak. In our fact check 6 of his 17 gold claims held up, 4 were overstated, 3 were wrong or unsupported and 4 could not be verified. Of 12 copper claims, 3 held up, 5 were overstated or unverified and 4 were wrong.</p>
+<div class="cf"><p class="meta">Based on 8 interviews, 5 Nov to 4 Dec 2026 · snapshot frozen at 6 Dec 2026, with dated additions to 19 Dec</p>
+<a class="go" href="/experts/rick-rule-positions/">Read the position brief →</a></div>
+</article>
+
+<article class="card" id="ai-trade">
+<div><span class="kick">Several voices on one question</span>
+<h3>The AI trade</h3>
+<p class="who">Steve Eisman, Dan Niles, Howard Marks, Steve Tusa and the research channel Nanalyze on whether the AI boom is a bubble.</p></div>
+<div class="thesis"><span>Thesis</span><p>AI is real. The trade built on it is fragile, because the whole chain is paid for by two loss-making labs, Anthropic and OpenAI, with no lasting edge.</p></div>
+<div><h4>Where they agree</h4><ul>
+<li>The technology is real. The doubt is about money: who finances it and who keeps the profit.</li>
+<li>The two labs are the weak link. Debt-funded "neoclouds" (companies that rent out AI computing power) fail first.</li>
+<li>A correction or slower build is more likely than a second 2008.</li>
+</ul></div>
+<div><h4>Where they stood, Nov to Dec 2026</h4><ul>
+<li><b>Eisman:</b> leans "bubble"; odds on 9 Nov were 30% bull, 40% in between, 30% bear. Prefers suppliers and big cloud companies over the labs. On 18 Dec: the fourth quarter was the "AI unwind"; a 20 to 30% slower build-out is fine, much more risks a recession.</li>
+<li><b>Niles:</b> the build-out has to burst, no date. Trades the swings.</li>
+<li><b>Marks:</b> takes no side. <b>Tusa:</b> suppliers boom if spending holds, and have nothing else if it is cut.</li>
+</ul></div>
+<div><h4>Watch first</h4><ul>
+<li>Revenue growth at Anthropic and OpenAI · data-centre spending plans of the big cloud companies · borrowing costs of the neoclouds.</li>
+</ul></div>
+<p class="care"><b>Keep in mind.</b> All five voices are cautious, so this is a one-sided sample. They differ on how deep it goes and what triggers it. Their figures are claims we have not checked.</p>
+<div class="cf"><p class="meta">Based on 12 videos, 9 Nov to 4 Dec 2026 · snapshot dated 13 Dec 2026</p>
+<a class="go" href="/experts/ai-trade/">Read the thesis and watch list →</a></div>
+</article>
+
+<article class="card wide" id="gold-thesis" style="grid-column:1/-1">
+<div><span class="kick">China and the gold price · fact-checked</span>
+<h3>Gold Thesis</h3>
+<p class="who">Bravos Research, a YouTube research channel that also sells a paid market-timing service. From its video "China is About to Pull Off Something HUGE on Gold." of 15 Dec 2026.</p></div>
+<div class="thesis"><span>Thesis</span><p>China's record gold buying is walled off from the world price. A Hong Kong gold hub starting in early 2027 is said to remove that wall, shift pricing power from London and New York to China, and take gold to $10,000 within a few years.</p></div>
+<div><div class="bar" aria-hidden="true"><i style="flex:16;background:var(--good)"></i><i style="flex:11;background:var(--warn)"></i><i style="flex:7;background:var(--bad)"></i><i style="flex:5;background:var(--line2)"></i></div>
+<div class="score"><span style="color:var(--good)"><b>16</b>right</span><span style="color:var(--warn)"><b>11</b>partly</span><span style="color:var(--bad)"><b>7</b>wrong</span><span style="color:var(--muted)"><b>5</b>not checkable</span></div></div>
+<div class="cols">
+<div><h4>What holds up</h4><ul>
+<li>China is a huge and growing buyer: record imports, record buying of bars and coins, and 25 months of central-bank purchases.</li>
+<li>China has a motive: record-low bond yields, falling home prices and a weak share market leave savers few alternatives.</li>
+<li>Hong Kong is building a gold hub. A clearing system runs in trial with 11 banks and starts formally in the first quarter of 2027.</li>
+</ul></div>
+<div><h4>What does not</h4><ul>
+<li><b>Household demand:</b> the video says 1,358 t. Measured demand was 595 to 685 t in nine months.</li>
+<li><b>Shanghai:</b> it did not ban paper gold. Banks ended one retail product.</li>
+<li><b>The launch:</b> it does not change mainland China's import permits or capital controls, the video's own wall.</li>
+<li><b>$10,000:</b> the sum uses a gold price 15% above the real one and a historical ratio nobody can verify.</li>
+</ul></div>
+</div>
+<div><h4>Watch first</h4><ul>
+<li>Any change to mainland China's gold export rules · the Shanghai price against the London price · the share of gold trading that moves to Hong Kong and Shanghai.</li>
+</ul></div>
+<p class="care"><b>Keep in mind.</b> Our verdict: about a third of the thesis holds. The trend is real, the event and the price target are not supported. The video is also a sales pitch with a time-limited offer, and it leaves out the headwind the same channel named three weeks earlier: the Fed is raising rates.</p>
+<div class="cf"><p class="meta">Based on 1 video, 15 Dec 2026 · 39 claims checked against official and industry data on 18 Dec 2026</p>
+<a class="go" href="/experts/china-gold-fact-check/">Read the fact check and watch list →</a></div>
+</article>
+
+</div>
+</section>
+
+<section class="sec s3" id="track">
+<div class="sech"><span class="no">03</span><h2>Analyst track records</h2><span class="ct">4 forecasters</span><p>Forecasters' past calls scored against what happened, to judge how far to trust them.</p></div>
+<div class="grid two">
+
+<article class="card" id="el-erian">
+<div><span class="kick">Does the forecaster get it right?</span>
+<h3>Mohamed El-Erian</h3>
+<p class="who">Chief economic adviser at Allianz, Wharton professor and former PIMCO CEO. A regular on CNBC and Yahoo Finance with views on the Fed, rates and markets.</p></div>
+<div><div class="bar" aria-hidden="true"><i style="flex:20;background:var(--good)"></i><i style="flex:8;background:var(--warn)"></i><i style="flex:9;background:var(--bad)"></i><i style="flex:6;background:var(--line2)"></i></div>
+<div class="score"><span style="color:var(--good)"><b>20</b>right</span><span style="color:var(--warn)"><b>8</b>partly</span><span style="color:var(--bad)"><b>9</b>wrong</span><span style="color:var(--muted)"><b>6</b>open</span></div></div>
+<div class="thesis"><span>Verdict</span><p>Good at naming the forces that move markets. Unreliable on the direction of the Fed and oil in 2026, when he said four times the Fed would not raise rates and it raised them twice.</p></div>
+<div><h4>Where he was right</h4><ul>
+<li>No outright wrong call on events from 2022 to 2025, including every Fed call for 2025.</li>
+<li>Credit trouble without a systemic shock ("cockroaches, not termites", Nov 2025), so far.</li>
+<li>Bond yields staying high because of heavy government and tech borrowing (Sep 2026).</li>
+<li>2026 as a year of volatility and dispersion.</li>
+</ul></div>
+<div><h4>Where he was wrong</h4><ul>
+<li>No Fed hikes in 2026 (said four times, Jun–Jul 2026). Rates can come down (Feb 2026).</li>
+<li>Oil: the Iran fighting stays contained (13 Jul 2026) and oil inflation is behind us (20 Jul). Brent then rose from $82 to $135.51.</li>
+<li>10-year yield at 4–4.5% in late 2026. It reached 5.31%.</li>
+</ul></div>
+<p class="care"><b>Keep in mind.</b> 27 interviews chosen for one playlist, mostly short TV clips. Many answers are hedged and can't be scored. Verdicts are our reading, checked against official data.</p>
+<div class="cf"><p class="meta">Based on 27 interviews, Jun 2022 to Dec 2026 · scored 14 Dec 2026</p>
+<a class="go" href="/experts/el-erian/">See the scorecard →</a></div>
+</article>
+
+<article class="card" id="niles">
+<div><span class="kick">Does the forecaster get it right?</span>
+<h3>Dan Niles</h3>
+<p class="who">Founder and portfolio manager of Niles Investment Management, a tech-focused hedge fund, and a former semiconductor analyst. On CNBC most weeks with views on AI stocks, the Fed and the market.</p></div>
+<div><div class="bar" aria-hidden="true"><i style="flex:17;background:var(--good)"></i><i style="flex:9;background:var(--warn)"></i><i style="flex:20;background:var(--bad)"></i><i style="flex:7;background:var(--line2)"></i></div>
+<div class="score"><span style="color:var(--good)"><b>17</b>right</span><span style="color:var(--warn)"><b>9</b>partly</span><span style="color:var(--bad)"><b>20</b>wrong</span><span style="color:var(--muted)"><b>7</b>open</span></div></div>
+<div class="thesis"><span>Verdict</span><p>Good at catching turns in market mood and quick to change his mind. But he was most bullish right at the June 2026 chip-stock peak, and wrong on the Fed and oil in the first half of 2026.</p></div>
+<div><h4>Where he was right</h4><ul>
+<li>The March 2026 bottom ("rhymes with 1997–98") and the November relief rally.</li>
+<li>Fed hikes coming (Aug–Sep 2026), two weeks before the first one.</li>
+<li>Picks with a story: Cisco (2025, 2026), Apple (2026).</li>
+</ul></div>
+<div><h4>Where he was wrong</h4><ul>
+<li>Easy money and 1 point of cuts under Warsh (Jan–May 2026). The Fed hiked twice.</li>
+<li>A short Iran war and lower oil by the midterms. Brent spent 98 days above $100.</li>
+<li>"A lot more room to run" for chips (15 Jun). The chip index fell 42.5% from 22 Jun.</li>
+</ul></div>
+<p class="care"><b>Keep in mind.</b> 30 interviews chosen for one playlist, mostly short TV clips. He trades fast, so a view can flip between clips. Year-end calls are scored as of 11 Dec.</p>
+<div class="cf"><p class="meta">Based on 30 interviews, Mar 2025 to Dec 2026 · scored 13 Dec 2026</p>
+<a class="go" href="/experts/dan-niles/">See the scorecard →</a></div>
+</article>
+
+<article class="card" id="rule-track">
+<div><span class="kick">Does the forecaster get it right?</span>
+<h3>Rick Rule</h3>
+<p class="who">Natural-resource investor and speculator. Gives his market outlook and rates mining shares in several long interviews a month.</p></div>
+<div><div class="bar" aria-hidden="true"><i style="flex:3;background:var(--good)"></i><i style="flex:2;background:var(--warn)"></i><i style="flex:2;background:var(--bad)"></i><i style="flex:19;background:var(--line2)"></i></div>
+<div class="score"><span style="color:var(--good)"><b>3</b>right</span><span style="color:var(--warn)"><b>2</b>partly</span><span style="color:var(--bad)"><b>2</b>wrong</span><span style="color:var(--muted)"><b>19</b>open</span></div></div>
+<div class="thesis"><span>Verdict</span><p>Too early to judge. His short-term calls this autumn went his way, but 19 of his 26 calls run to 2027 and beyond. First draft of a scorecard that fills in as the dates pass.</p></div>
+<div><h4>Where he was right</h4><ul>
+<li>Rates a little higher and gold a little lower (5 Nov). The Fed raised on 9 Dec; gold fell 9%.</li>
+<li>Selling most of his physical silver in January 2026. Silver is 38 to 62% lower.</li>
+</ul></div>
+<div><h4>Where he was wrong</h4><ul>
+<li>He expected weaker copper and a weaker US economy in 2026, and says so himself.</li>
+<li>Early: his October 2025 sale of small miners came before a 57% rise.</li>
+</ul></div>
+<p class="care"><b>Keep in mind.</b> 16 interviews from four months, chosen for one playlist. Five of the seven scored items are his own account of past trades and views. His single-stock ratings are not scored yet.</p>
+<div class="cf"><p class="meta">Based on 16 interviews, Aug to Dec 2026 · scored 19 Dec 2026</p>
+<a class="go" href="/experts/rick-rule/">See the scorecard →</a></div>
+</article>
+
+<article class="card" id="lee">
+<div><span class="kick">Does the forecaster get it right?</span>
+<h3>Tom Lee</h3>
+<p class="who">Co-founder and head of research at Fundstrat, former chief equity strategist at JP Morgan, and chairman of BitMine, a listed company that holds Ethereum. On CNBC most weeks; known as a persistent optimist.</p></div>
+<div><div class="bar" aria-hidden="true"><i style="flex:11;background:var(--good)"></i><i style="flex:6;background:var(--warn)"></i><i style="flex:8;background:var(--bad)"></i><i style="flex:4;background:var(--line2)"></i></div>
+<div class="score"><span style="color:var(--good)"><b>11</b>right</span><span style="color:var(--warn)"><b>6</b>partly</span><span style="color:var(--bad)"><b>8</b>wrong</span><span style="color:var(--muted)"><b>4</b>open</span></div></div>
+<div class="thesis"><span>Verdict</span><p>Good at calling the rebound after a sharp fall. Unreliable on price targets, crypto and the Fed: from July 2026, as the Fed raised rates, 6 of his 10 calls were wrong.</p></div>
+<div><h4>Where he was right</h4><ul>
+<li>Stocks bottom in March 2026 (said 12 Mar) and "the bottom is in" (8 Apr). The low was 30 March.</li>
+<li>A 10–15% fall before year-end (said from May 2026). It came, 11.6%, about two months later than he said.</li>
+<li>An inflation shock is still coming (Apr 2026).</li>
+</ul></div>
+<div><h4>Where he was wrong</h4><ul>
+<li>S&amp;P 500 above 8,000, then 8,200, by the end of 2026. It was 7,066 on 11 Dec.</li>
+<li>Bitcoin above $100,000 by year-end, said in 2025 and again in 2026. All three crypto calls were wrong.</li>
+<li>No Fed hiking cycle (Jul 2026). The Fed raised twice.</li>
+<li>"Last week was the low" (9 Nov 2026). The S&amp;P 500 closed 8.5% lower on 20 Nov.</li>
+</ul></div>
+<p class="care"><b>Keep in mind.</b> 26 interviews chosen for one playlist, mostly short TV clips. Every call was bullish, so his optimism alone tells you little. He has a financial interest in Ethereum. Year-end calls are scored as of 11 Dec.</p>
+<div class="cf"><p class="meta">Based on 26 interviews, Aug 2025 to Dec 2026 · scored 14 Dec 2026</p>
+<a class="go" href="/experts/tom-lee/">See the scorecard →</a></div>
+</article>
+
+</div>
+</section>
+
+<style>
+.s4{--c:#8FC1B5}
+.per{margin:22px 0 0}.per>h3{font-size:18px;font-weight:600;margin:0 0 2px}.per>.meta{margin:0 0 6px}
+.pt{font:600 13px/1.4 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+.pl{border:1px solid var(--line);border-radius:8px;background:var(--panel);overflow:hidden}
+.pr{display:grid;grid-template-columns:9.5rem minmax(0,1fr) 8.5rem 7.5rem;gap:4px 14px;align-items:start;padding:10px 14px;border-top:1px solid var(--line);box-shadow:inset 3px 0 0 var(--c)}
+.pr:first-child{border-top:0}
+.pw{font-weight:600;font-size:14.5px;color:var(--ink);text-decoration:none}.pw:hover{text-decoration:underline}
+.pp{margin:0;font-size:14.5px;line-height:1.4;max-width:none}.pp small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.pp small.psaid{color:var(--ink2);font-weight:500}.pp small.psaid a{color:var(--accent);font-weight:400}
+.ps{font-size:13px;font-weight:600;color:var(--c)}.pc{font:400 12.5px/1.5 var(--mono);color:var(--muted)}
+@media (max-width:760px){.pr{grid-template-columns:minmax(0,1fr) auto;}.pw{grid-column:1}.ps{grid-column:2;grid-row:1;text-align:right}.pp{grid-column:1/-1}.pc{grid-column:1/-1}}
+</style>
+<section class="sec s4" id="calendar">
+<div class="sech"><span class="no">04</span><h2>Predictions on the calendar</h2><span class="ct">50 predictions</span><p>Who predicted what for this quarter and for 2027, sorted by subject and due date. Each line shows when it was said and links to the moment in the interview; each name links to that expert's own list.</p></div>
+<div class="per"><h3>This quarter, to 31 Dec 2026</h3><p class="meta">20 predictions · 4 came true · 3 partly · 7 did not · 1 going the expert's way · 5 against · 0 not started</p>
+<h4 class="pt">The Fed and interest rates</h4><div class="pl"><div class="pr" style="--c:var(--good)"><a class="pw" href="/experts/el-erian/#calendar">Mohamed El-Erian</a><p class="pp">Very hard for the Fed not to raise rates by 0.25 points on 9 Dec.<small class="psaid">Said 25 Nov 2026 · <a href="https://www.youtube.com/watch?v=1Dh6fw_zSpw&t=106s" target="_blank" rel="noopener">Watch where he says it (1:46) ↗</a></small><small>The Fed raised, effective 10 Dec. Markets had priced it at close to 100%.</small></p><span class="ps">Came true</span><span class="pc">Done, 10 Dec 2026</span></div><div class="pr" style="--c:var(--good)"><a class="pw" href="/experts/rick-rule/#calendar">Rick Rule</a><p class="pp">Another US rate rise is coming.<small class="psaid">Said 3 Dec 2026 · <a href="https://www.youtube.com/watch?v=UTzmFuYzjhk&t=2559s" target="_blank" rel="noopener">Watch where he says it (42:39) ↗</a></small><small>The Fed raised its rate from 4.00% to 4.25%, effective 10 Dec.</small></p><span class="ps">Came true</span><span class="pc">Done, 10 Dec 2026</span></div><div class="pr" style="--c:var(--good)"><a class="pw" href="/experts/dan-niles/#calendar">Dan Niles</a><p class="pp">The Fed will have to be more aggressive after the midterms.<small class="psaid">Said 25 Nov 2026 · <a href="https://www.youtube.com/watch?v=ZTPBdXxY3Ss&t=418s" target="_blank" rel="noopener">Watch where he says it (6:58) ↗</a></small><small>The Fed raised rates on 10 Dec (4.25% upper bound).</small></p><span class="ps">Came true</span><span class="pc">Done, 10 Dec 2026</span></div><div class="pr" style="--c:var(--bad)"><a class="pw" href="/experts/el-erian/#calendar">Mohamed El-Erian</a><p class="pp">No Fed rate rise in 2026 (said four times in June and July).<small class="psaid">Said 12 Jun 2026 · <a href="https://www.youtube.com/watch?v=Cgpf6JQXegw&t=182s" target="_blank" rel="noopener">Watch where he says it (3:02) ↗</a></small><small>The Fed raised on 17 Sep and 10 Dec 2026, to 4.00–4.25%.</small></p><span class="ps">Did not</span><span class="pc">31 Dec 2026</span></div><div class="pr" style="--c:var(--bad)"><a class="pw" href="/experts/el-erian/#calendar">Mohamed El-Erian</a><p class="pp">The Fed will signal one to two rate cuts for 2026.<small class="psaid">Said 6 Jan 2026 · <a href="https://www.youtube.com/watch?v=KAuyBlQRG-M&t=133s" target="_blank" rel="noopener">Watch where he says it (2:13) ↗</a></small><small>No cuts in 2026. Two rises instead.</small></p><span class="ps">Did not</span><span class="pc">31 Dec 2026</span></div><div class="pr" style="--c:var(--bad)"><a class="pw" href="/experts/el-erian/#calendar">Mohamed El-Erian</a><p class="pp">The 10-year Treasury yield trades at 4–4.5% in the second half of 2026.<small class="psaid">Said 17 Feb 2026 · <a href="https://www.youtube.com/watch?v=syNU1G20ku4&t=13s" target="_blank" rel="noopener">Watch where he says it (0:13) ↗</a></small><small>Second-half range 4.48–5.31%, average 4.88%, as scored on 13 Dec. The half-year ends on 31 Dec.</small></p><span class="ps">Did not</span><span class="pc">31 Dec 2026</span></div><div class="pr" style="--c:var(--bad)"><a class="pw" href="/experts/el-erian/#calendar">Mohamed El-Erian</a><p class="pp">2026 brings loose fiscal and monetary policy.<small class="psaid">Said 16 Dec 2025 · <a href="https://www.youtube.com/watch?v=AIFdm2U1mbQ&t=235s" target="_blank" rel="noopener">Watch where he says it (3:55) ↗</a></small><small>No Fed cut in 2026; two rises, to 4.00–4.25%. The fiscal side was not checked.</small></p><span class="ps">Did not</span><span class="pc">31 Dec 2026</span></div></div>
+<h4 class="pt">Gold and mining shares</h4><div class="pl"><div class="pr" style="--c:#7FB8A4"><a class="pw" href="/experts/rick-rule/#calendar">Rick Rule</a><p class="pp">Rates a little higher, gold a little lower, resource shares soft.<small class="psaid">Said 5 Nov 2026 · <a href="https://www.youtube.com/watch?v=ZOOHlZz_HjY&t=246s" target="_blank" rel="noopener">Watch where he says it (4:06) ↗</a></small><small>From 5 Nov to 11 Dec: Fed rate 4.00% to 4.25%, gold $4,113.50 to $3,743.70 (−9.0%), junior miners fund GDXJ $104.79 to $95.10 (−9.2%). We scored this right on 14 Dec; the year-end close is the final check.</small></p><span class="ps">Going his way</span><span class="pc">31 Dec 2026</span></div></div>
+<h4 class="pt">Stocks and AI</h4><div class="pl"><div class="pr" style="--c:var(--warn)"><a class="pw" href="/experts/dan-niles/#calendar">Dan Niles</a><p class="pp">About a 10% fall in the S&amp;P 500 before the midterms.<small class="psaid">Said 15 Sep 2026 · <a href="https://www.youtube.com/watch?v=zhygs8yEKR8&t=136s" target="_blank" rel="noopener">Watch where he says it (2:16) ↗</a></small><small>Largest fall before the vote: 5.9%. It reached 11.6% by 20 Nov, after the vote.</small></p><span class="ps">Partly true</span><span class="pc">Done, 5 Nov 2026</span></div><div class="pr" style="--c:var(--good)"><a class="pw" href="/experts/dan-niles/#calendar">Dan Niles</a><p class="pp">A choppy end to 2026 that could bring a pretty big fall.<small class="psaid">Said 20 Jan 2026 · <a href="https://www.youtube.com/watch?v=JRpULHbIVN8&t=114s" target="_blank" rel="noopener">Watch where he says it (1:54) ↗</a></small><small>S&amp;P 500 fell 11.6% from its 6 Oct record to 20 Nov.</small></p><span class="ps">Came true</span><span class="pc">31 Dec 2026</span></div><div class="pr" style="--c:var(--bad)"><a class="pw" href="/experts/dan-niles/#calendar">Dan Niles</a><p class="pp">Bullish for the rest of 2026, with only about a 5% correction.<small class="psaid">Said 29 May 2026 · <a href="https://www.youtube.com/watch?v=YUg6FDo_8Ao&t=2455s" target="_blank" rel="noopener">Watch where he says it (40:55) ↗</a></small><small>S&amp;P 500 fell 11.6% from 6 Oct to 20 Nov, and 6.8% from 29 May to 11 Dec.</small></p><span class="ps">Did not</span><span class="pc">31 Dec 2026</span></div><div class="pr" style="--c:#D98C78"><a class="pw" href="/experts/dan-niles/#calendar">Dan Niles</a><p class="pp">Upside through the end of 2026; Nvidia is his biggest position.<small class="psaid">Said 1 Jun 2026 · <a href="https://www.youtube.com/watch?v=YYArlrhF6Mo&t=86s" target="_blank" rel="noopener">Watch where he says it (1:26) ↗</a></small><small>S&amp;P 500 −7.0% and Nvidia −43.2% from 1 Jun to 11 Dec. Scored wrong on 13 Dec; final check at the year-end close.</small></p><span class="ps">Going against him</span><span class="pc">31 Dec 2026</span></div><div class="pr" style="--c:var(--warn)"><a class="pw" href="/experts/dan-niles/#calendar">Dan Niles</a><p class="pp">An AI shakeout toward the end of 2026, with OpenAI most at risk.<small class="psaid">Said 20 Jan 2026 · <a href="https://www.youtube.com/watch?v=JRpULHbIVN8&t=774s" target="_blank" rel="noopener">Watch where he says it (12:54) ↗</a></small><small>Chip stocks fell about 42% from June to November, earlier than he said. OpenAI&#x27;s fate is not yet clear.</small></p><span class="ps">Partly true</span><span class="pc">31 Dec 2026</span></div><div class="pr" style="--c:var(--warn)"><a class="pw" href="/experts/dan-niles/#calendar">Dan Niles</a><p class="pp">Intel likely wins Apple as a chip-making customer before the end of 2026.<small class="psaid">Said 1 Jun 2026 · <a href="https://www.youtube.com/watch?v=YYArlrhF6Mo&t=252s" target="_blank" rel="noopener">Watch where he says it (4:12) ↗</a></small><small>President Trump announced an Apple–Intel deal on 18 Jun. No company confirmation found.</small></p><span class="ps">Partly true</span><span class="pc">31 Dec 2026</span></div><div class="pr" style="--c:var(--bad)"><a class="pw" href="/experts/tom-lee/#calendar">Tom Lee</a><p class="pp">"Last week was the low" for stocks.<small class="psaid">Said 9 Nov 2026 · <a href="https://www.youtube.com/watch?v=VtNm9FjWYEo&t=37s" target="_blank" rel="noopener">Watch where he says it (0:37) ↗</a></small><small>The S&amp;P 500 broke that low on 17 Nov and closed at 6,910 on 20 Nov, 8.5% below where he spoke.</small></p><span class="ps">Did not</span><span class="pc">Done, 20 Nov 2026</span></div><div class="pr" style="--c:#D98C78"><a class="pw" href="/experts/tom-lee/#calendar">Tom Lee</a><p class="pp">The S&amp;P 500 ends 2026 above 8,000, later "easily above 8,200".<small class="psaid">Said 3 Jul and 15 Sep 2026 · <a href="https://www.youtube.com/watch?v=K2398Gk8R30&t=211s" target="_blank" rel="noopener">Watch where he says it (3:31) ↗</a></small><small>7,066 on 11 Dec. It needs +13% in 13 trading days to reach 8,000. Scored wrong so far.</small></p><span class="ps">Going against him</span><span class="pc">31 Dec 2026</span></div><div class="pr" style="--c:#D98C78"><a class="pw" href="/experts/tom-lee/#calendar">Tom Lee</a><p class="pp">The midterm elections clear the air and markets finish the year strongly.<small class="psaid">Said 2 Nov 2026 · <a href="https://www.youtube.com/watch?v=Gj6k6DNSR7M&t=35s" target="_blank" rel="noopener">Watch where he says it (0:35) ↗</a></small><small>The S&amp;P 500 was 6.3% lower on 11 Dec than on that day.</small></p><span class="ps">Going against him</span><span class="pc">31 Dec 2026</span></div><div class="pr" style="--c:#D98C78"><a class="pw" href="/experts/tom-lee/#calendar">Tom Lee</a><p class="pp">The fall is over and stocks rally into year-end.<small class="psaid">Said 30 Nov 2026 · <a href="https://www.youtube.com/watch?v=ZDxLU9gbQ1U&t=93s" target="_blank" rel="noopener">Watch where he says it (1:33) ↗</a></small><small>The 20 Nov low has held, but the S&amp;P 500 was 3.8% lower on 11 Dec than on 30 Nov.</small></p><span class="ps">Going against him</span><span class="pc">31 Dec 2026</span></div></div>
+<h4 class="pt">Bitcoin and crypto</h4><div class="pl"><div class="pr" style="--c:#D98C78"><a class="pw" href="/experts/tom-lee/#calendar">Tom Lee</a><p class="pp">Bitcoin ends 2026 above $100,000 and Ethereum above $5,000.<small class="psaid">Said 3 Jul 2026 · <a href="https://www.youtube.com/watch?v=kL3CAFG5MiI&t=3186s" target="_blank" rel="noopener">Watch where he says it (53:06) ↗</a></small><small>$47,724 and $1,476 on 13 Dec. Scored wrong so far. He chairs a company that holds Ethereum.</small></p><span class="ps">Going against him</span><span class="pc">31 Dec 2026</span></div></div>
+<h4 class="pt">Oil</h4><div class="pl"><div class="pr" style="--c:var(--bad)"><a class="pw" href="/experts/dan-niles/#calendar">Dan Niles</a><p class="pp">Oil is lower by the midterm elections in early November.<small class="psaid">Said 29 May 2026 · <a href="https://www.youtube.com/watch?v=YUg6FDo_8Ao&t=2071s" target="_blank" rel="noopener">Watch where he says it (34:31) ↗</a></small><small>Brent $92.88 on 29 May, $107.03 on election day (3 Nov).</small></p><span class="ps">Did not</span><span class="pc">Done, 3 Nov 2026</span></div></div>
+</div>
+<div class="per"><h3>Next year, 2027</h3><p class="meta">30 predictions · 0 came true · 0 partly · 1 did not · 4 going the expert's way · 4 against · 21 not started</p>
+<h4 class="pt">The Fed and interest rates</h4><div class="pl"><div class="pr" style="--c:var(--muted)"><a class="pw" href="/experts/el-erian/#calendar">Mohamed El-Erian</a><p class="pp">A &quot;dovish hike&quot; in December lowers the odds of rate rises in January and March 2027.<small class="psaid">Said 25 Nov 2026 · <a href="https://www.youtube.com/watch?v=1Dh6fw_zSpw&t=128s" target="_blank" rel="noopener">Watch where he says it (2:08) ↗</a></small><small>First test: the Fed meeting of 27–28 Jan 2027.</small></p><span class="ps">Not started</span><span class="pc">28 Jan 2027</span></div><div class="pr" style="--c:#7FB8A4"><a class="pw" href="/experts/el-erian/#calendar">Mohamed El-Erian</a><p class="pp">Inflation stays above the Fed&#x27;s 2% target for at least another year.<small class="psaid">Said 12 Jun 2026 · <a href="https://www.youtube.com/watch?v=Cgpf6JQXegw&t=303s" target="_blank" rel="noopener">Watch where he says it (5:03) ↗</a></small><small>Consumer price inflation was 3.68% in Nov 2026.</small></p><span class="ps">Going his way</span><span class="pc">June 2027</span></div><div class="pr" style="--c:var(--muted)"><a class="pw" href="/experts/rick-rule/#calendar">Rick Rule</a><p class="pp">Maybe one more US rate rise after December&#x27;s.<small class="psaid">Said 3 Dec 2026 · <a href="https://www.youtube.com/watch?v=UTzmFuYzjhk&t=2559s" target="_blank" rel="noopener">Watch where he says it (42:39) ↗</a></small><small>Fed rate 4.25% since 10 Dec. Next decision: the first Fed meeting of 2027.</small></p><span class="ps">Not started</span><span class="pc">During 2027, no date</span></div><div class="pr" style="--c:var(--muted)"><a class="pw" href="/experts/rick-rule/#calendar">Rick Rule</a><p class="pp">After the rises, politicians force rates back down while inflation is still high, and gold takes off.<small class="psaid">Said 3 Dec 2026 · <a href="https://www.youtube.com/watch?v=fNec94ngBMs&t=1509s" target="_blank" rel="noopener">Watch where he says it (25:09) ↗</a></small><small>No sign yet. Counts when the Fed cuts with inflation near or above today&#x27;s level.</small></p><span class="ps">Not started</span><span class="pc">During 2027 or later, no date</span></div><div class="pr" style="--c:var(--muted)"><a class="pw" href="/experts/rick-rule/#calendar">Rick Rule</a><p class="pp">Politicians force rates down in the second half of 2027, and precious metals take off.<small class="psaid">Said 17 Dec 2026 · <a href="https://www.youtube.com/watch?v=WWJhsyjs4qU&t=473s" target="_blank" rel="noopener">Watch where he says it (7:53) ↗</a></small><small>Start: Fed rate 4.25%, gold $3,734.60 on 17 Dec. A day later he widened it to 2027 or 2028.</small></p><span class="ps">Not started</span><span class="pc">31 Dec 2027</span></div><div class="pr" style="--c:var(--muted)"><a class="pw" href="/experts/dan-niles/#calendar">Dan Niles</a><p class="pp">The Fed risks a 2018-style mistake (raising rates into a slowdown), with a risk of a 20% fall in stocks.<small class="psaid">Said 11 Dec 2026 · <a href="https://www.youtube.com/watch?v=NV-vVrCWPtc&t=101s" target="_blank" rel="noopener">Watch where he says it (1:41) ↗</a></small><small>Too early.</small></p><span class="ps">Not started</span><span class="pc">No date</span></div><div class="pr" style="--c:var(--muted)"><a class="pw" href="/experts/dan-niles/#calendar">Dan Niles</a><p class="pp">The 10-year Treasury yield could reach 6%.<small class="psaid">Said 15 Sep 2026 · <a href="https://www.youtube.com/watch?v=zhygs8yEKR8&t=121s" target="_blank" rel="noopener">Watch where he says it (2:01) ↗</a></small><small>Peak 5.31% on 5 Oct; 4.93% on 10 Dec.</small></p><span class="ps">Not started</span><span class="pc">No date</span></div><div class="pr" style="--c:#D98C78"><a class="pw" href="/experts/tom-lee/#calendar">Tom Lee</a><p class="pp">Inflation is much lower, year on year, within six months.<small class="psaid">Said 24 Sep 2026 · <a href="https://www.youtube.com/watch?v=CMMPOIz9BNA&t=137s" target="_blank" rel="noopener">Watch where he says it (2:17) ↗</a></small><small>PCE inflation rose from 3.67% (Sep) to 3.84% (Oct). CPI was 3.68% in Nov.</small></p><span class="ps">Going against him</span><span class="pc">March 2027 data</span></div></div>
+<h4 class="pt">Gold and mining shares</h4><div class="pl"><div class="pr" style="--c:var(--muted)"><a class="pw" href="/experts/rick-rule/#calendar">Rick Rule</a><p class="pp">Small mining shares get a relief rally in January, then the slump continues.<small class="psaid">Said 10 Dec 2026 · <a href="https://www.youtube.com/watch?v=Rf3fNW-PwqY&t=337s" target="_blank" rel="noopener">Watch where he says it (5:37) ↗</a></small><small>Start: GDXJ $95.10 on 11 Dec. Needs a rise in January and a lower price again by spring.</small></p><span class="ps">Not started</span><span class="pc">31 Jan 2027</span></div><div class="pr" style="--c:#7FB8A4"><a class="pw" href="/experts/rick-rule/#calendar">Rick Rule</a><p class="pp">Mining shares bought in late 2026 may look like a mistake by the Toronto mining conference in early March.<small class="psaid">Said 7 Nov 2026 · <a href="https://www.youtube.com/watch?v=H0S40FXRFSY&t=618s" target="_blank" rel="noopener">Watch where he says it (10:18) ↗</a></small><small>GDXJ $107.74 on 6 Nov, $95.10 on 11 Dec (−11.7%). Lower so far, as he warned.</small></p><span class="ps">Going his way</span><span class="pc">Early Mar 2027</span></div><div class="pr" style="--c:#7FB8A4"><a class="pw" href="/experts/rick-rule/#calendar">Rick Rule</a><p class="pp">A buyer of the gold miners fund GDX may regret it by spring.<small class="psaid">Said 3 Dec 2026 · <a href="https://www.youtube.com/watch?v=fNec94ngBMs&t=1163s" target="_blank" rel="noopener">Watch where he says it (19:23) ↗</a></small><small>GDX $82.86 on 4 Dec, $78.86 on 11 Dec (−4.8%). &quot;Spring&quot; read as 30 Apr.</small></p><span class="ps">Going his way</span><span class="pc">30 Apr 2027</span></div><div class="pr" style="--c:var(--muted)"><a class="pw" href="/experts/rick-rule/#calendar">Rick Rule</a><p class="pp">Gold disappoints over the next two to six months.<small class="psaid">Said 18 Dec 2026 · <a href="https://www.youtube.com/watch?v=MDyk6qp5hVQ&t=106s" target="_blank" rel="noopener">Watch where he says it (1:46) ↗</a></small><small>Start: gold $3,734.60 on 17 Dec. Overlaps his 10 Dec call below.</small></p><span class="ps">Not started</span><span class="pc">18 Jun 2027</span></div><div class="pr" style="--c:var(--muted)"><a class="pw" href="/experts/rick-rule/#calendar">Rick Rule</a><p class="pp">Gold stays soft for perhaps the first six months of 2027; mining shares can be bought at low prices until about June.<small class="psaid">Said 10 Dec 2026 · <a href="https://www.youtube.com/watch?v=Sm0wO1pp8G0&t=230s" target="_blank" rel="noopener">Watch where he says it (3:50) ↗</a></small><small>Start: gold $3,745.80 on 10 Dec. The six months begin in January. He calls the timing a guess.</small></p><span class="ps">Not started</span><span class="pc">30 Jun 2027</span></div><div class="pr" style="--c:var(--muted)"><a class="pw" href="/experts/rick-rule/#calendar">Rick Rule</a><p class="pp">Gold miners report at least four quarters of bad surprises on earnings and cash flow.<small class="psaid">Said 3 Dec 2026 · <a href="https://www.youtube.com/watch?v=fNec94ngBMs&t=1202s" target="_blank" rel="noopener">Watch where he says it (20:02) ↗</a></small><small>First check with the results for the fourth quarter of 2026, due in February 2027.</small></p><span class="ps">Not started</span><span class="pc">Results to Q3 2027</span></div><div class="pr" style="--c:var(--muted)"><a class="pw" href="/experts/rick-rule/#calendar">Rick Rule</a><p class="pp">Takeovers in mining turn white hot in 2027 if share prices stay low.<small class="psaid">Said 7 Nov 2026 · <a href="https://www.youtube.com/watch?v=H0S40FXRFSY&t=1229s" target="_blank" rel="noopener">Watch where he says it (20:29) ↗</a></small><small>Counts if the number and value of gold and silver miner takeovers in 2027 clearly beat 2026.</small></p><span class="ps">Not started</span><span class="pc">31 Dec 2027</span></div><div class="pr" style="--c:var(--muted)"><a class="pw" href="/experts/rick-rule/#calendar">Rick Rule</a><p class="pp">Someone who buys mining shares now may be unhappy at the end of 2027 (and delighted in 2030).<small class="psaid">Said 13 Dec 2026 · <a href="https://www.youtube.com/watch?v=-NQCVqV9r1k&t=258s" target="_blank" rel="noopener">Watch where he says it (4:18) ↗</a></small><small>Start: GDX $78.86 and GDXJ $95.10 on 11 Dec.</small></p><span class="ps">Not started</span><span class="pc">31 Dec 2027</span></div></div>
+<h4 class="pt">Stocks and AI</h4><div class="pl"><div class="pr" style="--c:var(--bad)"><a class="pw" href="/experts/dan-niles/#calendar">Dan Niles</a><p class="pp">The chip trade has a lot more room to run until early 2027.<small class="psaid">Said 15 Jun 2026 · <a href="https://www.youtube.com/watch?v=ZFfRxEXCzOU&t=219s" target="_blank" rel="noopener">Watch where he says it (3:39) ↗</a></small><small>The chip index peaked a week later (22 Jun), then fell 42.5% by 20 Nov.</small></p><span class="ps">Did not</span><span class="pc">Early 2027</span></div><div class="pr" style="--c:#D98C78"><a class="pw" href="/experts/dan-niles/#calendar">Dan Niles</a><p class="pp">Avoid software shares entirely until at least early 2027.<small class="psaid">Said 17 May 2026 · <a href="https://www.youtube.com/watch?v=A7oCLKHbxvs&t=2331s" target="_blank" rel="noopener">Watch where he says it (38:51) ↗</a></small><small>The software fund IGV rose 5.8% from 15 May to 11 Dec while the S&amp;P 500 fell 4.6%. Scored wrong so far.</small></p><span class="ps">Going against him</span><span class="pc">Early 2027</span></div><div class="pr" style="--c:var(--muted)"><a class="pw" href="/experts/dan-niles/#calendar">Dan Niles</a><p class="pp">AI stocks fall 30–50% sometime in early 2027.<small class="psaid">Said 11 May 2026 · <a href="https://www.youtube.com/watch?v=Tq03o6t7DY4&t=1666s" target="_blank" rel="noopener">Watch where he says it (27:46) ↗</a></small><small>Window not reached. The chip index had already fallen 42.5% by 20 Nov 2026.</small></p><span class="ps">Not started</span><span class="pc">Early 2027</span></div><div class="pr" style="--c:#D98C78"><a class="pw" href="/experts/dan-niles/#calendar">Dan Niles</a><p class="pp">Intel is worth holding for 12 months even after doubling.<small class="psaid">Said 24 Apr 2026 · <a href="https://www.youtube.com/watch?v=2uZRTr2HgFM&t=107s" target="_blank" rel="noopener">Watch where he says it (1:47) ↗</a></small><small>Intel $82.54 then, $54.65 on 11 Dec (−33.8%).</small></p><span class="ps">Going against him</span><span class="pc">24 Apr 2027</span></div><div class="pr" style="--c:var(--muted)"><a class="pw" href="/experts/dan-niles/#calendar">Dan Niles</a><p class="pp">The data-centre build-out slows after the midterms, and AI problems show in companies&#x27; outlooks for the first quarter of 2027.<small class="psaid">Said 11 Dec 2026 · <a href="https://www.youtube.com/watch?v=NV-vVrCWPtc&t=39s" target="_blank" rel="noopener">Watch where he says it (0:39) ↗</a></small><small>Too early.</small></p><span class="ps">Not started</span><span class="pc">Q1 2027 results</span></div><div class="pr" style="--c:var(--muted)"><a class="pw" href="/experts/el-erian/#calendar">Mohamed El-Erian</a><p class="pp">Within a year the Fed drops its &quot;dot plot&quot; of rate forecasts, AI financing gets harder, and the big risk of 2027 is an accident in tech.<small class="psaid">Said 10 Dec 2026 · <a href="https://www.youtube.com/watch?v=RVuS8KK6om4&t=162s" target="_blank" rel="noopener">Watch where he says it (2:42) ↗</a></small><small>Nothing to score yet.</small></p><span class="ps">Not started</span><span class="pc">Dec 2027</span></div><div class="pr" style="--c:#D98C78"><a class="pw" href="/experts/tom-lee/#calendar">Tom Lee</a><p class="pp">Best entry point in 18 months: stocks return 15% or more over 12 months.<small class="psaid">Said 27 Nov 2026 · <a href="https://www.youtube.com/watch?v=1pCYpepr2WI&t=137s" target="_blank" rel="noopener">Watch where he says it (2:17) ↗</a></small><small>S&amp;P 500 7,297 that day, 7,066 on 11 Dec (−3.2%). Two weeks of twelve months.</small></p><span class="ps">Going against him</span><span class="pc">27 Nov 2027</span></div><div class="pr" style="--c:var(--muted)"><a class="pw" href="/experts/tom-lee/#calendar">Tom Lee</a><p class="pp">2027 brings a double-digit gain for the S&amp;P 500, possibly 20%, and a Fed turn toward lower rates.<small class="psaid">Said 30 Nov 2026 · <a href="https://www.youtube.com/watch?v=ZDxLU9gbQ1U&t=404s" target="_blank" rel="noopener">Watch where he says it (6:44) ↗</a></small><small>Nothing to score yet. The Fed raised rates on 10 Dec.</small></p><span class="ps">Not started</span><span class="pc">Dec 2027</span></div><div class="pr" style="--c:var(--muted)"><a class="pw" href="/experts/tom-lee/#calendar">Tom Lee</a><p class="pp">The correction is followed by a V-shaped rebound, unless the economy breaks.<small class="psaid">Said 3 Jul 2026 · <a href="https://www.youtube.com/watch?v=kL3CAFG5MiI&t=2174s" target="_blank" rel="noopener">Watch where he says it (36:14) ↗</a></small><small>The correction came (−11.6%). Three weeks after the low the S&amp;P 500 was 2.3% above it.</small></p><span class="ps">Not started</span><span class="pc">No date</span></div></div>
+<h4 class="pt">Oil</h4><div class="pl"><div class="pr" style="--c:var(--muted)"><a class="pw" href="/experts/dan-niles/#calendar">Dan Niles</a><p class="pp">Oil is lower at the end of 2027 than now.<small class="psaid">Said 11 Dec 2026 · <a href="https://www.youtube.com/watch?v=NV-vVrCWPtc&t=55s" target="_blank" rel="noopener">Watch where he says it (0:55) ↗</a></small><small>Start: Brent $101.36 on 8 Dec 2026.</small></p><span class="ps">Not started</span><span class="pc">31 Dec 2027</span></div><div class="pr" style="--c:var(--muted)"><a class="pw" href="/experts/rick-rule/#calendar">Rick Rule</a><p class="pp">Oil and oil shares end 2027 lower, then are dramatically higher in 2030–31.<small class="psaid">Said 18 Dec 2026 · <a href="https://www.youtube.com/watch?v=MDyk6qp5hVQ&t=2474s" target="_blank" rel="noopener">Watch where he says it (41:14) ↗</a></small><small>Start: Brent $89.66 a barrel and the energy fund XLE $58.69 on 17 Dec.</small></p><span class="ps">Not started</span><span class="pc">31 Dec 2027</span></div><div class="pr" style="--c:var(--muted)"><a class="pw" href="/experts/el-erian/#calendar">Mohamed El-Erian</a><p class="pp">If the Strait of Hormuz reopens, oil falls to $60–70, not $40–50.<small class="psaid">Said 8 Sep 2026 · <a href="https://www.youtube.com/watch?v=iugxqNXLKXY&t=139s" target="_blank" rel="noopener">Watch where he says it (2:19) ↗</a></small><small>The condition has not happened yet.</small></p><span class="ps">Not started</span><span class="pc">No date</span></div></div>
+<h4 class="pt">Copper and big miners</h4><div class="pl"><div class="pr" style="--c:#7FB8A4"><a class="pw" href="/experts/rick-rule/#calendar">Rick Rule</a><p class="pp">Copper could easily be lower in six months.<small class="psaid">Said 16 Nov 2026 · <a href="https://www.youtube.com/watch?v=esm674alBQI&t=2006s" target="_blank" rel="noopener">Watch where he says it (33:26) ↗</a></small><small>Copper futures $6.00 a pound on 16 Nov, $5.39 on 11 Dec (−10.1%).</small></p><span class="ps">Going his way</span><span class="pc">16 May 2027</span></div><div class="pr" style="--c:var(--muted)"><a class="pw" href="/experts/rick-rule/#calendar">Rick Rule</a><p class="pp">BHP, Rio Tinto and Glencore shares stay soft for about six months.<small class="psaid">Said 16 Nov 2026 · <a href="https://www.youtube.com/watch?v=esm674alBQI&t=2050s" target="_blank" rel="noopener">Watch where he says it (34:10) ↗</a></small><small>Start prices for 16 Nov not recorded yet (our data plan does not cover them). To be added at the first monthly check.</small></p><span class="ps">Not started</span><span class="pc">16 May 2027</span></div></div>
+</div>
+<p class="meta" style="margin-top:14px">Statuses as on each expert's own page: Rick Rule, El-Erian and Tom Lee checked 14 Dec 2026, Niles scored 13 Dec 2026, all with prices to 11 Dec. Oil figures are quoted as on those pages; the pages use different Brent price series, so do not compare them across experts. Howard Marks and the AI trade page give no dated forecasts and are not listed.</p>
+</section>
+
+<footer class="foot">
+<h2>How to read this page</h2>
+<p>Each card is a short summary of a longer page, which names its sources and says what has been checked. Positions carry the date they were stated and can be out of date. An expert's figures are his own claims unless the linked page says we checked them.</p>
+<p>Educational research, not personal financial advice.</p>
+</footer>
+</main>
+<style id="desk-grid">/* Desk grid v1 (19 Dec 2026): one faint continuous grid behind every desk page; see desk-style.md */body:not(#_):not(#__){background-image:linear-gradient(rgba(50,59,64,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(50,59,64,.16) 1px,transparent 1px);background-size:56px 56px;background-position:center top}</style>
+</body>
+</html>

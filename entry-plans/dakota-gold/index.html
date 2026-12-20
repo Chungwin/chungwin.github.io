@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dakota Gold entry plan</title>
+<meta name="claude:search" content="An entry plan for Dakota Gold (NYSE American: DC), a US gold developer, written as educational research. It splits a position into four tranches tied to events, shows price zones in US dollars and euros, a timeline, a peer comparison and a dilution calculator with sliders. A plain research page with tiles, bars and cards; also called a staged buying plan or tranche plan.">
+<style>
+/* layout: one column, 760px; answer first, sticky price bar, then cards */
+:root{--bg:#f4f6f7;--card:#ffffff;--ink:#16212b;--mute:#56646f;--line:#d9e0e4;--acc:#0b5d6b;--accbg:#dcecee;--good:#1f6b3a;--goodbg:#dfeee3;--warn:#8a5a00;--warnbg:#f6ead0;--bad:#9b2c2c;--badbg:#f6e1e1;--disp:"Source Serif 4",Georgia,serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10171c;--card:#19232a;--ink:#e8eef1;--mute:#9aa9b3;--line:#2c3a43;--acc:#6fc3cf;--accbg:#173a41;--good:#7fd09a;--goodbg:#173524;--warn:#e6bd6a;--warnbg:#3a2f14;--bad:#f0a0a0;--badbg:#3d1e1e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#10171c;--card:#19232a;--ink:#e8eef1;--mute:#9aa9b3;--line:#2c3a43;--acc:#6fc3cf;--accbg:#173a41;--good:#7fd09a;--goodbg:#173524;--warn:#e6bd6a;--warnbg:#3a2f14;--bad:#f0a0a0;--badbg:#3d1e1e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:20px 16px 56px;display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:var(--disp);font-weight:600;text-wrap:balance;margin:0}
+h1{font-size:30px;line-height:1.15}h2{font-size:21px;line-height:1.25}
+p{margin:0}.mute{color:var(--mute)}.small{font-size:13.5px}.num{font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.sec{display:flex;flex-direction:column;gap:12px}
+a{color:var(--acc)}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style id="site-fix">nav.dtabs .dt-x{display:none}</style>
+</head>
+<body>
+<style id="desk-tabs-css">/* Desk v2 shared tab bar (30 Nov 2026; order of 6 Dec 2026): the same on all five desk pages. */nav.dtabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;display:block;box-sizing:border-box;height:44px;margin:0;padding:0;background:#111517;border-bottom:1px solid #323B40;color-scheme:dark;font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}nav.dtabs .dtabs-in{display:flex;align-items:stretch;gap:2px;box-sizing:border-box;height:100%;max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));overflow-x:auto;scrollbar-width:none}nav.dtabs .dtabs-in::-webkit-scrollbar{display:none}nav.dtabs a.dt{flex:none;display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;margin:0 0 -1px;padding:0 12px;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;box-shadow:none;color:#C2C9CC;text-decoration:none;font-family:inherit;font-size:14.5px;font-weight:500;font-style:normal;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap}nav.dtabs a.dt:hover{color:#E8EBEC;text-decoration:none}nav.dtabs a.dt:focus-visible{color:#E8EBEC;outline:2px solid #D9A94A;outline-offset:-2px}nav.dtabs a.dt[aria-current=page]{color:#E8EBEC;border-bottom-color:#D9A94A;font-weight:600}nav.dtabs .dt-w,nav.dtabs .dt-s{font:inherit;color:inherit}nav.dtabs .dt-s{display:none}nav.dtabs .dt-x{color:#8D999E;font-size:12px;font-weight:400}nav.dtabs a.dt-home{flex:none;display:inline-flex;align-items:center;gap:8px;margin:0 16px 0 0;padding:0;color:#E8EBEC;text-decoration:none;font-family:'Source Serif 4','Iowan Old Style','Palatino Linotype',Georgia,serif;font-size:17px;font-weight:400;line-height:1;white-space:nowrap}nav.dtabs a.dt-home:hover{color:#D9A94A}nav.dtabs a.dt-home:focus-visible{outline:2px solid #D9A94A;outline-offset:-2px}@media (max-width:760px){nav.dtabs .dtabs-in{gap:0;padding:0 12px}nav.dtabs a.dt{padding:0 9px;font-size:13.5px}nav.dtabs .dt-w,nav.dtabs .dt-x{display:none}nav.dtabs .dt-s{display:inline}nav.dtabs a.dt-home{margin-right:8px;font-size:15.5px}}</style><nav class="dtabs" aria-label="The desk's pages"><div class="dtabs-in"><a class="dt-home" href="/">Chung Huynh</a><a class="dt" href="/temperature/"><span class="dt-w">Market temperature</span><span class="dt-s">Temp.</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="/metals/"><span class="dt-w">Metal prices</span><span class="dt-s">Metals</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="/gold-calendar/"><span class="dt-w">Gold Calendar</span><span class="dt-s">Gold cal.</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="/news/"><span class="dt-w">News</span><span class="dt-s">News</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="/news/#financings"><span class="dt-w">Financings</span><span class="dt-s">Financings</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="/news/#studies"><span class="dt-w">Studies</span><span class="dt-s">Studies</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="/news/#entry-plans" aria-current="page" title="Back to Entry plans (opens in a new tab)"><span class="dt-w">Entry plans</span><span class="dt-s">Plans</span></a><a class="dt" href="/experts/"><span class="dt-w">Experts</span><span class="dt-s">Experts</span> <span class="dt-x" aria-hidden="true">↗</span></a></div></nav>
+<main>
+
+<style>
+.kick{font-size:13px;color:var(--mute);letter-spacing:.02em}
+.answer{font-family:var(--disp);font-size:20px;line-height:1.35;font-weight:500}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tile b{display:block;font-size:24px;font-weight:600;line-height:1.2}
+.tile span{font-size:13px;color:var(--mute);display:block}
+</style>
+<header class="sec">
+<p class="eyebrow">Metals desk · Chung Huynh · <a href="/news/#entry-plans">All entry plans</a></p>
+<p class="kick">Entry plan · prices of <span id="l-kd">11 Dec 2026</span>, refreshed daily · plan written 13 Dec 2026 · Educational research, not personal financial advice.</p>
+<h1>Dakota Gold entry plan</h1>
+<p class="answer">Buy in four steps, not at once. A quarter now, the rest only as the mine gets closer to being permitted and paid for. The largest step waits for the construction financing, because that is when the number of new shares is finally known.</p>
+<p class="mute">Dakota Gold (NYSE American: DC) wants to build Richmond Hill, an open-pit gold mine in South Dakota. It has a study, cash for about two more years, and no permit or construction money yet.</p>
+<p class="small"><b>Stage:</b> <span id="x-stage"></span></p>
+<div class="tiles">
+<div class="tile"><span>Share price</span><b class="num" id="l-px">$4.08</b><span id="l-pxs">€3.78 · close of 11 Dec 2026</span></div>
+<div class="tile"><span>Market value</span><b class="num" id="l-mv">$548M</b><span id="l-mvs">134.2M shares × the price</span></div>
+<div class="tile"><span>Enterprise value</span><b class="num" id="l-ev">not loaded</b><span>market value plus debt, minus cash</span></div>
+<div class="tile"><span>Cash</span><b class="num" id="l-cash">$92M</b><span id="l-cashs">on 30 Sep 2026 · no bank debt</span></div>
+<div class="tile"><span>Study value of the mine</span><b class="num">$2.0bn</b><span>after tax, if gold is $3,500 an ounce</span></div>
+<div class="tile"><span>Price as a share of study value</span><b class="num" id="l-sv">27%</b><span id="l-svs">36% if gold falls to $3,000</span></div>
+</div>
+<p class="small mute">Study value is the net present value (NPV): all future cash the mine is expected to earn, after building costs and tax, counted in today's money. Enterprise value is what the business costs a buyer without its cash. The study value comes from the company's own pre-feasibility study of 23 Nov 2026, the second of three study levels. Gold closed at $3,744 on 11 Dec 2026.</p>
+</header>
+
+<style>
+.sticky{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 6px;border-bottom:1px solid var(--line)}
+.zwrap{position:relative;height:74px;margin-top:20px}
+.zbar{position:absolute;left:0;right:0;top:0;height:30px;display:flex;border-radius:6px;overflow:hidden;font-size:12.5px;font-weight:500}
+.zbar div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.z1{width:17%;background:var(--goodbg);color:var(--good)}.z2{width:23%;background:var(--accbg);color:var(--acc)}.z3{width:60%;background:var(--warnbg);color:var(--warn)}
+.mk{position:absolute;top:-6px;height:42px;border-left:2px solid var(--ink)}
+.ml{position:absolute;font-size:12px;white-space:nowrap;transform:translateX(-50%);color:var(--mute)}
+.ml.now{top:-22px;color:var(--ink);font-weight:600}
+@media (max-width:560px){.ml.d,.ml .e{display:none}.zwrap{height:54px}}
+</style>
+<section class="sticky" aria-label="Price zones">
+<p class="small"><b>Price zones.</b> <span class="mute">A judgement, not a forecast. They hold only while gold, the build cost and the permit path stay roughly as they are.</span></p>
+<div class="zwrap">
+<div class="zbar"><div class="z1">Cheap</div><div class="z2">Fair to start</div><div class="z3">Wait for an event</div></div>
+<div class="mk" id="l-mk" style="left:31.6%"></div>
+<span class="ml now num" id="l-ml" style="left:31.6%">Today $4.08 · €3.78</span>
+<span class="ml num" style="left:17%;top:34px">$3.35<span class="e" id="l-e1"> · €3.11</span></span>
+<span class="ml num" style="left:40%;top:34px">$4.50<span class="e" id="l-e2"> · €4.17</span></span>
+<span class="ml num" style="left:71.6%;top:34px">$6.08</span>
+<span class="ml num" style="left:90%;top:34px">$7.00</span>
+<span class="ml d" style="left:17%;top:52px">30% of value at $3,000 gold</span>
+<span class="ml d" style="left:71.6%;top:52px">Feb 2026 share sale</span>
+<span class="ml d" style="left:90%;top:52px">52-week high</span>
+</div>
+</section>
+
+<style>
+.tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
+.tr .card{display:flex;flex-direction:column;gap:6px}
+.pct{font-family:var(--disp);font-size:30px;font-weight:600;line-height:1}
+.tr h3{font-size:15.5px;font-weight:600;margin:0}
+.when{font-size:12.5px;color:var(--acc);font-weight:500}
+.big{border:2px solid var(--acc)}
+</style>
+<section class="sec">
+<h2>The four steps</h2>
+<p class="mute">Shares of one full position. How large that position is, is your own decision.</p>
+<div class="tr">
+<div class="card"><span class="pct num">25%</span><h3>Starter</h3><span class="when">Now</span><p class="small">Below $4.50 (<span id="l-e3">€4.17</span>). The share fell 18% the day after the study and trades near the low end of comparable developers.</p></div>
+<div class="card"><span class="pct num">20%</span><h3>Permit filed and study</h3><span class="when">Around mid-2027</span><p class="small">Needs both: the permit application started, and a feasibility study with a build cost still near $538M and reserves not lower.</p></div>
+<div class="card big"><span class="pct num">35%</span><h3>Construction financing</h3><span class="when">Likely late 2028</span><p class="small">Buy once the terms are public, near the price of the new shares. From then on the dilution is a fact, not a guess.</p></div>
+<div class="card"><span class="pct num">20%</span><h3>Reserve</h3><span class="when">Whenever it comes</span><p class="small">For a smaller share sale in 2027–28, a market-wide sell-off, or a drop below $3.35 (<span id="l-e4">€3.11</span>) with the plan intact.</p></div>
+</div>
+</section>
+
+<style>
+.tl{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row b{font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:500;padding:1px 8px;border-radius:99px;margin-left:4px}
+.t-w{background:var(--warnbg);color:var(--warn)}.t-g{background:var(--goodbg);color:var(--good)}
+</style>
+<section class="sec">
+<h2>What has to happen, and when</h2>
+<div class="card tl">
+<div class="row"><b>Now</b><p>Start of permitting. The company said it would file the notice that opens the state permit process in 2026. No filing found by 13 Dec 2026. <span class="tag t-w">Watch</span></p></div>
+<div class="row"><b>Mid-2027</b><p>Feasibility study, the final and most exact study. The build cost already rose 40% between the 2025 and 2026 studies, from $384M to $538M. The company aims to add at least 10% to reserves.</p></div>
+<div class="row"><b>2027–28</b><p>Cash runs low. Spending is about $33M a year against $92M of cash. A programme to sell up to $50M of new shares on the market is already open. <span class="tag t-w">Small dilution possible</span></p></div>
+<div class="row"><b>End of 2028</b><p>Permits, by the co-chair's own estimate of about 18 months of permitting. The option to buy the site from Barrick must be exercised by 31 Dec 2028. The construction financing most likely lands here.</p></div>
+<div class="row"><b>2029–30</b><p>Building and first gold. The company targets 2029. With permits only at the end of 2028, 2030 is the more cautious reading.</p></div>
+</div>
+</section>
+
+<style>
+.sl{display:grid;grid-template-columns:150px 1fr 96px;gap:10px;align-items:center;padding:6px 0}
+.sl label{font-size:14px}.sl output{font-weight:600;text-align:right}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:10px}
+.res .tile{background:var(--accbg);border-color:transparent}
+ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+@media (max-width:480px){.sl{grid-template-columns:1fr 84px}.sl label{grid-column:1/-1}}
+</style>
+<section class="sec">
+<h2>Will the mine be worth more than the dilution costs?</h2>
+<p class="mute">Building costs $538M. The company has to raise it, partly by selling new shares. Move the sliders to see what a share could be worth right after the money is raised.</p>
+<div class="card">
+<div class="sl"><label for="d">Loan instead of shares</label><input type="range" id="d" min="0" max="350" step="25" value="300"><output id="do" class="num"></output></div>
+<div class="sl"><label for="p">New shares sold at</label><input type="range" id="p" min="2.5" max="8" step="0.02" value="4.08"><output id="po" class="num"></output></div>
+<div class="sl"><label for="g">Gold price</label><input type="range" id="g" min="0" max="8" step="1" value="3"><output id="go" class="num"></output></div>
+<div class="sl"><label for="m">Market pays, of study value</label><input type="range" id="m" min="40" max="100" step="2" value="76"><output id="mo" class="num"></output></div>
+<div class="res">
+<div class="tile"><span>New shares</span><b id="ns" class="num"></b><span id="dl"></span></div>
+<div class="tile"><span>Value per share</span><b id="vs" class="num"></b><span id="ve"></span></div>
+<div class="tile"><span id="l-ag">Against $4.08 today</span><b id="x" class="num"></b><span id="nd"></span></div>
+</div>
+</div>
+<div class="card">
+<p class="small" style="font-weight:600;margin-bottom:8px">Calculation in brief, with your settings</p>
+<ol class="steps num">
+<li id="s1"></li><li id="s2"></li><li id="s3"></li><li id="s4"></li><li id="s5"></li>
+</ol>
+</div>
+<p class="small mute">The 76% is what the market paid, on the desk's measure of 13 Nov 2026, for two gold companies whose mines were funded or being built (53% and 98%). Two names is thin. Not counted: cost overruns, working capital, clean-up bonds, and any share of future gold or silver a lender takes.</p>
+<p class="small"><b>On debt.</b> A loan does mean fewer new shares. Management says it prefers a silver stream, gold sold forward and ordinary debt. A stream or forward sale hands part of future metal to the financier at a fixed low price, so it costs value without showing up as new shares. The only named lender, Orion, has made a non-binding proposal of up to $300M.</p>
+</section>
+
+<style>
+.bar{display:grid;grid-template-columns:132px 1fr 44px;gap:8px;align-items:center;font-size:14px;padding:3px 0}
+.bar i{display:block;height:16px;border-radius:0 4px 4px 0;background:var(--line)}
+.bar.me i{background:var(--acc)}.bar.me{font-weight:600}
+</style>
+<section class="sec">
+<h2>How the price compares with other developers</h2>
+<div class="card">
+<div class="bar"><span>Banyan Gold</span><i style="width:24%"></i><span class="num">20%</span></div>
+<div class="bar me"><span>Dakota Gold</span><i id="l-bw" style="width:33%"></i><span class="num" id="l-bp">27%</span></div>
+<div class="bar"><span>NexGold</span><i style="width:45%"></i><span class="num">37%</span></div>
+<div class="bar"><span>AbraSilver</span><i style="width:63%"></i><span class="num">52%</span></div>
+<div class="bar"><span>Silver Tiger</span><i style="width:100%"></i><span class="num">83%</span></div>
+</div>
+<p class="small mute">Market value as a share of each company's own study value. Dakota at the <span id="l-bd">11 Dec 2026</span> close; the others at the close before their 2026 study came out. The studies differ in level, gold price and discount rate, and a company writes its own study, so this is a rough ruler. <span id="l-pe">At NexGold's 37% a Dakota share would be $5.51 (€5.11); at Banyan's 20%, $2.98 (€2.76).</span></p>
+</section>
+
+<style>
+.rr{padding:8px 0;border-top:1px solid var(--line)}.rr:first-of-type{border-top:0}
+.rh{display:flex;justify-content:space-between;gap:10px;font-size:14.5px}.rh b{font-weight:600;white-space:nowrap}
+.rr.ok .rh b{color:var(--good)}.rr.no .rh b{color:var(--bad)}.rr.ns .rh b{color:var(--mute);font-weight:500}
+.rb{position:relative;height:10px;background:var(--line);border-radius:3px;margin-top:6px}.rb i{display:block;height:100%;border-radius:3px;background:var(--good)}.rr.no .rb i{background:var(--bad)}
+.rb u{position:absolute;top:-3px;height:16px;border-left:2px solid var(--ink)}
+.rt{position:relative;display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);margin-top:2px}.rt span:nth-child(2){position:absolute;transform:translateX(-50%);color:var(--ink)}
+.vd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;padding:10px 14px;border-radius:10px;background:var(--goodbg);color:var(--good);font-weight:600}
+.vd.warn{background:var(--warnbg);color:var(--warn)}.vd.no{background:var(--badbg);color:var(--bad)}.vd span{font-size:13px;font-weight:500}
+.wt{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}.wt th,.wt td{text-align:left;padding:4px 8px 4px 0;border-top:1px solid var(--line)}.wt th{font-weight:500;color:var(--mute);border-top:0}
+</style>
+<style>
+/* 15 Dec 2026 (Chung): everything the card's "Show details" shows is also on this page. Data: data/extra.json (by hand, from filings) and data/live.json (daily). */
+.nv{display:grid;grid-template-columns:minmax(120px,auto) 1fr auto;gap:8px 12px;align-items:center;font-size:14.5px}
+.nv u{display:block;height:14px;border-radius:3px;background:var(--line);text-decoration:none;overflow:hidden}.nv u i{display:block;height:100%;background:var(--acc)}.nv u.n i{background:var(--mute)}
+.nv b{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+ul.cl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14.5px}
+ul.cl li{display:grid;grid-template-columns:170px 1fr;gap:12px}ul.cl b{font-weight:600}
+ul.cl li.ok b::before{content:"✓ ";color:var(--good)}ul.cl li.warn b::before{content:"! ";color:var(--warn)}ul.cl li.ns b::before{content:"? ";color:var(--mute)}
+.ob{display:flex;height:14px;border-radius:4px;overflow:hidden;gap:2px;margin:4px 0}.ob i{display:block}.oa{background:var(--acc)}.ob2{background:#7FB2E5}.oc{background:var(--line)}
+ul.nw{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14.5px}ul.nw li{display:grid;grid-template-columns:60px 1fr;gap:10px}ul.nw time{color:var(--mute);font-size:13px;padding-top:1px}
+@media (max-width:560px){ul.cl li{grid-template-columns:1fr;gap:0}.nv{grid-template-columns:1fr auto}.nv u{grid-column:1/-1;order:3}}
+</style>
+<section class="sec" id="value"><h2>Price against the study value</h2><div class="card" id="x-nv"><p class="small mute">Loading…</p></div><p class="small mute" id="x-nvn"></p></section>
+<section class="sec" id="assets"><h2>One project or several?</h2><div class="card"><p id="x-as" class="small">Loading…</p><p class="small mute" id="x-ass" style="margin-top:6px"></p></div></section>
+<section class="sec" id="claims"><h2>Warrants, options, convertibles and debt</h2><p class="mute" id="x-clh">Rights to new shares, and claims that rank ahead of shareholders.</p><div class="card"><ul class="cl" id="x-cl"></ul></div><p class="small mute" id="x-cls"></p></section>
+<section class="sec" id="owners"><h2>Who owns it</h2><div class="card" id="x-own"><p class="small mute">Loading…</p></div></section>
+<section class="sec" id="news"><h2>Latest news</h2><div class="card"><ul class="nw" id="x-nw"></ul></div><p class="small mute" id="x-nws"></p></section>
+<script>
+(function(){
+var MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fd(s){var p=String(s||'').slice(0,10).split('-');return p.length===3?(+p[2])+' '+MO[+p[1]-1]+' '+p[0]:(s||'')}
+function fs(s){var p=String(s||'').slice(0,10).split('-');return p.length===3?(+p[2])+' '+MO[+p[1]-1]:(s||'')}
+function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var SYM={USD:'US$',AUD:'A$',CAD:'C$'};function mm(v,c){return (SYM[c]||'')+(v>=1000?(v/1000).toFixed(2)+'bn':Math.round(v).toLocaleString('en')+'M')}
+function $(i){return document.getElementById(i)}
+function ok(u){return /^https:\/\//.test(u||'')}
+function pc(v){return (+v).toFixed(1)+'%'}
+Promise.all([fetch('data/extra.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}),fetch('data/live.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})]).then(function(a){
+ var X=a[0],L=a[1]&&a[1].live;if(!X)return;
+ var st=$('x-stage');if(st)st.textContent=X.stage;
+ var N=X.npv,h='<div class="nv">',row=function(l,v,w,c){return '<span>'+l+'</span><u'+(c?' class="'+c+'"':'')+'><i style="width:'+Math.max(1,Math.min(100,w)).toFixed(1)+'%"></i></u><b>'+v+'</b>'};
+ h+=row('Study value (NPV)',mm(N.v,N.ccy),100,'n');
+ if(L&&L.ccy===N.ccy){if(L.mv!=null)h+=row('Market value',mm(L.mv,L.ccy)+' · '+Math.round(L.mv/N.v*100)+'%',L.mv/N.v*100);if(L.ev!=null)h+=row('Enterprise value',mm(L.ev,L.ccy)+' · '+Math.round(L.ev/N.v*100)+'%',L.ev/N.v*100);}
+ $('x-nv').innerHTML=h+'</div>';
+ $('x-nvn').textContent='Study value: the company\'s own '+N.study+' of '+fd(N.date)+', '+N.at+'. The percentages show how much of that value the share price already pays for'+(L?', at the close of '+fd(L.price_date):'')+'.';
+ $('x-as').textContent=X.assets.text;$('x-ass').textContent='Source: '+X.assets.src+'.';
+ $('x-cl').innerHTML=X.claims.items.map(function(x){return '<li class="'+e(x[2])+'"><b>'+e(x[0])+'</b><span>'+e(x[1])+'</span></li>'}).join('');
+ $('x-cls').textContent='As at '+fd(X.claims.asof)+'. Not refreshed daily. Source: '+X.claims.src+'.';
+ var O=X.owners,oh='';
+ if(L&&L.holders){var i=L.inst_pct,n=L.insider_pct,rest=(i!=null&&n!=null)?Math.max(0,100-i-n):null;
+  if(rest!=null)oh+='<div class="ob" role="img" aria-label="Institutions '+pc(i)+', insiders '+pc(n)+', everyone else '+pc(rest)+'"><i class="oa" style="flex:'+i+'"></i><i class="ob2" style="flex:'+n+'"></i><i class="oc" style="flex:'+rest+'"></i></div><p class="small">Institutions '+pc(i)+' · insiders '+pc(n)+' · everyone else '+pc(rest)+'</p>';
+  oh+='<p class="small" style="margin-top:6px"><b>Largest institutions:</b> '+L.holders.map(function(x){return e(x.n)+' '+pc(x.pct)}).join(' · ')+'</p>';
+  if(L.insiders)oh+='<p class="small" style="margin-top:4px"><b>Largest insiders:</b> '+L.insiders.map(function(x){return e(x.n)+' ('+e(x.role)+') '+pc(x.pct)}).join(' · ')+'</p>';
+  oh+='<p class="small mute" style="margin-top:6px">Institutions are funds and managers that must report their holdings ('+(L.inst_n||'')+' of them, as of '+fd(L.inst_date)+'); insiders are officers and directors. "Everyone else" is what is left and is not reported by anyone. Refreshed daily from '+e(L.own_src||'Fiscal.ai')+'.</p>';}
+ else if(O){oh+='<p class="small"><b>Substantial holders</b> (5% or more, from their own notices):</p><ul class="cl" style="margin-top:6px">'+O.rows.map(function(x){return '<li><b>'+e(x[0])+'</b><span>'+e(x[1])+'</span></li>'}).join('')+'</ul><p class="small mute" style="margin-top:6px">'+e(O.note)+'</p>';}
+ else oh='<p class="small mute">Not available.</p>';
+ $('x-own').innerHTML=oh;
+ var W=X.news;$('x-nw').innerHTML=W.items.length?W.items.map(function(x){return '<li><time>'+e(fs(x.d))+'</time><div>'+(ok(x.u)?'<a href="'+e(x.u)+'" target="_blank" rel="noopener">'+e(x.t)+'</a>':e(x.t))+' <span class="mute small">'+e(x.kind)+'</span></div></li>'}).join(''):'<li>No items yet.</li>';
+ $('x-nws').innerHTML='The newest items from the desk\'s News tab as of '+e(fd(W.asof))+'; not refreshed daily on this page. <a href="/news/">All news on the News tab ↗</a>';
+}).catch(function(){});
+})();
+</script>
+<section class="sec" id="rule">
+<h2>Against Rick Rule's rules of thumb</h2>
+<p class="mute">Rick Rule, a veteran resource investor, has named a few quick tests a mining study should pass before it deserves a closer look. Here is the Richmond Hill study of 23 Nov 2026 against them.</p>
+<div class="vd ok"><b>Clears the bar</b><span>3 of 3 scored</span></div>
+<div class="card"><div class="rr ok"><div class="rh"><span>NPV is more than 2× the building cost</span><b class="num">3.7×</b></div><div class="rb"><i style="width:62%"></i><u style="left:33.3%"></u></div><div class="rt"><span>0</span><span style="left:33.3%">line 2×</span><span>6×</span></div></div><div class="rr ok"><div class="rh"><span>Return (IRR) of 25–30% after tax</span><b class="num">71%</b></div><div class="rb"><i style="width:88.8%"></i><u style="left:31.3%"></u></div><div class="rt"><span>0%</span><span style="left:31.3%">line 25%</span><span>80%</span></div></div><div class="rr ok"><div class="rh"><span>Payback within 3.5 years</span><b class="num">1.4 yrs</b></div><div class="rb"><i style="width:23.3%"></i><u style="left:58.3%"></u></div><div class="rt"><span>0</span><span style="left:58.3%">line 3.5 yrs</span><span>6 yrs</span></div></div><div class="rr ns"><div class="rh"><span>NPV dated to today, not to the first production</span><b class="num">Not stated</b></div></div></div>
+<p class="small">The NPV is 3.7 times the building cost; his line is 2 times. Even if the NPV is dated to a 2029 start, it stays above 2 times.</p>
+<div class="card"><p class="small" style="font-weight:600">What if it is dated to the start of production?</p><p class="small mute">Our estimate: US$2,000M counted back to 11 Dec 2026 at the study&#x27;s 5% a year.</p><table class="wt num"><tr><th>If the NPV is dated to</th><th>NPV today</th><th>NPV ÷ cost</th></tr><tr><td>1 Jan 2029</td><td>US$1,809M</td><td>3.4×</td></tr><tr><td>1 Jul 2029</td><td>US$1,766M</td><td>3.3×</td></tr><tr><td>31 Dec 2029</td><td>US$1,723M</td><td>3.2×</td></tr></table><p class="small mute" style="margin-top:6px">10–14% lower than stated.</p></div>
+<div class="card"><div class="rh"><span>Size: tier 2 on this measure, partly valued (not part of the verdict)</span><b class="num">US$5.9bn</b></div><div class="rb"><i style="width:14.8%;background:var(--acc)"></i><u style="left:50%"></u></div><div class="rt"><span>0</span><span style="left:50%">line US$20bn</span><span>US$40bn</span></div><p class="small mute" style="margin-top:6px">Metal in the study&#x27;s mine plan, as the release states it (1.56 Moz gold payable), at prices of 8 Dec 2026: 1.56 Moz × US$3,797.1/oz. His line counts all reserves and resources, so this is a floor: a deposit can be bigger than its first mine plan. The plan&#x27;s silver has no total in the release and is not valued.</p></div>
+<p class="small mute">NPV is the study value explained above; IRR is the yearly return the mine earns on the money spent building it; payback is how long the mine needs to earn its building cost back. All figures are the study's own, at Au US$3,500/oz · Ag US$50/oz, scored on 11 Dec 2026 by the same script that scores every study on the desk's Studies tab. This is a pre-feasibility study, an earlier and less certain study than a feasibility study. The rules are our reading of his public remarks (Q&amp;As of 3 Dec 2026; the tier-1 line from an interview published 11 Dec 2026). The 25–30% return line is quoted from memory and not yet tied to a dated source. It is not his rating of this project.</p>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.two ul{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:14.5px}
+.stop{border-left:4px solid var(--bad);border-radius:0 10px 10px 0}
+.bear{border-left:4px solid var(--warn);border-radius:0 10px 10px 0}
+</style>
+<section class="sec">
+<h2>What would stop the plan</h2>
+<div class="two">
+<div class="card stop"><b>Stop buying if</b>
+<ul>
+<li>the feasibility study puts the build cost above about $650M</li>
+<li>gold falls below $2,750 and stays there</li>
+<li>the permit process has not started by mid-2027</li>
+<li>a permit is refused or delayed for long</li>
+<li>the Barrick option is not exercised</li>
+<li>the whole build is paid for with shares sold below $3</li>
+</ul></div>
+<div class="card bear"><b>The case against</b>
+<ul>
+<li>The 2026 study cut the mine life from 17 years to 9 and raised costs. The next study can do so again.</li>
+<li>Gold is 13% below its 200-day average. The study value moves about $1bn for every $1,000 in the gold price.</li>
+<li>A local group opposes the mine, and permit hearings can be contested.</li>
+<li>Insiders sold $3.1M of shares in 2026 and bought $0.1M. None bought after the fall.</li>
+<li>Until late 2028 the money sits in a share that earns nothing.</li>
+</ul></div>
+</div>
+<p class="small mute"><b>Confidence: medium on the order of events, low on the price zones.</b> The zones rest on one company-written study and four peers. The feasibility study and the first permit filing are the two facts most likely to change them.</p>
+</section>
+
+<style>.src{font-size:13.5px;color:var(--mute);display:flex;flex-direction:column;gap:6px}.src ul{margin:0;padding-left:18px}</style>
+<section class="sec">
+<h2>Not checked yet, and sources</h2>
+<div class="src">
+<p><b>Open:</b> the number of stock options and share awards outstanding (no warrants are left); the permit and financing sections of the full study report; whether shares were sold on the market after 30 Sep 2026; the $42.9M clean-up bond is from an article about the study, not read in the report.</p>
+<ul>
+<li>Share price, market value, enterprise value and cash: refreshed every day from Fiscal.ai (daily closes for NYSE American: DC; newest filed share count; newest quarterly balance sheet). <span id="l-src">Euro figures at $1.07886 per euro, 11 Dec 2026 (FMP).</span> Everything else on this page, including the gold price, is as of 13 Dec 2026.</li>
+<li>Shares, cash, spending, share-sale programme, land purchases: <a href="https://www.sec.gov/Archives/edgar/data/1852353/000110465926125154/tmb-20260930x10q.htm">quarterly report for 30 Sep 2026 (SEC)</a>.</li>
+<li>Study figures and gold-price table: <a href="https://www.sec.gov/Archives/edgar/data/1852353/000110465926131078/tm2629467d1_ex99-1.htm">company release of 23 Nov 2026 (SEC)</a>.</li>
+<li>Barrick option terms: <a href="https://www.sec.gov/Archives/edgar/data/1852353/000110465925066150/tm2518672d1_ex96-1.htm">2025 technical report (SEC)</a>.</li>
+<li>Permit timing and financing mix: <a href="https://www.kitco.com/opinion/investment-trends/2026-10-19/dakota-gold-funded-shovel-ready-richmond-hill-targets-2029">Kitco, 19 Oct 2026</a>, from an article, not a filing.</li>
+<li>Orion proposal: <a href="https://www.newsfilecorp.com/release/183732?lang=fr">company release of 12 Oct 2023</a>.</li>
+<li>Gold: COMEX front-month close of 11 Dec 2026 (FMP). Insider trades: Form 4 filings as copied by Fiscal.ai, one source.</li>
+<li>Peer figures: the desk's Studies data, each from a dated close and a filed share count.</li>
+</ul>
+<p>Educational research, not personal financial advice. The author is not a licensed adviser.</p>
+</div>
+</section>
+
+</main>
+<script>
+(function(){
+var S=134.197781,C=538,P0=4.08,FX=1/1.07886;
+var G=[2750,3000,3250,3500,3750,4000,4250,4500,4750],N=[1249,1501,1752,2000,2248,2496,2744,2991,3239];
+function $(i){return document.getElementById(i)}
+function us(n){return n.toLocaleString('en-US')}
+function run(){
+var D=+$('d').value,p=+$('p').value,i=+$('g').value,m=+$('m').value/100,E=C-D,n=E/p,T=S+n,V=m*N[i]+E,v=V/T,v0=m*N[i]/S;
+$('do').textContent='$'+D+'M';$('po').textContent='$'+p.toFixed(2);$('go').textContent='$'+us(G[i]);$('mo').textContent=Math.round(m*100)+'%';
+$('ns').textContent=n.toFixed(1)+'M';$('dl').textContent='+'+Math.round(n/S*100)+'% more shares';
+$('vs').textContent='$'+v.toFixed(2);$('ve').textContent='€'+(v*FX).toFixed(2);
+$('x').textContent=(v/P0).toFixed(2)+'×';$('nd').textContent='with no new shares: '+(v0/P0).toFixed(2)+'×';
+$('s1').textContent='Money from new shares: $538M build cost − $'+D+'M loan = $'+E+'M.';
+$('s2').textContent='New shares: $'+E+'M ÷ $'+p.toFixed(2)+' = '+n.toFixed(1)+'M. All shares: 134.2M + '+n.toFixed(1)+'M = '+T.toFixed(1)+'M.';
+$('s3').textContent='Study value at $'+us(G[i])+' gold: $'+us(N[i])+'M (from the study\'s own table). The market pays '+Math.round(m*100)+'%: $'+us(Math.round(m*N[i]))+'M.';
+$('s4').textContent='Add the $'+E+'M of share money that goes into the mine: $'+us(Math.round(V))+'M. The loan adds cash and the same amount of debt, so it cancels out.';
+$('s5').textContent='Per share: $'+us(Math.round(V))+'M ÷ '+T.toFixed(1)+'M = $'+v.toFixed(2)+', which is '+(v/P0).toFixed(2)+' times today\'s $'+P0.toFixed(2)+'.';
+}
+['d','p','g','m'].forEach(function(k){$(k).addEventListener('input',run)});run();
+/* 13 Dec 2026: the daily figures. data/live.json is written by the desk's task "Daily · Entry plans" (script entry_plans.py in the
+   Newsflow artifact). If it does not load, the page keeps the figures of 11 Dec 2026 written above. */
+var MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fd(s){var p=String(s||'').slice(0,10).split('-');return (+p[2])+' '+MO[+p[1]-1]+' '+p[0]}
+function t(i,v){var el=$(i);if(el)el.textContent=v}
+function mm(v){return '$'+(v>=1000?(v/1000).toFixed(2)+'bn':us(Math.round(v))+'M')}
+function live(J){var L=J&&J.live;if(!L||!L.price||L.ccy!=='USD')return;
+var p=L.price,d=fd(L.price_date),r=L.eur_rate,eu=function(v){return r?'€'+(v*r).toFixed(2):''};
+t('l-kd',d);t('l-px','$'+p.toFixed(2));t('l-pxs',(r?eu(p)+' · ':'')+'close of '+d);
+if(L.shares){S=L.shares/1e6;}
+if(L.mv!=null){t('l-mv',mm(L.mv));t('l-mvs',S.toFixed(1)+'M shares × the price');
+ t('l-sv',Math.round(L.mv/N[3]*100)+'%');t('l-svs',Math.round(L.mv/N[1]*100)+'% if gold falls to $3,000');
+ var q=L.mv/N[3]*100;$('l-bw').style.width=Math.min(100,q/83*100).toFixed(0)+'%';t('l-bp',Math.round(q)+'%');t('l-bd',d);
+ t('l-pe',"At NexGold's 37% a Dakota share would be $"+(0.37*N[3]/S).toFixed(2)+(r?' ('+eu(0.37*N[3]/S)+')':'')+"; at Banyan's 20%, $"+(0.20*N[3]/S).toFixed(2)+(r?' ('+eu(0.20*N[3]/S)+')':'')+'.');}
+t('l-ev',L.ev!=null?mm(L.ev):'not available');
+if(L.cash!=null){t('l-cash',mm(L.cash));t('l-cashs','on '+fd(L.bs_date)+(L.debt==null?'':L.debt<5?' · no bank debt at that date':' · debt '+mm(L.debt)));}
+var x=Math.max(1,Math.min(99,17+(p-3.35)*20));$('l-mk').style.left=x+'%';$('l-ml').style.left=Math.max(22,Math.min(80,x))+'%';t('l-ml','Today $'+p.toFixed(2)+(r?' · '+eu(p):''));
+if(r){t('l-e1',' · '+eu(3.35));t('l-e2',' · '+eu(4.5));t('l-e3',eu(4.5));t('l-e4',eu(3.35));FX=r;t('l-src','Euro figures at Fiscal.ai\'s dollar-to-euro rate of the same read ('+r.toFixed(4)+' euros per dollar).');}
+P0=p;t('l-ag','Against $'+p.toFixed(2)+' today');var sp=$('p');sp.value=Math.max(+sp.min,Math.min(+sp.max,p));run();}
+fetch('data/live.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(live).catch(function(){});
+})();
+</script>
+<style id="desk-style">
+/* Desk style v1 (13 Dec 2026): same tokens, type, tab bar and header as every desk page (desk_style.py). */
+:root:not(#_){color-scheme:dark;--bg:#111517;--card:#181D20;--ink:#E8EBEC;--mute:#8D999E;--line:#262E32;--acc:#D9A94A;--accbg:rgba(217,169,74,.14);--good:#5FB596;--goodbg:rgba(95,181,150,.14);--warn:#E2B04A;--warnbg:rgba(226,176,74,.14);--bad:#E0674B;--badbg:rgba(224,103,75,.14);--disp:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--body:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+body:not(#_){background:#111517;color:#E8EBEC;font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+.eyebrow:not(#_){margin:20px 0 10px;font:400 13px/1.4 'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#8D999E;letter-spacing:.02em;text-transform:none}
+.eyebrow a{color:#D9A94A}
+h1:not(#_){font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.01em}
+@media (max-width:720px){h1:not(#_){font-size:24px}}
+h2:not(#_){font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-weight:600;letter-spacing:-.005em}
+h3:not(#_),h4:not(#_){font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-weight:600}
+.nav:not(#_),.sticky:not(#_),.top:not(#_),.readout:not(#_),.vbar:not(#_){top:44px}
+b,strong{font-weight:600}
+</style>
+<style id="desk-grid">/* Desk grid v1 (19 Dec 2026): one faint continuous grid behind every desk page; see desk-style.md */body:not(#_):not(#__){background-image:linear-gradient(rgba(50,59,64,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(50,59,64,.16) 1px,transparent 1px);background-size:56px 56px;background-position:center top}</style>
+</body>
+</html>

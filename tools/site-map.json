@@ -1,0 +1,26 @@
+{
+  "note": "Which private desk page (claude.ai artifact) is published at which address on chungwin.com. short = the id in the page's claude.ai link; slug = the artifact's id for the tools; data = extra files the page loads.",
+  "home_short": "RHNmiVepmDex7AjKUYf35G",
+  "pages": [
+    {"short": "2QeyVHDyYpQ9zhYUhYC2vT", "slug": "0b66a5cb-3689-45d8-b4b0-6b07b3d93728", "path": "temperature", "title": "Market Temperature"},
+    {"short": "TjubEazZSXH1gaQS9uMjDG", "slug": "d88b40de-2c31-41f9-a370-02edcac96ecf", "path": "gold-calendar", "title": "Gold calendar 2027", "data": ["data/events.json"]},
+    {"short": "4XVnN6WJ3LSDZVhXjqeU1u", "slug": "1c8d7779-9f5a-435d-883d-d6d6d0248d88", "path": "news", "title": "Desk v2 · Newsflow", "data": ["data/deals.json", "data/entry-plans.json", "data/meta.json", "data/studies.json", "data/news/<every month from 2026-01 to the current month>.json"]},
+    {"short": "7VwadPmk9BThVmbh9UqRXU", "slug": "34a14b23-42cb-4e23-8c62-69a9a951ca77", "path": "experts", "title": "Experts"},
+    {"short": "7DL2Rm4FUVqL6ByxeY6KVX", "slug": "324f7b45-5df3-4af9-9784-966432d90696", "path": "experts/ai-trade", "title": "The AI trade: thesis and positions"},
+    {"short": "KsiAiqZS27ch8M8qwRcn3j", "slug": "98d90e08-b53a-4d12-a570-17a794d6242a", "path": "experts/howard-marks", "title": "Howard Marks for investors"},
+    {"short": "Jjp5qb9snXX67MwPUEYQGd", "slug": "8fa59c9b-1b6c-4d18-9762-a6bdc07402ce", "path": "experts/rick-rule-positions", "title": "Rick Rule position brief"},
+    {"short": "BpDqURibkR4AXzKM7pV1qx", "slug": "5793410c-60e3-48c8-8f28-ec0437542a27", "path": "experts/china-gold-fact-check", "title": "China gold video fact check"},
+    {"short": "RBGp35ekxEG9KjpAZGxrZs", "slug": "c3ca8267-83d9-4d68-8ea5-bf31229fad9e", "path": "experts/el-erian", "title": "El-Erian track record"},
+    {"short": "MTLiYDwEWBbm6hkZXYDE9j", "slug": "a5a44301-cd08-40d1-8470-a348139e19de", "path": "experts/dan-niles", "title": "Dan Niles track record"},
+    {"short": "CBncVHZj5wuUjqqcC7srjt", "slug": "5a96127f-f9b2-4a74-8b76-5d6dbabcf86b", "path": "experts/rick-rule", "title": "Rick Rule track record"},
+    {"short": "1Y2wzj1euKSv56UzJ3113j", "slug": "045541ea-ad97-48c8-a625-eb98c806331e", "path": "experts/tom-lee", "title": "Tom Lee track record"},
+    {"short": "4zP2cDm1GSqm3obNmTW7S6", "slug": "204e62cc-41f1-442e-9047-a9bb590fc06f", "path": "entry-plans/dakota-gold", "title": "Dakota Gold entry plan", "data": ["data/extra.json", "data/live.json"]},
+    {"short": "3hi2nkh8KjF3ccYUHchcFg", "slug": "15e15074-5282-408f-bc3b-3bf2df855fef", "path": "entry-plans/firefly-metals", "title": "FireFly Metals entry plan", "data": ["data/extra.json", "data/live.json"]},
+    {"short": "4et6BApgAvp7kiQvyEUQT1", "slug": "1d956b9a-8571-48d6-8cb7-b5081ea4fee8", "path": "entry-plans/copper-giant", "title": "Copper Giant Resources entry plan", "data": ["data/extra.json", "data/live.json"]},
+    {"short": "Nv1CBJb3qufdL8yHhGLx9o", "slug": "b176734f-cd3e-4e0b-9b6b-9a23547bcfa2", "path": "companies/hot-chili", "title": "Hot Chili · deep dive"},
+    {"short": "2paYo3uVdRkvo5BfNcmeu4", "slug": "0ebdc549-057f-4742-b2ab-7d16468872af", "path": "companies/hecla-mining", "title": "Hecla Mining · deep dive"}
+  ],
+  "static": [
+    {"short": "ULkKVYfpRgzvUKrkFvwqNB", "slug": "dd689256-2f48-4076-9098-022dcf904e4c", "path": "metals", "why": "Dashboard-type page: it needs Claude's own runtime and cannot be copied as a plain page. chungwin.com/metals/ is a plain page built by tools/build_metals.py instead."}
+  ]
+}

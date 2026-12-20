@@ -1,0 +1,91 @@
+{
+ "stage": "Explorer with a large resource and no economic study yet; the first one (a PEA) is due by the end of 2026",
+ "npv": null,
+ "assets": {
+  "short": "One project that counts (Mocoa); untested ground around it and one new exploration block",
+  "text": "Mocoa in Putumayo, southern Colombia, is the only project with a resource and the only one being drilled; the company owns 100% of it. Around it the company holds applications over about 122,600 hectares, including twelve bought with Grupo Minera Sol in July 2025 for C$1.5M in shares. In October 2026 it also signed a contract with the national mining agency for the Chaparral block (Block 39, about 1,600 hectares), which commits it to a minimum exploration programme; the amount is not disclosed. None of this other ground has a resource, so the company's value rests on Mocoa.",
+  "src": "Management's discussion and analysis and interim statements for 30 Sep 2026 (filed 30 Nov 2026)"
+ },
+ "claims": {
+  "short": "72.3M warrants and 16.5M options (33% more shares) · 3% royalty on Mocoa · no debt",
+  "items": [
+   [
+    "Warrants",
+    "72.3M on 30 Nov 2026, equal to 26% of the shares. Each buys one new share at C$0.20 to C$0.60, at or below the C$0.63 close of 17 Dec 2026, so most are likely to become shares; in full that would bring in about C$29M. About 40M of them expire between February and July 2027. 4.4M at C$0.50 ran out on 12 Dec 2026; whether they were exercised is not filed yet",
+    "warn"
+   ],
+   [
+    "Options",
+    "16.5M, equal to 6% of the shares, at C$0.69 on average. 8.65M of them, granted in March 2026 at C$0.94, are above today's price",
+    "warn"
+   ],
+   [
+    "Convertible notes, debentures",
+    "None reported",
+    "ok"
+   ],
+   [
+    "Debt",
+    "No borrowings; leases of C$0.07M",
+    "ok"
+   ],
+   [
+    "Royalties",
+    "3% of Mocoa's future sales after smelting costs (a net smelter return royalty): 2% to B2Gold and 1% to AngloGold Ashanti, the two previous owners. The company may match any offer if B2Gold sells its royalty",
+    "warn"
+   ],
+   [
+    "Offtake",
+    "Trafigura, a commodity trader, has the right and the obligation to buy 20% of Mocoa's copper and molybdenum concentrate for ten years from the start of production. The pricing terms are not in the release",
+    "ns"
+   ]
+  ],
+  "asof": "2026-11-30",
+  "src": "Management's discussion and analysis and interim statements for 30 Sep 2026 (filed 30 Nov 2026, counts as of that date); offtake from the company's release of 6 Aug 2026"
+ },
+ "owners_note": "Denarius Metals bought its 40.0M shares at C$0.72 in the placement that closed on 21 Aug 2026. Denarius, Frank Giustra and chief executive Ian Harris agreed then not to sell for two years (company release of 6 Aug 2026). The desk's record of 28 Nov 2026 reads that lock-up as covering the placement shares only.",
+ "news": {
+  "asof": "2026-12-17",
+  "items": [
+   {
+    "d": "2026-12-08",
+    "t": "CEO video profile on the Mocoa project",
+    "u": "https://www.newsfilecorp.com/release/327522/Video-CEO-Clips-Copper-Giant-Advances-One-of-Colombias-Largest-Copper-Development-Opportunities",
+    "kind": "Newswire"
+   },
+   {
+    "d": "2026-11-27",
+    "t": "Colombian State verifies Copper Giant's delivery on Prior Consultation commitments at Mocoa; technical report for the resource filed",
+    "u": "https://www.newswire.ca/news-releases/colombian-state-verifies-copper-giant-s-delivery-on-prior-consultation-commitments-at-mocoa-830791214.html",
+    "kind": "Company release"
+   },
+   {
+    "d": "2026-10-27",
+    "t": "Copper Giant intersects 135 metres of 1.60% copper-equivalent within 724 metres of 0.78% at Mocoa",
+    "u": "https://www.newswire.ca/news-releases/copper-giant-intersects-135-metres-of-1-60-cueq-1-02-cu-and-0-107-mo-within-724-metres-of-0-78-cueq-at-mocoa-851824210.html",
+    "kind": "Company release"
+   },
+   {
+    "d": "2026-10-14",
+    "t": "Mocoa resource grows to 1.6 billion tonnes inferred, with 290 million tonnes upgraded to indicated",
+    "u": "",
+    "kind": "Company release"
+   }
+  ]
+ },
+ "calc": {
+  "shares": 272995451,
+  "warrants": 72337420,
+  "options": 16510000,
+  "fully_diluted": 361842871,
+  "dilution_pct": 32.5,
+  "warrants_pct": 26.5,
+  "options_pct": 6.0,
+  "warrant_cash_cad_m": 28.7,
+  "exp_2027_m": 40.3,
+  "exp_2027_cash_m": 12.5,
+  "runway_months_q3_pace": 11.3,
+  "size_usd_bn": 63.0,
+  "copper_move_pct": -11.1
+ }
+}

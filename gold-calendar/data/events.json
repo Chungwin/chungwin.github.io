@@ -1,0 +1,858 @@
+{
+ "meta": {
+  "updated": "2026-12-20",
+  "updated_by": "chat",
+  "gold": {
+   "price": 3734.6,
+   "date": "2026-12-17",
+   "what": "COMEX futures close",
+   "source": "Financial Modeling Prep, GCUSD",
+   "note": "The 18 Dec row shows zero volume and is not used."
+  },
+  "range": {
+   "high": [
+    5366.5,
+    "2026-03-01"
+   ],
+   "low": [
+    3515.4,
+    "2026-11-20"
+   ],
+   "source": "FMP GCUSD daily closes"
+  },
+  "forecasts": [
+   [
+    "J.P. Morgan, Q1 2027 average",
+    3750
+   ],
+   [
+    "WGC base case, low",
+    3547.9
+   ],
+   [
+    "WGC base case, high",
+    3921.3
+   ],
+   [
+    "State Street, low end",
+    4000
+   ],
+   [
+    "Goldman Sachs, end-2027",
+    4650
+   ],
+   [
+    "State Street, high end",
+    4750
+   ],
+   [
+    "UBS, Dec 2027",
+    5000
+   ]
+  ],
+  "forecasts_note": "From articles of 9–18 Dec 2026, not from the banks' own reports. The World Gold Council range is ±5% around the 17 Dec close (our arithmetic on its stated base case).",
+  "proposed": []
+ },
+ "events": [
+  {
+   "start": "2027-01-04",
+   "end": "2027-03-31",
+   "firm": "Announced",
+   "cat": "cb",
+   "key": true,
+   "title": "Hong Kong gold clearing system launches",
+   "why": "Q1 2027. The desk’s fact check: a Hong Kong settlement system; it does not open mainland China. Watch who joins beyond the 11 trial banks.",
+   "good": "Many more participants; a link to Shanghai announced",
+   "bad": "A delay, or the same small group",
+   "expect": "",
+   "source": {
+    "name": "Desk China gold fact check",
+    "url": "/experts/china-gold-fact-check/"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e001"
+  },
+  {
+   "start": "2027-01-07",
+   "end": null,
+   "firm": "Expected",
+   "cat": "cb",
+   "key": false,
+   "title": "China gold reserves for December",
+   "why": "Would be the 26th monthly rise in a row. Published by SAFE / PBoC around the 7th.",
+   "good": "Another rise, also while gold recovers",
+   "bad": "No rise, or a fall: the support under the price weakens",
+   "expect": "",
+   "source": {
+    "name": "Official data, via article",
+    "url": "https://investinglive.com/commodities/china-continues-its-relentless-gold-buying-spree-in-november/"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e002"
+  },
+  {
+   "start": "2027-01-08",
+   "end": null,
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": false,
+   "title": "US jobs report for December",
+   "why": "A strong labour market gives the Fed room to keep raising rates.",
+   "good": "Weaker hiring or rising unemployment: less pressure to hike",
+   "bad": "Strong hiring: room for the Fed to keep raising",
+   "expect": "",
+   "source": {
+    "name": "BLS calendar",
+    "url": "https://www.bls.gov/schedule/2027/home.htm"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e003"
+  },
+  {
+   "start": "2027-01-13",
+   "end": null,
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": true,
+   "title": "US inflation (CPI) for December",
+   "why": "The last inflation print before the January Fed meeting. November CPI was 3.7% over the year (article).",
+   "good": "Cooler than expected: markets price fewer Fed hikes, which helps gold",
+   "bad": "Hotter than expected: more hikes priced, higher yields, gold under pressure",
+   "expect": "",
+   "source": {
+    "name": "BLS schedule",
+    "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e004"
+  },
+  {
+   "start": "2027-01-26",
+   "end": "2027-01-27",
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": true,
+   "title": "Fed meeting",
+   "why": "First test after the 9 Dec hike to 4.00–4.25%. Chair Warsh said action needs confidence that inflation returns to target in time. Goldman expects the next hike in March, not here (article).",
+   "good": "No hike, or a softer tone about 2027 (fewer hikes signalled)",
+   "bad": "A hike, or a tougher tone signalling more hikes",
+   "expect": "",
+   "source": {
+    "name": "Federal Reserve",
+    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e005"
+  },
+  {
+   "start": "2027-01-28",
+   "end": null,
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": false,
+   "title": "US PCE inflation for December",
+   "why": "The Fed’s preferred inflation measure (personal consumption expenditures). Last reading 3.8% over the year (desk fact check, FRED).",
+   "good": "Cooler core PCE: supports a pause",
+   "bad": "Hotter core PCE: supports more hikes",
+   "expect": "",
+   "source": {
+    "name": "BEA schedule",
+    "url": "https://www.bea.gov/news/schedule/next-year"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e006"
+  },
+  {
+   "start": "2027-01-29",
+   "end": "2027-02-05",
+   "firm": "Expected",
+   "cat": "cb",
+   "key": true,
+   "title": "World Gold Council: Gold Demand Trends, full year 2026",
+   "why": "The full count of 2026 central-bank buying and Chinese demand. Central-bank buying is the top indicator in the desk’s gold thesis. Last year’s report came out in late January; this date is not announced.",
+   "good": "Central-bank buying near or above 2025’s 863 t",
+   "bad": "A clear drop in central-bank buying",
+   "expect": "",
+   "source": {
+    "name": "World Gold Council",
+    "url": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e007"
+  },
+  {
+   "start": "2027-02-05",
+   "end": null,
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": false,
+   "title": "US jobs report for January",
+   "why": "",
+   "good": "Weaker hiring or rising unemployment: less pressure to hike",
+   "bad": "Strong hiring: room for the Fed to keep raising",
+   "expect": "",
+   "source": {
+    "name": "BLS calendar",
+    "url": "https://www.bls.gov/schedule/2027/home.htm"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e008"
+  },
+  {
+   "start": "2027-02-06",
+   "end": null,
+   "firm": "Expected",
+   "cat": "cb",
+   "key": false,
+   "title": "Lunar New Year",
+   "why": "Chinese gold buying is usually strong in the weeks before it. Calendar date.",
+   "good": "Strong buying; Shanghai price above London",
+   "bad": "Weak buying; Shanghai at a discount",
+   "expect": "",
+   "source": {
+    "name": "Calendar",
+    "url": ""
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e009"
+  },
+  {
+   "start": "2027-02-11",
+   "end": null,
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": true,
+   "title": "US inflation (CPI) for January",
+   "why": "Sets up the March meeting, where Goldman expects a hike (article).",
+   "good": "Cooler than expected: markets price fewer Fed hikes, which helps gold",
+   "bad": "Hotter than expected: more hikes priced, higher yields, gold under pressure",
+   "expect": "",
+   "source": {
+    "name": "BLS schedule",
+    "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e010"
+  },
+  {
+   "start": "2027-02-25",
+   "end": null,
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": false,
+   "title": "US PCE inflation for January",
+   "why": "",
+   "good": "Cooler core PCE: supports a pause",
+   "bad": "Hotter core PCE: supports more hikes",
+   "expect": "",
+   "source": {
+    "name": "BEA schedule",
+    "url": "https://www.bea.gov/news/schedule/next-year"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e011"
+  },
+  {
+   "start": "2027-03-10",
+   "end": null,
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": false,
+   "title": "US inflation (CPI) for February",
+   "why": "",
+   "good": "Cooler than expected: markets price fewer Fed hikes, which helps gold",
+   "bad": "Hotter than expected: more hikes priced, higher yields, gold under pressure",
+   "expect": "",
+   "source": {
+    "name": "BLS schedule",
+    "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e012"
+  },
+  {
+   "start": "2027-03-16",
+   "end": "2027-03-17",
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": true,
+   "title": "Fed meeting",
+   "why": "Goldman expects a 25 bp hike here and no easing before December 2027 (article).",
+   "good": "No hike, or a softer tone about 2027 (fewer hikes signalled)",
+   "bad": "A hike, or a tougher tone signalling more hikes",
+   "expect": "",
+   "source": {
+    "name": "Federal Reserve",
+    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e013"
+  },
+  {
+   "start": "2027-03-31",
+   "end": null,
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": false,
+   "title": "US PCE inflation for February",
+   "why": "",
+   "good": "Cooler core PCE: supports a pause",
+   "bad": "Hotter core PCE: supports more hikes",
+   "expect": "",
+   "source": {
+    "name": "BEA schedule",
+    "url": "https://www.bea.gov/news/schedule/next-year"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e014"
+  },
+  {
+   "start": "2027-04-13",
+   "end": null,
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": false,
+   "title": "US inflation (CPI) for March",
+   "why": "",
+   "good": "Cooler than expected: markets price fewer Fed hikes, which helps gold",
+   "bad": "Hotter than expected: more hikes priced, higher yields, gold under pressure",
+   "expect": "",
+   "source": {
+    "name": "BLS schedule",
+    "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e015"
+  },
+  {
+   "start": "2027-04-27",
+   "end": "2027-04-28",
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": true,
+   "title": "Fed meeting",
+   "why": "",
+   "good": "No hike, or a softer tone about 2027 (fewer hikes signalled)",
+   "bad": "A hike, or a tougher tone signalling more hikes",
+   "expect": "",
+   "source": {
+    "name": "Federal Reserve",
+    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e016"
+  },
+  {
+   "start": "2027-04-29",
+   "end": null,
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": false,
+   "title": "US GDP, first quarter (advance)",
+   "why": "Weak growth makes further hikes less likely.",
+   "good": "Growth slows clearly",
+   "bad": "Growth stays strong",
+   "expect": "",
+   "source": {
+    "name": "BEA schedule",
+    "url": "https://www.bea.gov/news/schedule/next-year"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e017"
+  },
+  {
+   "start": "2027-05-12",
+   "end": null,
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": false,
+   "title": "US inflation (CPI) for April",
+   "why": "",
+   "good": "Cooler than expected: markets price fewer Fed hikes, which helps gold",
+   "bad": "Hotter than expected: more hikes priced, higher yields, gold under pressure",
+   "expect": "",
+   "source": {
+    "name": "BLS schedule",
+    "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e018"
+  },
+  {
+   "start": "2027-05-27",
+   "end": null,
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": false,
+   "title": "US PCE inflation for April",
+   "why": "",
+   "good": "Cooler core PCE: supports a pause",
+   "bad": "Hotter core PCE: supports more hikes",
+   "expect": "",
+   "source": {
+    "name": "BEA schedule",
+    "url": "https://www.bea.gov/news/schedule/next-year"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e019"
+  },
+  {
+   "start": "2027-06-08",
+   "end": "2027-06-09",
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": true,
+   "title": "Fed meeting",
+   "why": "",
+   "good": "No hike, or a softer tone about 2027 (fewer hikes signalled)",
+   "bad": "A hike, or a tougher tone signalling more hikes",
+   "expect": "",
+   "source": {
+    "name": "Federal Reserve",
+    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e020"
+  },
+  {
+   "start": "2027-06-10",
+   "end": null,
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": false,
+   "title": "US inflation (CPI) for May",
+   "why": "",
+   "good": "Cooler than expected: markets price fewer Fed hikes, which helps gold",
+   "bad": "Hotter than expected: more hikes priced, higher yields, gold under pressure",
+   "expect": "",
+   "source": {
+    "name": "BLS schedule",
+    "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e021"
+  },
+  {
+   "start": "2027-07-01",
+   "end": "2027-12-31",
+   "firm": "Expected",
+   "cat": "ex",
+   "key": true,
+   "title": "Rick Rule: rates \"forced down\" in H2 2027",
+   "why": "His call of 17 Dec 2026, open on his track record. The opposite of the Fed’s own projection.",
+   "good": "If he is right and rates fall: a strong tailwind for gold",
+   "bad": "If rates keep rising: he is wrong and gold faces the headwind",
+   "expect": "",
+   "source": {
+    "name": "Rick Rule track record",
+    "url": "/experts/rick-rule/"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e022"
+  },
+  {
+   "start": "2027-07-14",
+   "end": null,
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": false,
+   "title": "US inflation (CPI) for June",
+   "why": "",
+   "good": "Cooler than expected: markets price fewer Fed hikes, which helps gold",
+   "bad": "Hotter than expected: more hikes priced, higher yields, gold under pressure",
+   "expect": "",
+   "source": {
+    "name": "BLS schedule",
+    "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e023"
+  },
+  {
+   "start": "2027-07-27",
+   "end": "2027-07-28",
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": true,
+   "title": "Fed meeting",
+   "why": "",
+   "good": "No hike, or a softer tone about 2027 (fewer hikes signalled)",
+   "bad": "A hike, or a tougher tone signalling more hikes",
+   "expect": "",
+   "source": {
+    "name": "Federal Reserve",
+    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e024"
+  },
+  {
+   "start": "2027-08-11",
+   "end": null,
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": false,
+   "title": "US inflation (CPI) for July",
+   "why": "",
+   "good": "Cooler than expected: markets price fewer Fed hikes, which helps gold",
+   "bad": "Hotter than expected: more hikes priced, higher yields, gold under pressure",
+   "expect": "",
+   "source": {
+    "name": "BLS schedule",
+    "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e025"
+  },
+  {
+   "start": "2027-08-25",
+   "end": null,
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": false,
+   "title": "US PCE inflation for July",
+   "why": "",
+   "good": "Cooler core PCE: supports a pause",
+   "bad": "Hotter core PCE: supports more hikes",
+   "expect": "",
+   "source": {
+    "name": "BEA schedule",
+    "url": "https://www.bea.gov/news/schedule/next-year"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e026"
+  },
+  {
+   "start": "2027-09-14",
+   "end": null,
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": false,
+   "title": "US inflation (CPI) for August",
+   "why": "",
+   "good": "Cooler than expected: markets price fewer Fed hikes, which helps gold",
+   "bad": "Hotter than expected: more hikes priced, higher yields, gold under pressure",
+   "expect": "",
+   "source": {
+    "name": "BLS schedule",
+    "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e027"
+  },
+  {
+   "start": "2027-09-14",
+   "end": "2027-09-15",
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": true,
+   "title": "Fed meeting",
+   "why": "",
+   "good": "No hike, or a softer tone about 2027 (fewer hikes signalled)",
+   "bad": "A hike, or a tougher tone signalling more hikes",
+   "expect": "",
+   "source": {
+    "name": "Federal Reserve",
+    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e028"
+  },
+  {
+   "start": "2027-10-14",
+   "end": null,
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": false,
+   "title": "US inflation (CPI) for September",
+   "why": "",
+   "good": "Cooler than expected: markets price fewer Fed hikes, which helps gold",
+   "bad": "Hotter than expected: more hikes priced, higher yields, gold under pressure",
+   "expect": "",
+   "source": {
+    "name": "BLS schedule",
+    "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e029"
+  },
+  {
+   "start": "2027-10-26",
+   "end": "2027-10-27",
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": false,
+   "title": "Fed meeting on strategy, no rate decision",
+   "why": "The Fed moved its decision meetings; this one discusses broad strategy only.",
+   "good": "A framework more tolerant of inflation",
+   "bad": "A stricter framework",
+   "expect": "",
+   "source": {
+    "name": "Federal Reserve",
+    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e030"
+  },
+  {
+   "start": "2027-10-28",
+   "end": null,
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": false,
+   "title": "US PCE inflation for September",
+   "why": "",
+   "good": "Cooler core PCE: supports a pause",
+   "bad": "Hotter core PCE: supports more hikes",
+   "expect": "",
+   "source": {
+    "name": "BEA schedule",
+    "url": "https://www.bea.gov/news/schedule/next-year"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e031"
+  },
+  {
+   "start": "2027-11-10",
+   "end": null,
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": false,
+   "title": "US inflation (CPI) for October",
+   "why": "",
+   "good": "Cooler than expected: markets price fewer Fed hikes, which helps gold",
+   "bad": "Hotter than expected: more hikes priced, higher yields, gold under pressure",
+   "expect": "",
+   "source": {
+    "name": "BLS schedule",
+    "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e032"
+  },
+  {
+   "start": "2027-11-16",
+   "end": "2027-11-17",
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": true,
+   "title": "Fed meeting: last decision of 2027",
+   "why": "Moved from December. Goldman sees the first cut here at the earliest (article).",
+   "good": "No hike, or a softer tone about 2027 (fewer hikes signalled)",
+   "bad": "A hike, or a tougher tone signalling more hikes",
+   "expect": "",
+   "source": {
+    "name": "Federal Reserve",
+    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e033"
+  },
+  {
+   "start": "2027-11-24",
+   "end": null,
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": false,
+   "title": "US PCE inflation for October",
+   "why": "",
+   "good": "Cooler core PCE: supports a pause",
+   "bad": "Hotter core PCE: supports more hikes",
+   "expect": "",
+   "source": {
+    "name": "BEA schedule",
+    "url": "https://www.bea.gov/news/schedule/next-year"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e034"
+  },
+  {
+   "start": "2027-12-10",
+   "end": null,
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": false,
+   "title": "US inflation (CPI) for November",
+   "why": "",
+   "good": "Cooler than expected: markets price fewer Fed hikes, which helps gold",
+   "bad": "Hotter than expected: more hikes priced, higher yields, gold under pressure",
+   "expect": "",
+   "source": {
+    "name": "BLS schedule",
+    "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e035"
+  },
+  {
+   "start": "2027-12-22",
+   "end": null,
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": false,
+   "title": "US PCE inflation for November",
+   "why": "",
+   "good": "Cooler core PCE: supports a pause",
+   "bad": "Hotter core PCE: supports more hikes",
+   "expect": "",
+   "source": {
+    "name": "BEA schedule",
+    "url": "https://www.bea.gov/news/schedule/next-year"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e036"
+  },
+  {
+   "start": "2027-12-31",
+   "end": null,
+   "firm": "Expected",
+   "cat": "ex",
+   "key": true,
+   "title": "Year-end check of the 2027 gold forecasts",
+   "why": "WGC base case: flat within ±5%. State Street: 65% chance of US$4,000–4,750. Goldman US$4,650, UBS US$5,000 (articles). Scored against the year-end close.",
+   "good": "",
+   "bad": "",
+   "expect": "",
+   "source": {
+    "name": "Articles",
+    "url": "https://beinsure.com/news/gold-price-forecast-fed-rate-hikes-threaten-recovery/"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e037"
+  },
+  {
+   "start": "2027-12-31",
+   "end": null,
+   "firm": "Expected",
+   "cat": "ex",
+   "key": false,
+   "title": "Bravos Research: \"the wall comes down\" in China",
+   "why": "Check a year of Hong Kong volumes and Shanghai against London prices. The desk judged the mechanism not supported.",
+   "good": "",
+   "bad": "",
+   "expect": "",
+   "source": {
+    "name": "Desk China gold fact check",
+    "url": "/experts/china-gold-fact-check/"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e038"
+  },
+  {
+   "start": "2028-01-25",
+   "end": "2028-01-26",
+   "firm": "Confirmed",
+   "cat": "fed",
+   "key": false,
+   "title": "Fed meeting",
+   "why": "",
+   "good": "No hike, or a softer tone about 2027 (fewer hikes signalled)",
+   "bad": "A hike, or a tougher tone signalling more hikes",
+   "expect": "",
+   "source": {
+    "name": "Federal Reserve",
+    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e039"
+  },
+  {
+   "start": "2031-12-17",
+   "end": null,
+   "firm": "Expected",
+   "cat": "ex",
+   "key": false,
+   "title": "Rick Rule: gold \"much higher\" in about five years",
+   "why": "Start price US$3,734.60 on 17 Dec 2026 (FMP).",
+   "good": "",
+   "bad": "",
+   "expect": "",
+   "source": {
+    "name": "Rick Rule track record",
+    "url": "/experts/rick-rule/"
+   },
+   "result": null,
+   "added": "2026-12-20",
+   "added_by": "chat",
+   "id": "e040"
+  }
+ ]
+}

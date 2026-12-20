@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Howard Marks for investors</title>
+<meta name="claude:search" content="An illustrated long read that distils five Howard Marks memos and talks from 2024 and 2025 into seven lessons for investors: price versus value, crowd psychology and biases, risk, what you pay, base rates, market cycles and bubbles. It is laid out like a memo, with a movable sentiment pendulum, simple charts, a pre-purchase checklist and links to the source videos. Educational investing summary, study guide, Oaktree memo notes.">
+<style>
+/* Layout idea: a client memo. Mono header fields, one reading column, figures set slightly wider, a margin rule in the accent. */
+:root{color-scheme:dark;--paper:#111517;--card:#181D20;--ink:#E8EBEC;--soft:#8D999E;--rule:#262E32;--accent:#D9A94A;--tint:#1E2427;--hot:#E0674B;--cold:#89A8DC;--display:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--body:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.16rem/1.62 var(--body)}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.15rem}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.08;margin:0}
+p{margin:0 0 1rem}a{color:var(--accent)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.mono{font:500 .74rem/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.fig{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:1.1rem;margin:1.5rem 0}
+.fig svg{display:block;width:100%;height:auto}.cap{font:400 .78rem/1.5 var(--mono);color:var(--soft);margin:.7rem 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style id="site-fix">nav.dtabs .dt-x{display:none}</style>
+</head>
+<body>
+<style id="desk-tabs-css">/* Desk v2 shared tab bar (30 Nov 2026; order of 6 Dec 2026): the same on all five desk pages. */nav.dtabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;display:block;box-sizing:border-box;height:44px;margin:0;padding:0;background:#111517;border-bottom:1px solid #323B40;color-scheme:dark;font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}nav.dtabs .dtabs-in{display:flex;align-items:stretch;gap:2px;box-sizing:border-box;height:100%;max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));overflow-x:auto;scrollbar-width:none}nav.dtabs .dtabs-in::-webkit-scrollbar{display:none}nav.dtabs a.dt{flex:none;display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;margin:0 0 -1px;padding:0 12px;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;box-shadow:none;color:#C2C9CC;text-decoration:none;font-family:inherit;font-size:14.5px;font-weight:500;font-style:normal;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap}nav.dtabs a.dt:hover{color:#E8EBEC;text-decoration:none}nav.dtabs a.dt:focus-visible{color:#E8EBEC;outline:2px solid #D9A94A;outline-offset:-2px}nav.dtabs a.dt[aria-current=page]{color:#E8EBEC;border-bottom-color:#D9A94A;font-weight:600}nav.dtabs .dt-w,nav.dtabs .dt-s{font:inherit;color:inherit}nav.dtabs .dt-s{display:none}nav.dtabs .dt-x{color:#8D999E;font-size:12px;font-weight:400}nav.dtabs a.dt-home{flex:none;display:inline-flex;align-items:center;gap:8px;margin:0 16px 0 0;padding:0;color:#E8EBEC;text-decoration:none;font-family:'Source Serif 4','Iowan Old Style','Palatino Linotype',Georgia,serif;font-size:17px;font-weight:400;line-height:1;white-space:nowrap}nav.dtabs a.dt-home:hover{color:#D9A94A}nav.dtabs a.dt-home:focus-visible{outline:2px solid #D9A94A;outline-offset:-2px}@media (max-width:760px){nav.dtabs .dtabs-in{gap:0;padding:0 12px}nav.dtabs a.dt{padding:0 9px;font-size:13.5px}nav.dtabs .dt-w,nav.dtabs .dt-x{display:none}nav.dtabs .dt-s{display:inline}nav.dtabs a.dt-home{margin-right:8px;font-size:15.5px}}</style><nav class="dtabs" aria-label="The desk's pages"><div class="dtabs-in"><a class="dt-home" href="/">Chung Huynh</a><a class="dt" href="/temperature/"><span class="dt-w">Market temperature</span><span class="dt-s">Temp.</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="/metals/"><span class="dt-w">Metal prices</span><span class="dt-s">Metals</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="/gold-calendar/"><span class="dt-w">Gold Calendar</span><span class="dt-s">Gold cal.</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="/news/"><span class="dt-w">News</span><span class="dt-s">News</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="/news/#financings"><span class="dt-w">Financings</span><span class="dt-s">Financings</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="/news/#studies"><span class="dt-w">Studies</span><span class="dt-s">Studies</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="/news/#entry-plans"><span class="dt-w">Entry plans</span><span class="dt-s">Plans</span> <span class="dt-x" aria-hidden="true">↗</span></a><a class="dt" href="/experts/" aria-current="page" title="Back to Experts (opens in a new tab)"><span class="dt-w">Experts</span><span class="dt-s">Experts</span></a></div></nav>
+
+<style>
+.memo{padding:2.2rem 0 1.6rem;border-bottom:1px solid #262E32}
+.memo dl{display:grid;grid-template-columns:4.2rem 1fr;gap:.25rem .8rem;margin:0 0 1.6rem;font:400 .82rem/1.5 var(--mono)}
+.memo dt{color:var(--soft);text-transform:uppercase;letter-spacing:.06em}.memo dd{margin:0}
+.memo h1{font-size:clamp(2.5rem,9vw,4.6rem);font-weight:800;letter-spacing:-.035em}
+.memo h1 em{font-style:normal;color:var(--accent)}
+.memo .lede{font-size:1.3rem;line-height:1.45;margin:1.2rem 0 0;max-width:36rem}
+.notice{font:400 .78rem/1.5 var(--mono);color:var(--soft);margin:1.2rem 0 0}
+</style>
+<header class="memo"><div class="wrap">
+<p class="eyebrow">Metals desk · Chung Huynh · <a href="/experts/">All experts</a></p>
+<dl>
+<dt>Memo to</dt><dd>Investors who are new to Howard Marks</dd>
+<dt>From</dt><dd>Equity Research desk</dd>
+<dt>Re</dt><dd>What five of his memos and talks teach, 2024 to 2025</dd>
+<dt>Date</dt><dd>13 December 2026</dd>
+</dl>
+<h1>Price is a <em>mood</em>.<br>Value is slow.</h1>
+<p class="lede">Howard Marks co-founded Oaktree Capital and has written memos to clients for about 35 years. Nearly everything he teaches comes back to one gap: the distance between what an asset is worth and what a moody crowd will pay for it today.</p>
+<p class="notice">A summary in our own words of about 3¾ hours of listening. Educational research, not personal financial advice.</p>
+</div></header>
+
+<style>
+.short{padding:2rem 0 .5rem}.short h2{font-size:1.5rem;font-weight:700;margin-bottom:1rem}
+.short ol{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;counter-reset:n}
+.short li{counter-increment:n;display:grid;grid-template-columns:2rem 1fr;gap:.6rem;align-items:baseline;padding:.7rem .9rem;background:var(--card);border:1px solid var(--rule);border-radius:6px;line-height:1.4}
+.short li::before{content:counter(n);font:800 1.25rem var(--display);color:var(--accent)}
+.short a{color:inherit;text-decoration:none}.short a:hover b{text-decoration:underline}
+.short span{color:var(--soft);font-size:1rem}
+</style>
+<section class="short"><div class="wrap">
+<h2>The seven lessons in one screen</h2>
+<ol>
+<li><a href="#price"><b>Prices swing far more than values.</b> <span>The swing is investor psychology. Use it, don't learn from it.</span></a></li>
+<li><a href="#crowd"><b>The crowd moves like a pendulum.</b> <span>It rarely rests in the sensible middle, and envy is the strongest push.</span></a></li>
+<li><a href="#risk"><b>Risk is the chance of losing money for good.</b> <span>It is not how much a price wiggles.</span></a></li>
+<li><a href="#pay"><b>What you pay decides the outcome.</b> <span>A great company can be a bad buy and a weak one a good buy.</span></a></li>
+<li><a href="#humility"><b>Know what you don't know.</b> <span>The average return is good. Beating it takes an edge most people lack.</span></a></li>
+<li><a href="#dial"><b>Turn a dial, don't flip a switch.</b> <span>Lean defensive when prices are high and the crowd is happy. Never go to extremes.</span></a></li>
+<li><a href="#bubbles"><b>Bubbles form around things that are real.</b> <span>The technology can change the world while its investors lose money.</span></a></li>
+</ol>
+</div></section>
+
+<style>
+.lesson{padding:2.6rem 0 .4rem}
+.lesson>.wrap{border-top:1px solid var(--rule);padding-top:2rem}
+.lesson h2{font-size:clamp(1.8rem,6vw,2.6rem);font-weight:800;letter-spacing:-.025em;margin:.4rem 0 .9rem}
+.lesson h3{font-size:1.2rem;font-weight:700;margin:1.7rem 0 .5rem}
+.take{border-left:4px solid var(--accent);background:var(--tint);padding:.9rem 1.1rem;margin:0 0 1.3rem;font-size:1.22rem;line-height:1.45;border-radius:0 6px 6px 0}
+.term{font-size:1rem;color:var(--soft);border:1px dashed var(--rule);border-radius:6px;padding:.7rem .9rem;margin:1rem 0}
+.term b{color:var(--ink)}
+.from{font:400 .76rem/1.5 var(--mono);color:var(--soft);margin:1.2rem 0 0}
+.q{font:500 1.5rem/1.25 var(--display);margin:1.4rem 0;color:var(--accent)}
+.q small{display:block;font:400 .76rem var(--mono);color:var(--soft);margin-top:.4rem}
+ul.tight{padding-left:1.15rem;margin:0 0 1rem}ul.tight li{margin:.3rem 0}
+.scale{display:grid;gap:.7rem}.scale div{display:grid;grid-template-columns:7.5rem 1fr;gap:.8rem;align-items:center;font-size:1rem}
+.scale i{display:block;height:1.1rem;border-radius:3px;background:var(--accent)}
+.scale small{font:400 .76rem var(--mono);color:var(--soft);display:block}
+</style>
+<section class="lesson" id="price"><div class="wrap">
+<span class="mono">Lesson 1 · Price and value</span>
+<h2>Prices swing far more than values</h2>
+<p class="take">The daily price tells you how investors feel. It does not tell you what the business is worth. Treat big swings as offers you can accept or ignore.</p>
+<p><b>Value</b> comes from earning power: the money an asset can make for its owner now and in the future. For a company that means profits, how steady they are, the strength of the balance sheet, the quality of management. Earning power changes slowly. A company's worth ten years out is almost the same today as it was yesterday.</p>
+<p><b>Price</b> is whatever buyers and sellers agree on today. Marks describes it as a daily vote. If the optimists outnumber the pessimists, the price goes up, whatever happened to the business.</p>
+<div class="fig">
+<svg viewBox="0 0 640 270" role="img" aria-label="Illustration: a slowly rising value line and a price line that swings far above and below it">
+<line x1="20" y1="240" x2="620" y2="240" stroke="var(--rule)"/>
+<path d="M20,178 L620,112" stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M20,175 C60,120 90,90 130,110 S190,235 240,205 S300,55 350,68 S420,220 470,196 S540,36 580,58 S610,108 620,118" stroke="var(--ink)" stroke-width="2.5" fill="none"/>
+<g font-family="IBM Plex Mono,monospace" font-size="20">
+<text x="22" y="264" fill="var(--soft)">time →</text>
+<text x="290" y="30" fill="var(--hot)">crowd is eager: sell to it</text>
+<text x="200" y="264" fill="var(--cold)">crowd wants out: buy from it</text>
+<text x="530" y="152" fill="var(--accent)">value</text>
+<text x="24" y="112" fill="var(--ink)">price</text>
+</g>
+<circle cx="350" cy="68" r="5" fill="var(--hot)"/><circle cx="580" cy="58" r="5" fill="var(--hot)"/>
+<circle cx="240" cy="205" r="5" fill="var(--cold)"/><circle cx="470" cy="196" r="5" fill="var(--cold)"/>
+</svg>
+<p class="cap">Illustration of the idea, not market data.</p>
+</div>
+<h3>Meet Mr. Market</h3>
+<p>Marks borrows a character from Benjamin Graham, the teacher of Warren Buffett. Imagine a business partner called Mr. Market. Every day he names a price at which he will buy your share or sell you his. Some days he is thrilled and names a silly high price. Some days he is frightened and names a silly low one. You are free to say no. His moods are your opportunities, and the worst thing you can do is catch them.</p>
+<h3>How big the gap is</h3>
+<p>Marks gives round numbers for a typical year to show where the swings come from.</p>
+<div class="fig"><div class="scale">
+<div><span>The economy<small>+1% to +3%</small></span><i style="width:4%"></i></div>
+<div><span>Company profits<small>+5% to +15%</small></span><i style="width:19%"></i></div>
+<div><span>Stock prices<small>−70% to +80%</small></span><i style="width:100%"></i></div>
+</div><p class="cap">Typical yearly moves as Marks describes them in conversation (bar length = size of the largest move). His illustration, not a measured series.</p></div>
+<p>The first two rows are the real world. The third row is the real world plus emotion. In reality things move between pretty good and not so hot. In investors' heads they move, in his phrase, from</p>
+<p class="q">"flawless to hopeless"<small>Howard Marks, Mr. Market Miscalculates, 2024</small></p>
+<h3>Value pulls on price, slowly</h3>
+<p>Marks compares value to a magnet. A price far above value is more likely to fall than rise, and a price far below is more likely to rise. Graham's version: in the short run the market is a voting machine that measures popularity, and in the long run a weighing machine that measures substance.</p>
+<p>The catch is the word <i>likely</i>. Expensive things can get much more expensive first, and cheap things cheaper. So expecting price to return to value is sound. Betting heavily that it will happen <i>soon</i> is dangerous.</p>
+<h3>The market is not an oracle</h3>
+<p>When prices fall hard, people ask what the market knows. Marks's answer: nothing special. The market is no smarter than its average participant, and on any day only a small slice of owners trades and sets the price. A falling price says more about the sellers than about the company.</p>
+<div class="term"><b>One limit he states himself.</b> Only assets that produce cash from being owned and run can be valued this way. A painting, a classic car or a bar of gold earns nothing, so Marks says it has no value you can work out by analysis. Its price rests on what the next buyer will pay.</div>
+<p class="from">From: Mr. Market Miscalculates (2024) · The Calculus of Value (2025) · Bulls, Bears, and Biases (2025)</p>
+</div></section>
+
+<style>
+.pend{display:grid;gap:1rem}
+@media (min-width:640px){.pend{grid-template-columns:15rem 1fr;align-items:center}}
+.pend input{width:100%;accent-color:var(--accent)}
+.pend .ends{display:flex;justify-content:space-between;font:400 .74rem var(--mono);color:var(--soft)}
+#pout h4{font:700 1.3rem var(--display);margin:0 0 .5rem}
+#pout dl{margin:0;display:grid;gap:.5rem;font-size:1rem;line-height:1.4}
+#pout dt{font:500 .7rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}#pout dd{margin:0}
+#rod{transition:transform .35s ease;transform-origin:160px 18px}
+.bias{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));margin:1rem 0 1.4rem;padding:0;list-style:none}
+.bias li{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:.7rem .85rem;font-size:.98rem;line-height:1.38}
+.bias b{display:block;font:700 1rem var(--display);margin-bottom:.15rem}
+.stages{display:grid;gap:1rem}@media (min-width:640px){.stages{grid-template-columns:1fr 1fr}}
+.stages h4{font:700 1.05rem var(--display);margin:0 0 .4rem}.stages ol{margin:0;padding-left:1.2rem;font-size:1rem;line-height:1.4}
+.stages .bull h4{color:var(--hot)}.stages .bear h4{color:var(--cold)}
+</style>
+<section class="lesson" id="crowd"><div class="wrap">
+<span class="mono">Lesson 2 · Psychology and biases</span>
+<h2>The crowd moves like a pendulum</h2>
+<p class="take">Investor mood swings between fear and greed and spends little time in the sensible middle. Know where the pendulum is, and lean the other way.</p>
+<p>Move the pendulum to see what the crowd believes at each point and how Marks would respond.</p>
+<div class="fig"><div class="pend">
+<div>
+<svg viewBox="0 0 320 170" role="img" aria-label="A pendulum that swings from hopeless on the left to flawless on the right">
+<path d="M52,108 A125,125 0 0 0 268,108" fill="none" stroke="var(--rule)" stroke-width="2" stroke-dasharray="3 5"/>
+<g id="rod" style="transform:rotate(-20deg)"><line x1="160" y1="18" x2="160" y2="138" stroke="var(--ink)" stroke-width="2.5"/><circle id="bob" cx="160" cy="142" r="15" fill="var(--hot)"/></g>
+<circle cx="160" cy="18" r="5" fill="var(--ink)"/>
+</svg>
+<label class="mono" for="mood">Crowd mood</label>
+<input id="mood" type="range" min="0" max="4" step="1" value="3">
+<div class="ends"><span>hopeless</span><span>flawless</span></div>
+</div>
+<div id="pout" aria-live="polite">
+<h4>Confident</h4>
+<dl><dt>The crowd believes</dt><dd>Things are improving and will keep improving. Bad news gets explained away.</dd>
+<dt>Prices and risk</dt><dd>Prices run ahead of value. Buyers stop asking to be paid for uncertainty, so risk rises quietly.</dd>
+<dt>Marks's lean</dt><dd>Stop adding to aggressive holdings. Start shifting towards defence.</dd></dl>
+</div>
+</div><p class="cap">Our summary of how Marks describes each stage across the five sources.</p></div>
+
+<h3>The failings he keeps seeing</h3>
+<p>After the sharp selloff and rebound of early August 2024, Marks listed the mistakes that repeat in every such episode.</p>
+<ul class="bias">
+<li><b>One-sided vision</b>In good times people see only positives. When mood turns, only negatives.</li>
+<li><b>Ignoring, then panicking</b>Bad news is brushed off until it piles up. Then everyone gives up at once, and prices fall faster than they rose.</li>
+<li><b>Selling everything</b>In a crisis nobody makes distinctions. Good and bad assets drop together.</li>
+<li><b>Contagion</b>Selling in one market frightens the next, which frightens the first again.</li>
+<li><b>Meaning in noise</b>Trivial facts get treated as signals when people are nervous.</li>
+<li><b>Wishful thinking</b>People believe what they hope is true, such as a perfect economy that is neither too hot nor too cold.</li>
+<li><b>Short memory</b>Past losses are forgotten quickly, so the same errors return with each new exciting idea.</li>
+<li><b>Trusting formulas</b>No rule works every time. The same news can push prices up one day and down the next.</li>
+</ul>
+<h3>Envy is the strongest force</h3>
+<p>Marks rates envy, and its cousin the fear of missing out, above every other pressure. The path is familiar. You pass on something at 20 because it looks flimsy. It rises and you still say no. It doubles, friends get rich, and you finally buy at 100 the thing you refused at 20.</p>
+<p>This turns normal economics upside down. In a shop, a higher price lowers demand and a sale brings buyers in. In markets, rising prices attract buyers and falling prices drive them away. That is why bubbles and crashes feed themselves.</p>
+<h3>Three stages up, three stages down</h3>
+<div class="fig stages">
+<div class="bull"><h4>A bull market</h4><ol><li>A few people see that things could get better.</li><li>Most people accept that things are getting better.</li><li>Everyone believes things will get better forever.</li></ol></div>
+<div class="bear"><h4>A bear market</h4><ol><li>A few people suspect things can't stay this good.</li><li>Most people see that things are getting worse.</li><li>Everyone believes things will get worse forever.</li></ol></div>
+</div>
+<p>Buying in stage one of a bull market pays well. Buying in stage three sets you up for a fall. The same asset is a different investment at each stage because the price is different.</p>
+<p class="from">From: Mr. Market Miscalculates (2024) · Bulls, Bears, and Biases (2025)</p>
+</div></section>
+
+<style>
+.mgr{display:grid;gap:.55rem}
+.mgr .row{display:grid;grid-template-columns:1.4rem 1fr;gap:.6rem;align-items:center}
+.mgr .row>b{font:800 1.05rem var(--display)}
+.mgr .track{display:grid;grid-template-columns:1fr 1fr;height:1.25rem;background:linear-gradient(var(--rule),var(--rule)) center/1px 100% no-repeat}
+.mgr .dn{justify-self:end;background:var(--hot);border-radius:3px 0 0 3px}.mgr .up{background:var(--accent);border-radius:0 3px 3px 0}
+.mgr .v{grid-column:2;font-size:.95rem;line-height:1.35;color:var(--soft);margin-top:-.2rem}.mgr .v b{color:var(--ink)}
+.four{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));list-style:none;padding:0;margin:1rem 0}
+.four li{border-top:3px solid var(--accent);background:var(--card);padding:.6rem .7rem;font-size:.97rem;line-height:1.35;border-radius:0 0 6px 6px}
+.four b{display:block;font:700 1rem var(--display)}
+</style>
+<section class="lesson" id="risk"><div class="wrap">
+<span class="mono">Lesson 3 · Risk</span>
+<h2>Risk is the chance of losing money for good</h2>
+<p class="take">A return means little until you know how much risk was taken to earn it. The goal is asymmetry: take part when markets rise and lose less when they fall.</p>
+<h3>What risk is</h3>
+<p>Finance textbooks measure risk as volatility, meaning how much a price jumps around. Marks thinks that was chosen because it is easy to put a number on. What investors actually fear is losing money permanently, and that cannot be measured in advance. It cannot even be read from the result. If you buy at $1 and sell at $2, you may have made a safe investment or a reckless one that got lucky.</p>
+<p>The future is a range of possible outcomes, and only one of them happens. Two consequences follow:</p>
+<ul class="tight">
+<li><b>Knowing the odds is not knowing the result.</b> With two dice, seven is the most likely total, yet it comes up only one roll in six. An 80% favourite still loses one game in five.</li>
+<li><b>The average outcome can mislead.</b> A bet with a higher expected value is the wrong bet if one of its possible outcomes wipes you out.</li>
+</ul>
+<h3>Risk hides where people feel safe</h3>
+<ul class="tight">
+<li>The riskiest belief is that there is no risk. When people feel safe they take more chances. Marks cites a Dutch town that removed its traffic signs and saw accidents fall, because drivers paid attention.</li>
+<li>A falling price makes an asset <i>less</i> risky, although it feels more so. A rising price makes it riskier, although it feels safer.</li>
+<li>Risk stays invisible until it is tested. A house with a building flaw looks fine for years, until the earthquake.</li>
+</ul>
+<h3>The worst mistake</h3>
+<p>Marks calls being forced to sell at the bottom the cardinal sin. If you buy at a high and can hold on, the next high is usually higher. If you sell at the low, you turn a temporary fall into a permanent loss. Debt, short deadlines and nerves are what force people out.</p>
+<h3>How to tell skill from luck</h3>
+<p>Marks imagines five managers in a world where the market either rises 10% or falls 10%.</p>
+<div class="fig"><div class="mgr">
+<div class="row"><b>A</b><div class="track"><i class="dn" style="width:50%"></i><i class="up" style="width:50%"></i></div><div class="v">+10 / −10 · No skill. An index fund does this.</div></div>
+<div class="row"><b>B</b><div class="track"><i class="dn" style="width:100%"></i><i class="up" style="width:100%"></i></div><div class="v">+20 / −20 · No skill, just more aggressive.</div></div>
+<div class="row"><b>C</b><div class="track"><i class="dn" style="width:25%"></i><i class="up" style="width:25%"></i></div><div class="v">+5 / −5 · No skill, just more cautious.</div></div>
+<div class="row"><b>D</b><div class="track"><i class="dn" style="width:50%"></i><i class="up" style="width:75%"></i></div><div class="v">+15 / −10 · <b>Skill.</b> More of the gain, no more of the loss.</div></div>
+<div class="row"><b>E</b><div class="track"><i class="dn" style="width:25%"></i><i class="up" style="width:50%"></i></div><div class="v">+10 / −5 · <b>Skill.</b> All of the gain, half the loss. The one Marks likes best.</div></div>
+</div><p class="cap">Green: return when the market gains 10%. Red: return when it loses 10%. Marks's thought experiment.</p></div>
+<h3>More risk does not mean more return</h3>
+<p>The classic chart shows return rising in a straight line with risk. Marks redraws it. If risky assets reliably paid more, they would not be risky. They only have to <i>look</i> as if they will pay more. As you move right, the expected return rises, the range of outcomes widens and the worst case gets worse.</p>
+<div class="fig">
+<svg viewBox="0 0 640 300" role="img" aria-label="Risk and return chart: the expected return rises with risk while the range of possible outcomes gets wider">
+<line x1="60" y1="20" x2="60" y2="260" stroke="var(--soft)"/><line x1="60" y1="260" x2="620" y2="260" stroke="var(--soft)"/>
+<line x1="70" y1="230" x2="600" y2="88" stroke="var(--accent)" stroke-width="3"/>
+<g fill="var(--tint)" stroke="var(--ink)" stroke-width="1.6">
+<path d="M170,178 C170,190 210,194 210,203 C210,212 170,216 170,228 Z"/>
+<path d="M330,105 C330,132 370,141 370,160 C370,179 330,188 330,215 Z"/>
+<path d="M490,27 C490,72 530,86 530,117 C530,148 490,162 490,207 Z"/>
+</g>
+<g font-family="IBM Plex Mono,monospace" font-size="20" fill="var(--soft)">
+<text x="68" y="20">return ↑</text><text x="540" y="286">risk →</text>
+<text x="96" y="252">narrow range</text><text x="300" y="252">wide range, worse worst case</text>
+</g>
+</svg>
+<p class="cap">Each shape shows the spread of possible results at that level of risk. Redrawn from Marks's description.</p>
+</div>
+<h3>Control risk, don't avoid it</h3>
+<p>Avoiding risk means avoiding return. Marks's model is the life insurer, which accepts a certain loss on every policy and still prospers, because the risk it takes passes four tests.</p>
+<ul class="four">
+<li><b>Known</b>You are aware you are taking it.</li>
+<li><b>Analysable</b>You can study it before you commit.</li>
+<li><b>Diversifiable</b>You can spread it so one event doesn't sink you.</li>
+<li><b>Well paid</b>The reward covers the likely losses with room to spare.</li>
+</ul>
+<p>Risk control also has to be on all the time, like car insurance. You don't know when the accident comes, and nobody regrets the premium in a year without one.</p>
+<p class="from">From: How to Think About Risk (2024) · Bulls, Bears, and Biases (2025)</p>
+</div></section>
+
+<section class="lesson" id="pay"><div class="wrap">
+<span class="mono">Lesson 4 · Price paid</span>
+<h2>What you pay decides the outcome</h2>
+<p class="take">No asset is so good that it can't be overpriced. Few are so bad that they can't be cheap enough to buy.</p>
+<p class="q">"It's not what you buy, it's what you pay."<small>Howard Marks, How to Think About Risk, 2024</small></p>
+<p>Marks learned this twice early in his career, in opposite directions.</p>
+<ul class="tight">
+<li><b>The best companies, a terrible result.</b> In 1969 his first employer bought the Nifty Fifty, the fifty most admired growth companies in America. People thought no price was too high for them. By his account, someone who bought then and held for five years lost more than 90%.</li>
+<li><b>The worst companies, a steady result.</b> In 1978 he began investing in high-yield bonds, the debt of the weakest public companies. Bought at prices that paid for the risk, they made money safely.</li>
+</ul>
+<p>Success comes from buying things well, which is different from buying good things. A price on its own tells you nothing. Is $40,000 a good price for a car? You can't say until you know the make, the age and the mileage.</p>
+<h3>Where better-than-average returns can come from</h3>
+<p>At a fair price you should expect a fair return. Marks lists the only ways to do better:</p>
+<ul class="tight">
+<li>you understand what the asset is worth today better than the crowd does;</li>
+<li>the price is too low for that worth;</li>
+<li>its worth grows more than people expect;</li>
+<li>it becomes more popular for reasons unrelated to worth.</li>
+</ul>
+<p>Each needs an insight other people lack. Without one, he says, expect no extra return.</p>
+<div class="term"><b>P/E ratio.</b> Share price divided by yearly profit per share: how many years of today's profit you pay for. It is the usual shortcut for judging price against value. Marks calls relying on any single number a vast oversimplification.</div>
+<p class="from">From: How to Think About Risk (2024) · The Calculus of Value (2025)</p>
+</div></section>
+
+<section class="lesson" id="humility"><div class="wrap">
+<span class="mono">Lesson 5 · Base rates and humility</span>
+<h2>Know what you don't know</h2>
+<p class="take">The average result from owning businesses is good. Trying to beat it is a hard game, and most people should be honest that they have no edge.</p>
+<div class="term"><b>Base rate.</b> What usually happens to everyone in the same situation. Start from that number before you assume you are special.</div>
+<p>The base rate for stocks, as Marks states it: companies grow, and owning all of them returns roughly 6% to 8% a year, or about 10% with dividends. He says the US market has done about 10% a year for a century, enough to turn $1 into about $14,000. The compounding checks out: 1.10 multiplied by itself 100 times is about 13,800. The historical return itself is his figure, which we have not checked against a data series.</p>
+<p>To beat the base rate you need one of four things: more skill than the average investor, knowledge others lack, more risk, or better trading. Marks asks whether you have any reason to believe the first, apart from loving yourself. The second is often illegal. The third can hurt. The fourth pits you against professionals.</p>
+<h3>Play the easy game</h3>
+<p>If you can't name your edge, accept the average at low cost and let time do the work. Marks plays tennis every summer and would never plan to beat Rafael Nadal. His picture for patience is a bus stop: stand at one long enough and a bus arrives, while the person who runs between stops may never catch one.</p>
+<p>Our minds resist this. We undervalue strategies that are very likely to give a decent result and overrate long shots at getting rich.</p>
+<h3>Three habits</h3>
+<ul class="tight">
+<li><b>Say the three words.</b> Where knowledge is missing or impossible, Marks recommends the answer <span style="white-space:nowrap">"I don't know"</span>. Where you really do know something, you can act boldly. Trouble comes from what you are sure of that isn't true.</li>
+<li><b>Question big wins as hard as big losses.</b> The hedge fund Amaranth collapsed in 2006. Marks argues its problem began the year before, when it roughly doubled. A fund aiming for 15% to 20% that makes 100% took risks its investors did not understand. Most sent more money.</li>
+<li><b>Stop watching prices.</b> If the business is doing well, the daily quote adds nothing and tempts you to act. Short-term bets are like wagering on the next play instead of the result of the game.</li>
+</ul>
+<p class="from">From: Bulls, Bears, and Biases (2025)</p>
+</div></section>
+
+<style>
+.ladder{list-style:none;margin:0;padding:0;display:grid;gap:.3rem}
+.ladder li{display:grid;grid-template-columns:2.2rem 1fr;gap:.7rem;align-items:center;padding:.5rem .7rem;border:1px solid var(--rule);border-radius:6px;font-size:1rem;line-height:1.3}
+.ladder b{font:800 1.3rem var(--display);text-align:center}
+.ladder .on{background:var(--tint);border-color:var(--accent);border-width:2px}.ladder .on b{color:var(--accent)}
+.ladder .never{color:var(--soft);border-style:dashed}
+.ladder small{display:block;font:400 .74rem var(--mono);color:var(--soft)}
+.dated{border:1px solid var(--rule);border-left:4px solid var(--soft);border-radius:0 6px 6px 0;padding:.9rem 1.1rem;margin:1.4rem 0;font-size:1.02rem;line-height:1.5}
+.dated h4{font:500 .74rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:0 0 .5rem}
+.dated p:last-child{margin:0}
+</style>
+<section class="lesson" id="dial"><div class="wrap">
+<span class="mono">Lesson 6 · Cycles and positioning</span>
+<h2>Turn a dial, don't flip a switch</h2>
+<p class="take">You can't know when the market will turn. You can know roughly where it stands, and hold more defence when prices are high and the mood is cheerful.</p>
+<p>Marks sets one goal: take part in the long-term growth of businesses, more aggressively when conditions favour you and more defensively when they don't. What decides which it is? Mainly the relationship between price and value, plus the mood of the crowd.</p>
+<p>He rejects the idea of switching risk on and off. Investing is like soccer and unlike American football: the same players attack and defend, nobody stops the game to tell you which one is next, and your mix of the two is always on the field.</p>
+<h3>His readiness scale</h3>
+<p>In 2025 Marks sketched a ladder for times when prices look high, modelled on military alert levels. He calls the steps investcons.</p>
+<div class="fig"><ol class="ladder">
+<li><b>6</b><span>Stop buying</span></li>
+<li class="on"><b>5</b><span>Reduce aggressive holdings, add defensive ones<small>where he placed the US stock market in August 2025</small></span></li>
+<li><b>4</b><span>Sell the remaining aggressive holdings</span></li>
+<li class="never"><b>3</b><span>Trim defensive holdings too</span></li>
+<li class="never"><b>2</b><span>Sell everything</span></li>
+<li class="never"><b>1</b><span>Bet on falling prices<small>levels 3 to 1: he says he has never gone this far</small></span></li>
+</ol></div>
+<p>The dashed steps matter as much as the highlighted one. An overpriced market is never the same as a market that is sure to fall soon, so nobody can be certain enough to sell everything. A modest shift to defence costs little if prices keep rising and helps a lot if they don't.</p>
+<div class="dated">
+<h4>A dated view · August 2025</h4>
+<p>In that memo Marks judged that US stocks had moved <span style="white-space:nowrap">"from elevated to worrisome"</span>. His evidence included a price of about 23 times expected profits for the S&amp;P 500 at the end of 2024, and a JP Morgan chart in which buying at that level between 1987 and 2014 was followed by ten-year returns between +2% and −2% a year. He found the seven largest technology companies defensible and worried more about the other 493.</p>
+<p>These are his figures and his sources as of August 2025. We have not checked them against primary data, and they do not describe today's market.</p>
+</div>
+<p class="from">From: The Calculus of Value (2025) · How to Think About Risk (2024) · Bulls, Bears, and Biases (2025)</p>
+</div></section>
+
+<style>
+.two{display:grid;gap:.6rem;margin:1rem 0}@media (min-width:640px){.two{grid-template-columns:1fr 1fr}}
+.two div{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:.8rem .95rem;font-size:1rem;line-height:1.4}
+.two b{display:block;font:700 1.05rem var(--display);margin-bottom:.2rem}
+</style>
+<section class="lesson" id="bubbles"><div class="wrap">
+<span class="mono">Lesson 7 · Bubbles</span>
+<h2>Bubbles form around things that are real</h2>
+<p class="take">A technology can change the world and still lose money for the people who paid for it. Don't bet everything on it, and don't sit it out entirely.</p>
+<p>Bubbles follow a regular script. Something new and exciting appears. Early buyers make fortunes. Onlookers feel envy and pile in without asking whether the price leaves room for a decent return. Because the thing is new, there is no history to hold imagination back, and any valuation can be argued for.</p>
+<p>Marks stresses that technology or finance never causes the bubble directly. Too much optimism does. He made his two best calls, in 2000 and before the 2008 crisis, without expert knowledge of the internet or of mortgages. He watched how people behaved.</p>
+<h3>Two kinds</h3>
+<div class="two">
+<div><b>Fad bubbles</b>Built on a financial trick that promises return without risk. When they burst, the world goes back to where it was and the money is gone.</div>
+<div><b>Progress bubbles</b>Built on a real advance such as railways or the internet. The flood of money builds the new thing faster. The world is changed for good, and most of the money is still gone.</div>
+</div>
+<p>History's verdict on the second kind, in figures Marks quotes from others: radio stocks fell 97% from their 1929 peak, aviation stocks fell 96% between 1929 and 1932, and of about 2,000 early car makers three survived. Radio, flight and cars all turned out as important as people hoped.</p>
+<h3>His rules for a possible bubble</h3>
+<ul class="tight">
+<li><b>You can't know while you're in it.</b> Bubbles are only confirmed afterwards. Believers always argue that the old rules no longer apply. Marks credits the investor John Templeton with the estimate that this is true about one time in five.</li>
+<li><b>Take a moderate position.</b> Going all in risks ruin. Staying all out risks missing a great advance. Choose carefully in between.</li>
+<li><b>Own shares, don't lend.</b> When one winner takes most of a new market, owning a spread of shares lets the winner pay for the losers. A lender only earns interest on the winner and still loses on the rest.</li>
+<li><b>Lend only against the uncertain, never against a guess.</b> Debt magnifies losses, and it is the wrong tool for outcomes nobody can estimate.</li>
+<li><b>Beware lottery-ticket thinking.</b> A huge possible payoff can make almost any long shot look worth it on paper. The sums only work if the assumed odds are reasonable.</li>
+</ul>
+<div class="dated">
+<h4>A dated view · December 2025, on artificial intelligence</h4>
+<p>Marks wrote that nobody can yet say whether AI is a bubble, and that every earlier world-changing technology produced one. He saw warning signs: companies funding their own customers, billion-dollar valuations for firms with no product, and heavy borrowing, which earlier technology booms mostly lacked. He also gave the other side: real products with fast-growing sales, profitable leaders, and share prices far lower relative to profits than in 1998 to 2000.</p>
+<p>He says of himself that he is no technology expert. The memo is a year old and is included here for its method.</p>
+</div>
+<p class="from">From: Is It a Bubble? (2025) · The Calculus of Value (2025)</p>
+</div></section>
+
+<section class="lesson" id="doubts"><div class="wrap">
+<span class="mono">The other side</span>
+<h2>Where these lessons run out</h2>
+<p class="take">Marks's ideas are judgements, and he says so. A reader should know their weak points.</p>
+<ul class="tight">
+<li><b>They assume you can judge value.</b> Buying from a frightened crowd only works if your estimate of worth is better than theirs. By his own argument most people's is not, which is why he sends most people to the average.</li>
+<li><b>Expensive can stay expensive.</b> He stresses that overvaluation can't be proved and doesn't predict timing. Turning defensive early has a cost in missed gains, sometimes for years.</li>
+<li><b>Expert judgement is hard to verify.</b> He prefers an experienced person's view of risk to a number. But if results don't reveal how much risk was taken, it is also hard to tell a skilled judge from a lucky one.</li>
+<li><b>The long-run average hides bad decades.</b> About 10% a year is an average over a century. What you earn over ten or twenty years depends heavily on the price when you start, which is his own point.</li>
+<li><b>He is a lender by trade.</b> Marks has invested in bonds since 1978 and says he is no expert in stocks or technology. When he suggests bonds as the defensive choice, that is also his firm's business. He discloses that Oaktree and its parent Brookfield invest in data centres.</li>
+<li><b>Not every asset fits.</b> His method values cash-producing assets. For gold and similar holdings he says analysis has little to grip.</li>
+</ul>
+</div></section>
+
+<style>
+.check{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.45rem;counter-reset:c}
+.check li{counter-increment:c;display:grid;grid-template-columns:2.4rem 1fr;gap:.6rem;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:.75rem .9rem;line-height:1.4}
+.check li::before{content:"Q" counter(c);font:500 .8rem var(--mono);color:var(--accent);padding-top:.25rem}
+.check span{display:block;color:var(--soft);font-size:.98rem}
+</style>
+<section class="lesson" id="checklist"><div class="wrap">
+<span class="mono">To use</span>
+<h2>Eight questions before you buy</h2>
+<p>Our distillation of the seven lessons into a checklist. The wording is ours.</p>
+<ol class="check">
+<li><div><b>What is it worth, and what produces that worth?</b><span>Name the earning power. If there is none, admit you are relying on the next buyer.</span></div></li>
+<li><div><b>What does today's price assume?</b><span>List what has to go right for this price to be fair.</span></div></li>
+<li><div><b>Where is the crowd on the pendulum?</b><span>If everyone agrees with you, the good news is probably in the price.</span></div></li>
+<li><div><b>How could I lose money for good?</b><span>Describe the bad outcomes, including the unlikely ones.</span></div></li>
+<li><div><b>Could I be forced to sell at the bottom?</b><span>Check debt, deadlines and how a 50% fall would feel.</span></div></li>
+<li><div><b>Am I buying value or chasing someone else's gain?</b><span>Would I buy this if nobody I know had made money on it?</span></div></li>
+<li><div><b>What do I know that others don't?</b><span>If the honest answer is nothing, own the whole market instead.</span></div></li>
+<li><div><b>How much defence does the moment call for?</b><span>Adjust the dial a little. Avoid all or nothing.</span></div></li>
+</ol>
+</div></section>
+
+<style>
+.src{padding:2.6rem 0 3.5rem}.src>.wrap{border-top:1px solid #262E32;padding-top:1.6rem}
+.src h2{font:700 1.4rem var(--display);margin-bottom:.8rem}
+.src .t{overflow-x:auto}.src table{border-collapse:collapse;width:100%;min-width:30rem;font-size:.98rem;font-variant-numeric:tabular-nums}
+.src th{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);text-align:left}
+.src th,.src td{padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.src p{font-size:.98rem;color:var(--soft);margin:1rem 0 0;line-height:1.5}
+</style>
+<footer class="src"><div class="wrap">
+<h2>Sources and method</h2>
+<div class="t"><table>
+<thead><tr><th>Published</th><th>Source</th><th>Format</th><th>Length</th></tr></thead>
+<tbody>
+<tr><td>22 Aug 2024</td><td><a href="https://www.youtube.com/watch?v=ssRq9m-GPU8">Mr. Market Miscalculates</a></td><td>Memo read by Marks (Oaktree)</td><td>26:01</td></tr>
+<tr><td>12 Sep 2024</td><td><a href="https://www.youtube.com/watch?v=WXQBUSryfdM">How to Think About Risk</a></td><td>Lecture (Oaktree)</td><td>36:10</td></tr>
+<tr><td>14 Aug 2025</td><td><a href="https://www.youtube.com/watch?v=mS96IH5ACog">The Calculus of Value</a></td><td>Memo read by Marks (Oaktree)</td><td>41:40</td></tr>
+<tr><td>22 Oct 2025</td><td><a href="https://www.youtube.com/watch?v=IpdHFDM2L7M">Bulls, Bears, and Biases</a></td><td>Interview with Annie Duke (Decision Education Podcast)</td><td>52:53</td></tr>
+<tr><td>9 Dec 2025</td><td><a href="https://www.youtube.com/watch?v=sAjGXSdDkhQ">Is It a Bubble?</a></td><td>Memo read by Marks (Oaktree)</td><td>1:06:57</td></tr>
+</tbody></table></div>
+<p>Dates are the YouTube upload dates. Total listening time is 3 hours 44 minutes. The memos are free to read in full on Oaktree's website under Insights, which is the place to quote from.</p>
+<p>How this page was made: the five recordings were summarised in our own words from their automatic captions. Every figure on this page is Marks's own claim or one he quotes from others, as stated in the recordings. None has been checked against primary data, and the market figures are tied to the dates shown. The pendulum panel and the checklist are our summaries. Three short phrases are quoted and marked as such.</p>
+<p>Educational research, not personal financial advice.</p>
+</div></footer>
+
+<script>
+(function(){
+var S=[
+["Hopeless","Things will only get worse. Good news is ignored or doubted.","Prices sit well below value. Because the price is low, risk is low, though it feels highest.","Buy from the people who want out at any price. This is where the best purchases are made.","var(--cold)"],
+["Fearful","Things are deteriorating, and every fall confirms it.","Sellers stop making distinctions, so good assets get marked down with bad ones.","Add carefully. Look for quality that was sold along with everything else.","var(--cold)"],
+["Balanced","The outlook is mixed: pretty good in places, not so hot in others.","Prices sit near value. Expect a fair return for the risk taken.","Hold. Take part in the growth of businesses and ignore the daily quote.","var(--accent)"],
+["Confident","Things are improving and will keep improving. Bad news gets explained away.","Prices run ahead of value. Buyers stop asking to be paid for uncertainty, so risk rises quietly.","Stop adding to aggressive holdings. Start shifting towards defence.","var(--hot)"],
+["Flawless","Things can only get better, forever. Old rules are said not to apply any more.","Prices sit far above value. Envy pulls in the last sceptics. Risk is highest and feels lowest.","Sell some to the eager buyers and hold more defence. Stay invested: expensive is not the same as about to fall."]
+];
+var r=document.getElementById("mood"),rod=document.getElementById("rod"),bob=document.getElementById("bob"),o=document.getElementById("pout");
+function d(){var s=S[+r.value];rod.style.transform="rotate("+(-(r.value-2)*20)+"deg)";bob.setAttribute("fill",s[4]||"var(--hot)");
+o.innerHTML="<h4></h4><dl><dt>The crowd believes</dt><dd></dd><dt>Prices and risk</dt><dd></dd><dt>Marks's lean</dt><dd></dd></dl>";
+o.querySelector("h4").textContent=s[0];var dd=o.querySelectorAll("dd");dd[0].textContent=s[1];dd[1].textContent=s[2];dd[2].textContent=s[3];}
+r.addEventListener("input",d);
+})();
+</script>
+<style id="desk-style">
+/* Desk style v1 (13 Dec 2026): one dark look on every desk page. Same tokens, type and header as Prices and Experts. */
+body:not(#_){background:var(--desk-bg,#111517);color:#E8EBEC;font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55}
+.eyebrow:not(#_){margin:24px 0 0;font:400 13px/1.4 'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#8D999E;letter-spacing:.02em;text-transform:none}
+.eyebrow a{color:#D9A94A}
+h1:not(#_){font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.01em;margin-top:4px}
+h1 em{font-style:normal;color:#D9A94A}
+h2:not(#_){font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:600;letter-spacing:-.005em}
+h3:not(#_){font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-weight:600}
+.mono:not(#_){font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;text-transform:none;letter-spacing:.02em;font-size:13px}
+.lede:not(#_){font-size:17px;line-height:1.5;color:#C2C9CC}
+b,strong{font-weight:600}
+.notice:not(#_){font:400 13.5px/1.5 'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#8D999E}
+.memo dl:not(#_),.memo dt:not(#_),.memo dd:not(#_){font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;text-transform:none;letter-spacing:0}
+.exec .one:not(#_){font:600 22px/1.3 'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;letter-spacing:-.005em}
+.eyebrow:not(#_){margin:0 0 12px}
+</style>
+<style id="desk-grid">/* Desk grid v1 (19 Dec 2026): one faint continuous grid behind every desk page; see desk-style.md */body:not(#_):not(#__){background-image:linear-gradient(rgba(50,59,64,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(50,59,64,.16) 1px,transparent 1px);background-size:56px 56px;background-position:center top}</style>
+</body>
+</html>

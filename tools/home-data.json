@@ -1,0 +1,59 @@
+{
+ "note": "Hand-kept parts of the landing page. temperature_advice: the two lines shown under the level, per level (1 to 5), copied from the Market temperature page. news_manual: hand-picked headlines (deals, resource updates) shown next to the automatic study and financing lines for 7 days; kind is study, financing, deal or resource; url is the original release.",
+ "temperature_advice": {
+  "3": [
+   [
+    "Cash",
+    "Hold at least a fifth"
+   ],
+   [
+    "Junior miners",
+    "May still be bought, except rare earths"
+   ]
+  ]
+ },
+ "news_manual": [
+  {
+   "d": "2026-12-18",
+   "kind": "study",
+   "company": "Copper Fox Metals",
+   "text": "Van Dyke updated PEA: after-tax NPV US$912.6M at 7.5%",
+   "url": "https://www.copperfoxmetals.com/news/168675"
+  },
+  {
+   "d": "2026-12-17",
+   "kind": "financing",
+   "company": "OceanaGold",
+   "text": "refinances and upsizes its credit facility to US$300M",
+   "url": "https://www.prnewswire.com/news-releases/oceanagold-refinances-and-upsizes-credit-facility-to-300-million-at-improved-terms-889972332.html"
+  },
+  {
+   "d": "2026-12-17",
+   "kind": "financing",
+   "company": "Gold X2 Mining",
+   "text": "sells a 1.25% royalty on its Moss Gold Project to Wheaton Precious Metals for US$50M",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001961592/000106299326006586/exhibit99-1.htm"
+  },
+  {
+   "d": "2026-12-17",
+   "kind": "study",
+   "company": "i-80 Gold",
+   "text": "Cove Underground feasibility study: after-tax NPV US$61M at 5%",
+   "url": "https://www.prnewswire.com/news-releases/i-80-gold-announces-feasibility-study-results-for-the-cove-underground-project-in-nevada-establishing-high-grade-maiden-reserves-and-future-refractory-feed-for-the-lone-tree-autoclave-302971406.html"
+  },
+  {
+   "d": "2026-12-16",
+   "kind": "deal",
+   "company": "First Majestic Silver",
+   "text": "to acquire Endeavour Silver in a $2.6 billion transaction",
+   "url": "https://www.globenewswire.com/news-release/2026/12/16/3422415/0/en/first-majestic-announces-acquisition-of-endeavour-silver-to-create-the-leading-primary-silver-producer.html"
+  },
+  {
+   "d": "2026-12-15",
+   "kind": "resource",
+   "company": "Turaco Gold",
+   "text": "Afema mineral resource increases to 5.4Moz at higher grade",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03178808"
+  }
+ ]
+}

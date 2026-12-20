@@ -1,0 +1,30 @@
+{
+ "id": "firefly-metals",
+ "company": "FireFly Metals",
+ "ticker": "ASX · TSX: FFM",
+ "live": {
+  "asof": "2026-12-15T21:50:00Z",
+  "price": 1.385,
+  "price_date": "2026-12-15",
+  "ccy": "AUD",
+  "exchange": "ASX",
+  "price_src": "ASX closing price (ASX company data)",
+  "prev": 1.39,
+  "prev_date": "2026-12-14",
+  "chg_pct": -0.4,
+  "eur_rate": 0.5977,
+  "price_eur": 0.83,
+  "eur_src": "Yahoo Finance A$→€ rate of 15 Dec 2026",
+  "shares": 872770736,
+  "shares_date": "2026-12-15",
+  "mv": 1208.8,
+  "mv_calc": "1.385 × 872,770,736 shares",
+  "cash": 349.7,
+  "bs_date": "2026-09-30",
+  "bs_ccy": "AUD",
+  "debt": 0,
+  "ev": 859.1,
+  "ev_calc": "market value 1208.8 − cash and liquid investments 349.7 (no borrowings)",
+  "src": "the ASX's own company data (closing price and shares on issue) and the company's September 2026 quarterly report (cash and liquid investments, no borrowings). Not refreshed daily yet"
+ }
+}

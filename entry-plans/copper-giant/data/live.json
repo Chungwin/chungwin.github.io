@@ -1,0 +1,76 @@
+{
+ "id": "copper-giant",
+ "company": "Copper Giant Resources",
+ "ticker": "TSXV: CGNT",
+ "live": {
+  "asof": "2026-12-19T08:13:03Z",
+  "price": 0.64,
+  "price_date": "2026-12-18",
+  "ccy": "CAD",
+  "exchange": "TSXV",
+  "price_src": "Fiscal.ai daily closes",
+  "prev": 0.63,
+  "prev_date": "2026-12-17",
+  "chg_pct": 1.6,
+  "eur_rate": 0.649163,
+  "price_eur": 0.42,
+  "eur_src": "Fiscal.ai's CAD→EUR rate in the same read",
+  "shares": 272995451,
+  "shares_date": "2026-11-30",
+  "mv": 174.7,
+  "mv_calc": "0.64 × 272,995,451 shares",
+  "cash": 42.0,
+  "bs_date": "2026-09-30",
+  "bs_filed": "2026-11-30",
+  "bs_src": "https://fiscal.ai/company/TSXV-CGNT/audit-filings/?file=https%253A%252F%252Fapi.fiscal.ai%252Fv1%252Ffiling%252F0000000736-26-89824097%252Fpdf%253Fticker%253DCGNT%2526exchange%253DTSXV&pageNumber=2",
+  "bs_ccy": "CAD",
+  "debt": 0.1,
+  "ev": 132.8,
+  "ev_calc": "market value 174.7 + debt 0.1 − cash 42.0",
+  "holders": [
+   {
+    "n": "Denarius Metals Corp.",
+    "pct": 14.7,
+    "d": "2026-08-21"
+   },
+   {
+    "n": "Sprott Asset Management USA, Inc.",
+    "pct": 0.3,
+    "d": "2026-12-09"
+   },
+   {
+    "n": "B2Gold Corp.",
+    "pct": 0.1,
+    "d": "2021-02-22"
+   },
+   {
+    "n": "Sprott",
+    "pct": 0.1,
+    "d": "2026-12-09"
+   }
+  ],
+  "inst_pct": 15.1,
+  "inst_n": 4,
+  "inst_date": "2026-12-09",
+  "insiders": [
+   {
+    "n": "Giustra, Frank",
+    "pct": 11.5,
+    "role": "large shareholder"
+   },
+   {
+    "n": "Harris, Ian Richard",
+    "pct": 0.9,
+    "role": "officer"
+   },
+   {
+    "n": "Gibson, Mark",
+    "pct": 0.2,
+    "role": "director"
+   }
+  ],
+  "insider_pct": 12.6,
+  "insider_n": 5,
+  "own_src": "Fiscal.ai: holders' own reports (early-warning reports and SEDI filings in Canada) and funds' latest holdings reports"
+ }
+}
