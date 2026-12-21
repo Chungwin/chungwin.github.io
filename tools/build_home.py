@@ -4,7 +4,8 @@
 Usage:  python3 tools/build_home.py            (writes both pages, prints what it used)
 
 Where each part of the landing page comes from:
-  Market temperature   temperature/index.html (level, word, reading date) + tools/home-data.json (the two advice lines per level)
+  Market temperature   temperature/index.html (level, word, reading date) + tools/home-data.json (the cash line per level)
+  Crash watch          temperature/index.html (the S&P 500 and US credit spreads meters of its Crash watch block)
   Metal prices, chart  tools/prices.json (daily closes; add a day with tools/prices.py)
   Coming up for gold   gold-calendar/data/events.json (the next three key dates)
   Latest from the desk news/data/studies.json and news/data/deals.json (past 7 days), plus hand-picked lines in tools/home-data.json
@@ -60,11 +61,87 @@ def temperature(data):
     if not adv:
         raise SystemExit('temperature: level is now %d (%s) and tools/home-data.json has no advice lines for it. '
                          'Copy the cash line and the miners line for this level from the Market temperature page into "temperature_advice".' % (lvl, word))
+    adv = [(k, v) for k, v in adv if k != 'Junior miners']   # the landing page shows the cash line only (21 Dec 2026)
     dl = '<dl class="act">' + ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (E(k), E(v)) for k, v in adv) + '</dl>'
     body = ('<div class="temp">\n<div class="gwrap">%s<div class="gscale"><span>Fear · buy</span><span>Overheated</span></div></div>\n'
             '<div><p class="lvl" style="color:%s">%s<small>%d OF 5</small></p><p class="what">A reading of the US stock market, from 1 (fear: buy) to 5 (overheated: raise cash).</p>\n%s</div>\n</div>'
             % (svg, cols[lvl - 1], E(word), lvl, dl))
     return {'TEMP': body, 'TEMP_DATE': 'Reading of ' + r.group(1)}, 'level %d %s, reading of %s %s' % (lvl, word, r.group(1), r.group(2))
+
+
+# ---------- crash watch (S&P 500 and US credit spreads) ----------
+def live_sp(t, meters):
+    """A newer S&P 500 reading than the desk page's last checked close, from tools/watch-live.json
+    ({"sp500": {"price": 7301.33, "ts": <unix seconds of the quote>, "source": "FMP"}}), written by the
+    intraday runs. Shown on the same bar and always labelled with its time. It never sets off the alarm:
+    the alarm counts checked closes only."""
+    import zoneinfo
+    p = os.path.join(ROOT, 'tools', 'watch-live.json')
+    if not os.path.exists(p) or 'S&P 500' not in meters:
+        return None
+    q = json.load(open(p, encoding='utf-8')).get('sp500') or {}
+    hi = re.search(r'High: ([\d,]+\.\d+)', t)
+    pg = re.search(r'on (\d{1,2}) ([A-Z][a-z]{2})', meters['S&P 500'][1])
+    if not q.get('price') or not q.get('ts') or not hi or not pg:
+        return None
+    ny = datetime.datetime.fromtimestamp(q['ts'], zoneinfo.ZoneInfo('America/New_York'))
+    pd = datetime.date(ny.year, MON.index(pg.group(2)) + 1, int(pg.group(1)))
+    if pd > ny.date() + datetime.timedelta(days=30):
+        pd = pd.replace(year=pd.year - 1)
+    if ny.date() <= pd:
+        return None                      # the desk page already has this day's checked close
+    high = float(hi.group(1).replace(',', ''))
+    off = min(0.0, (q['price'] / high - 1) * 100)
+    closed = (ny.hour, ny.minute) >= (16, 0) or ny.date() < datetime.datetime.now(zoneinfo.ZoneInfo('America/New_York')).date()
+    when = ('below its high · close of %s' % dm(ny.date().isoformat())) if closed else \
+           ('below its high · %s, %s New York time, market open' % (dm(ny.date().isoformat()), ny.strftime('%H:%M')))
+    old = meters['S&P 500']
+    dist = '%.1f points from the alarm line. Index at %s (%s quote); last checked close %s.' % (20 + off, money(q['price']), E(q.get('source', 'FMP')), old[0] + ' ' + old[1].replace('below its high ', ''))
+    return ((MINUS if off < 0 else '') + '%.1f%%' % abs(off), when, min(100.0, abs(off) / 30 * 100), old[3], old[4], dist)
+
+
+# ---------- crash watch (S&P 500 and US credit spreads) ----------
+def watch():
+    """The two signal meters, copied as they stand from the Crash watch block of temperature/index.html."""
+    t = R('temperature/index.html')
+    w = re.search(r'<!-- WATCH:START -->(.*?)<!-- WATCH:END -->', t, re.S)
+    if not w:
+        raise SystemExit('watch: Crash watch block not found on temperature/index.html')
+    w = w.group(1)
+    sig = re.search(r'<span class="st[^"]*">([^<]+)</span>', w)
+    if not sig:
+        raise SystemExit('watch: signal state not found')
+    on = sig.group(1).strip().lower() != 'signal off'
+    meters = {}
+    for m in re.finditer(r'<div class="meter">(.*?)<div class="meter-note">(.*?)</div>', w, re.S):
+        body, note = m.group(1), m.group(2)
+        nm = re.search(r'<span class="meter-name">(.*?)</span>', body).group(1)
+        val = re.search(r'<span class="meter-val">(.*?)<small>(.*?)</small>', body, re.S)
+        fill = re.search(r'class="fill" style="width:([\d.]+)%"', body)
+        tk = {c: float(x) for c, x in re.findall(r'<i class="tick (\w)" style="left:([\d.]+)%">', body)}
+        tl = re.findall(r'<span class="tl(?: \w)?" style="left:[\d.]+%">(.*?)</span>', body)
+        meters[html.unescape(nm)] = (val.group(1).strip(), val.group(2).strip(), float(fill.group(1)), tk, tl, note.split('. ')[0].rstrip('.').replace('signal line', 'alarm line') + '.')
+    live = live_sp(t, meters)
+    if live:
+        meters['S&P 500'] = live
+    h, used = '', []
+    for name, what in (('S&P 500', ''), ('US credit spreads', 'The extra interest risky US companies pay over government bonds. It jumps when lenders get scared.')):
+        if name not in meters or not {'w', 's'} <= set(meters[name][3]) or len(meters[name][4]) != 2:
+            raise SystemExit('watch: meter "%s" not readable on temperature/index.html' % name)
+        v, when, fill, tk, tl, dist = meters[name]
+        h += ('<div class="cw"><div class="cw-t"><span class="cw-n">%s</span><span class="cw-v">%s <small>%s</small></span></div>\n'
+              '<div class="cw-tr" role="img" aria-label="%s: %s %s. Early warning at %s, signal line at %s"><div class="cw-f" style="width:%.1f%%"></div>'
+              '<i class="w" style="left:%.1f%%"></i><i class="s" style="left:%.1f%%"></i><span style="left:%.1f%%">%s</span><span class="s" style="left:%.1f%%">%s</span></div>\n'
+              '<p class="cw-x">%s%s</p></div>'
+              % (E(name), v, when, html.escape(name), v, when, tl[0], tl[1], fill, tk['w'], tk['s'], tk['w'], tl[0], tk['s'], tl[1],
+                 dist, (' ' + what) if what else ''))
+        used.append('%s %s (%s)' % (name, v, when))
+    pill = '<span class="cw-p%s">%s</span>' % (' on' if on else '', E(sig.group(1).strip()))
+    lead = ('<p class="cw-l">%s The alarm goes off only when the S&amp;P 500 closes 20%% below its high <em>and</em> credit spreads pass 600 bp (6 percentage points) on the same day. '
+            'Then the temperature jumps to Fear: time to buy.</p>' % pill)
+    key = '<p class="cw-k"><i class="s"></i>alarm line <i class="w"></i>early warning</p>'
+    src = '<p class="src">S&amp;P 500: index close (FMP, checked against FRED). Credit spreads: ICE BofA US High Yield index (FRED), published a day late.</p>'
+    return {'WATCH': lead + h + key + src}, ' · '.join(used) + (' · SIGNAL ON' if on else ' · signal off')
 
 
 # ---------- prices and the year-to-date chart ----------
@@ -175,7 +252,7 @@ def calendar(today):
 
 # ---------- latest from the desk ----------
 CCY = {'USD': 'US$', 'CAD': 'C$', 'AUD': 'A$', 'GBP': '£', 'EUR': '€'}
-KIND = {'study': ('st', 'Study'), 'financing': ('fi', 'Financing'), 'deal': ('de', 'Deal'), 'resource': ('re', 'Resource')}
+KIND = {'study': ('st', 'Study'), 'financing': ('fi', 'Financing'), 'deal': ('de', 'Deal'), 'resource': ('re', 'Resource'), 'drill': ('dr', 'Drilling')}
 
 
 def first_url(x):
@@ -232,14 +309,57 @@ def news(data, today):
         seen.add(r[3]); out.append(r)
         if len(out) == 6:
             break
+    picked = len(out)
+    out += feed(since, today, NEWS_ROWS - len(out), [r[3] for r in out], {r[5] for r in out})
+    out.sort(key=lambda r: (r[0], -r[1]), reverse=True)
     if not out:
         return {'NEWS': '<p class="nw" style="display:block">No study, larger financing or deal in the past seven days.</p>'}, 0
     h = ''
     for d, _, kind, co, txt, u in out:
         cls, lab = KIND[kind]
-        h += ('<a class="nw" href="%s" target="_blank" rel="noopener"><time>%s</time><span class="nt %s">%s</span><span class="nx"><b>%s</b> %s</span><span class="na" aria-hidden="true">↗</span></a>'
-              % (html.escape(u), dm(d), cls, lab, E(co), E(txt)))
-    return {'NEWS': h}, len(out)
+        h += ('<a class="nw" href="%s" target="_blank" rel="noopener"><time>%s</time><span class="nt %s">%s</span><span class="nx">%s%s</span><span class="na" aria-hidden="true">↗</span></a>'
+              % (html.escape(u), dm(d), cls, lab, '<b>%s</b> ' % E(co) if co else '', E(txt)))
+    return {'NEWS': h}, '%d lines (%d picked by rule or hand, %d from the news feed)' % (len(out), picked, len(out) - picked)
+
+
+NEWS_ROWS = 10   # lines in "Latest from the desk"; a phone shows the first six
+FEED_KIND = [('study', r'feasibility|economic assessment|\bPEA\b|\bPFS\b|\bDFS\b|scoping study'),
+             ('resource', r'mineral resource|resource estimate|resource update|maiden resource|\breserves?\b'),
+             ('deal', r'\bacquir|acquisition|\bto sell\b|\bsells?\b|merger|takeover|spin-out|arrangement agreement'),
+             ('financing', r'private placement|financing|bought deal|credit facility|debt facility|offering|royalty|stream'),
+             ('drill', r'\bdrill|intersects?\b|intercepts?\b|\bassays?\b')]
+FEED_SKIP = r'class action|issuer bid|annual general|\bAGM\b|conference|webcast|director|bylaws|buy-back|substantial holder|appendix|cessation|unquoted'
+
+
+def feed(since, today, n, have, urls):
+    """Recent company releases from the desk's news feed, newest first: only headlines about a study, a resource,
+    a deal, a financing or drill results. The headline is shown as the release wrote it."""
+    if n <= 0:
+        return []
+    items = []
+    for m in sorted({since[:7], today[:7]}):
+        f = os.path.join(ROOT, 'news', 'data', 'news', m + '.json')
+        if os.path.exists(f):
+            items += json.load(open(f, encoding='utf-8'))['items']
+    norm = lambda x: re.sub(r'[^a-z0-9]+', ' ', x.lower()).strip()
+    have = [norm(c) for c in have]
+    rows, seen = [], set()
+    for i in sorted(items, key=lambda i: (i['d'], i.get('tm', '')), reverse=True):
+        t = i.get('t', '')
+        if i.get('ty') != 'rel' or not (since <= i['d'] <= today) or i.get('ps') is False or re.search(FEED_SKIP, t, re.I):
+            continue
+        kind = next((k for k, rx in FEED_KIND if re.search(rx, t, re.I)), None)
+        u = first_url(i.get('bx')) or i.get('u') or ''
+        if not kind or not u.startswith('http') or 'fiscal.ai' in u or 'claude.ai' in u or u in urls:
+            continue
+        slug = norm(i['s'])
+        if slug in seen or any(c and (c in norm(t) or slug in c or c in slug) for c in have):
+            continue
+        seen.add(slug)
+        rows.append((i['d'], 3, kind, '', t.strip(), u))
+        if len(rows) == n:
+            break
+    return rows
 
 
 # ---------- entry plans ----------
@@ -316,7 +436,7 @@ def main():
     P = J('tools/prices.json')
     today = os.environ.get('SITE_TODAY') or datetime.date.today().isoformat()
     parts, log = {}, []
-    for fn, args in ((temperature, (data,)), (metals, (P,)), (calendar, (today,)), (news, (data, today)), (plans, ()), (experts, ())):
+    for fn, args in ((temperature, (data,)), (watch, ()), (metals, (P,)), (calendar, (today,)), (news, (data, today)), (plans, ()), (experts, ())):
         res = fn(*args)
         parts.update(res[0]); log.append('%s: %s' % (fn.__name__, res[1] if fn is not metals else 'closes of %s' % res[1]['d']))
     tpl = R('tools/home.tpl.html')

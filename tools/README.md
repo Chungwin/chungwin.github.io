@@ -45,6 +45,24 @@ Nothing here changes a private desk page.
 
 If one step fails, publish what is correct and report the rest in plain words. Never guess a number to fill a gap.
 
+## Crash watch on the landing page (since 21 Dec 2026)
+
+The landing page shows the S&P 500 and US credit spreads bars of the Market temperature page's Crash watch
+(`build_home.py`, function `watch`). The junior-miners line under the dial is not shown on the landing page.
+
+A light run keeps it fresh between the full syncs (scheduled tasks "chungwin.com · crash watch refresh"):
+
+1. Download only the Market temperature page (`index.html` of its slug in `site-map.json`) and copy it in with `ingest.py`.
+2. Read the S&P 500 index quote (FMP `quote`, symbol `^GSPC`) and store it: `python3 tools/watch_live.py <price> <timestamp>`.
+   Skip this step when the quote's date (New York time) is not today's.
+3. `build_home.py`, `check.py`, commit, push.
+
+The quote is shown only while it is newer than the page's last checked close, with its date and time. Credit spreads
+change once a day (FRED publishes the ICE BofA index a day late). The crash signal counts checked closes only.
+
+"Latest from the desk" shows ten lines: the lines picked by rule or by hand first, then recent releases from the news
+feed whose headline is about a study, a resource, a deal, a financing or drill results. A phone shows six.
+
 ## Known limits
 
 - **Metal prices** (`/metals/`) is a short plain page built here. The desk's full price dashboard needs Claude's own

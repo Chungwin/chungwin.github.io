@@ -148,6 +148,17 @@ body:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
 .act dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}.act dd{margin:0;font-size:14px;color:var(--ink);line-height:1.4}
 .soon.latest{align-self:start!important}
 @media(min-width:1021px){.hero .wrap{grid-template-rows:auto 1fr}.soon.latest{margin-top:34px}}
+.cw-l{margin:0 0 16px;color:var(--mute);font-size:13.5px;line-height:1.5}.cw-l em{font-style:normal;color:var(--ink2)}
+.cw-p{display:inline-block;margin-right:6px;padding:2px 8px;border:1px solid var(--teal);border-radius:999px;color:var(--teal);font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}.cw-p.on{border-color:var(--red);color:var(--red)}
+.cw{margin:0 0 16px}.cw-t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:7px}.cw-n{font-size:14px;color:var(--ink)}.cw-v{font-family:var(--mono);font-size:15px;color:var(--ink);text-align:right}.cw-v small{font-family:var(--sans);font-size:11.5px;color:var(--mute);margin-left:4px}
+.cw-tr{position:relative;height:8px;margin-bottom:22px;background:var(--line);border-radius:4px}.cw-f{height:100%;background:var(--gold);border-radius:4px}
+.cw-tr i{position:absolute;top:-4px;width:2px;height:16px;margin-left:-1px;border-radius:1px}.cw-tr i.w{background:var(--mute)}.cw-tr i.s{background:var(--red)}
+.cw-tr span{position:absolute;top:15px;transform:translateX(-50%);font-family:var(--mono);font-size:10px;color:var(--mute);white-space:nowrap}.cw-tr span.s{color:var(--red)}
+.cw-x{margin:0;color:var(--mute);font-size:12.5px;line-height:1.45}
+.cw-k{margin:0 0 4px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--mute)}.cw-k i{width:2px;height:11px;border-radius:1px}.cw-k i.s{background:var(--red)}.cw-k i.w{background:var(--mute);margin-left:10px}
+.nt.dr{color:#E0A07F;border-color:rgba(224,160,127,.45)}
+@media(min-width:1021px){.hero .wrap>.soon.latest{align-self:stretch!important;display:flex;flex-direction:column;max-width:560px}.soon.latest .nws{flex:1;display:flex;flex-direction:column}.soon.latest .nw{flex:1 1 auto;align-content:center}}
+@media(max-width:1020px){.nws .nw:nth-child(n+7){display:none}}
 </style>
 <style id="polish-1220">
 .nw{margin:0;padding:19px 0;border-radius:0}@media(max-width:1020px){.nw{padding:13px 0}}.nw:hover{background:none}
@@ -188,7 +199,7 @@ body:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
 <div class="soon latest" aria-label="Latest from the desk">
 <div class="soon-h"><h2>Latest from the desk</h2><a class="k" href="/news/">All news →</a></div>
 <div class="nws"><!--@NEWS--></div>
-<p class="nnote">Studies, financings, deals and resource updates from the past week. Each line opens the original release.</p>
+<p class="nnote">Studies, financings, deals, resource updates and drill results from the past week. Each line opens the original release.</p>
 </div>
 
 <aside class="today" aria-label="Today on the desk">
@@ -196,6 +207,10 @@ body:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
 <div class="blk">
 <div class="blk-t"><h2><a class="hl" href="/temperature/">Market temperature <span>→</span></a></h2><span class="k"><!--@TEMP_DATE--></span></div>
 <!--@TEMP-->
+</div>
+<div class="blk">
+<div class="blk-t"><h2><a class="hl" href="/temperature/">Crash watch <span>→</span></a></h2><span class="k">Daily check</span></div>
+<!--@WATCH-->
 </div>
 <div class="blk">
 <div class="blk-t"><h2><a class="hl" href="/metals/">Metals <span>→</span></a></h2><span class="k"><!--@CLOSE_DATE--></span></div>
