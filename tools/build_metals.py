@@ -515,7 +515,7 @@ def build():
         shutil.rmtree(tmp, ignore_errors=True)
     html = (PUBLIC_WRAP.replace('__CSS__', css).replace('__PAGE__', shell).replace('__JS__', SWITCH_JS.replace('__VERSION__', version))
             .replace('__YEAR__', str(datetime.date.today().year)))
-    html, unknown = publish_html(html, {'tab': 'Metal prices'})
+    html, unknown = publish_html(html, {'tab': 'Metal prices', 'path': 'metals'})   # path: so the public tab bar is kept (sitelib.pin_bar)
     if unknown:
         print('Links to desk pages that are not public: %s' % ', '.join(unknown))
     assert 'prices.json' not in html and 'dash.calc(' not in html, 'the public page must not load the price file'

@@ -124,6 +124,18 @@ not adapted", read the new desk sentence and adapt the list. On the public page 
 cannot point at a line to read a value or hide a line. Known gap: molybdenum, manganese ore, neodymium and antimony have
 no points from 25 Nov to 17 Dec 2026 (their source shows only the current price); the page says so.
 
+## The tab bar is pinned (since 21 Dec 2026)
+
+The private desk pages carry a new two-row tab bar (five groups: Markets, Newsflow, Companies, Experts, Writing).
+Chung has **not** released it for chungwin.com. While `"pin_bar": true` stands in `site-map.json`:
+
+- `ingest.py` and `build_metals.py` keep the tab bar of the site's current copy of each page (`sitelib.pin_bar`).
+  Everything else on the page is copied as usual.
+- If the bar cannot be replaced, the page is **not copied** and `ingest.py` says so ("NOT COPIED"). Report it; do not work around it.
+- `check.py` fails if any page of the site carries the new bar. Do not push then.
+- Do not add the new desk pages (Companies, Management promises tracker, the Ucore, Denarius and Dakota Gold track
+  records, Drill intercepts) to `site-map.json`, and do not set `pin_bar` to false. Only Chung decides that, in a chat.
+
 ## Known limits
 
 - The landing page chart still uses its own small file (`prices.json`) and needs all four closes of a day; the Metal prices

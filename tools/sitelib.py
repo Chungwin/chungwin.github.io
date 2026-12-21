@@ -5,6 +5,7 @@ What publish_html() changes, and nothing else:
      as listed in tools/site-map.json. A desk page that is not public goes to /not-public/.
   2. Fonts are loaded from this site (/assets/fonts/fonts.css), never from Google.
   3. Links inside the site open in the same tab.
+  5. While "pin_bar" is true in tools/site-map.json, the tab bar of the site's current copy is kept (see pin_bar below).
   4. The browser-tab title becomes "<page name> · Chung Huynh" (21 Dec 2026). The page name is the page's
      "tab" in tools/site-map.json if it has one, otherwise the desk page's own title. A page with several
      views in its tab bar (News, Financings, Studies, Entry plans) names the view that is open.
@@ -54,6 +55,42 @@ def retitle(s, page=None):
     return s
 
 
+# 21 Dec 2026 (Chung: "apply it to all pages, tabs and pages that are linked on the tabs. But do not publish it yet on
+# chungwin.com"): the private desk pages carry a new two-row tab bar (five groups, a second row for the group's pages).
+# The public site keeps its eight-tab bar until Chung says publish. While "pin_bar" is true in tools/site-map.json, a
+# copied page whose desk page has the new bar gets the bar of the site's current copy of that page instead.
+# To publish the new bar later: set "pin_bar" to false, add the new pages to the map, and delete the rule in check.py.
+_BAR = re.compile(r'<style id="desk-tabs-css">.*?</style>\s*(?:<style id="desk-tabs-v3-css">.*?</style>\s*)?'
+                  r'<nav class="dtabs".*?</nav>(?:\s*<nav class="dsub".*?</nav>)*', re.S)
+NEW_BAR_MARKS = ('desk-tabs-v3-css', 'nav class="dsub"', "The desk's sections")
+
+
+class BarNotPinned(Exception):
+    pass
+
+
+def has_new_bar(s):
+    return any(m in s for m in NEW_BAR_MARKS)
+
+
+def pin_bar(s, page):
+    """Keep the public tab bar. Returns the page with the bar of the site's current copy; raises BarNotPinned when
+    the page has the new bar and the current public bar cannot be found (the page must then not be written)."""
+    if not MAP.get('pin_bar') or not has_new_bar(s):
+        return s
+    path = (page or {}).get('path')
+    cur = os.path.join(ROOT, path, 'index.html') if path else None
+    if not cur or not os.path.exists(cur):
+        raise BarNotPinned('no public copy to take the tab bar from')
+    old = _BAR.findall(open(cur, encoding='utf-8').read())
+    if len(old) != 1 or has_new_bar(old[0]) or len(_BAR.findall(s)) != 1:
+        raise BarNotPinned('the tab bar was not found exactly once in the page and in its public copy')
+    s = _BAR.sub(lambda m: old[0], s)
+    if has_new_bar(s):
+        raise BarNotPinned('parts of the new tab bar are left outside the bar')
+    return s
+
+
 def publish_html(s, page=None):
     r = routes()
     by_slug = {p['slug']: '/' + p['path'].strip('/') + '/' for p in MAP['pages'] + MAP.get('static', [])}
@@ -90,6 +127,7 @@ def publish_html(s, page=None):
     if 'id="site-fix"' not in s and 'nav class="dtabs"' in s:
         s = s.replace('</head>', '<style id="site-fix">nav.dtabs .dt-x{display:none}</style>\n</head>', 1)
     assert 'fonts.googleapis.com' not in s and 'fonts.gstatic.com' not in s, 'a Google Fonts reference is left'
+    s = pin_bar(s, page)
     s = retitle(s, page)
     return s, sorted(unknown)
 

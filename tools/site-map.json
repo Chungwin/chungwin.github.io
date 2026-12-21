@@ -1,5 +1,7 @@
 {
   "note": "Which private desk page (claude.ai artifact) is published at which address on chungwin.com. short = the id in the page's claude.ai link; slug = the artifact's id for the tools; data = extra files the page loads; tab = the page name in the browser tab on chungwin.com (if absent, the desk page's own title), always followed by \" · Chung Huynh\".",
+  "pin_bar": true,
+  "pin_bar_note": "21 Dec 2026, Chung: the new two-row tab bar of the desk pages is not public yet. While this is true, every copied page keeps the tab bar of the site's current copy (tools/sitelib.py, pin_bar) and check.py refuses a page with the new bar. Set to false only when Chung says publish.",
   "home_short": "RHNmiVepmDex7AjKUYf35G",
   "pages": [
     {"short": "2QeyVHDyYpQ9zhYUhYC2vT", "slug": "0b66a5cb-3689-45d8-b4b0-6b07b3d93728", "path": "temperature", "title": "Market Temperature", "tab": "Market temperature"},

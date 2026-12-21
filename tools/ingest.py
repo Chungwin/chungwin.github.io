@@ -14,7 +14,7 @@ Nothing is published here; this only writes files into the repository.
 """
 import glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sitelib import MAP, ROOT, publish_html, write
+from sitelib import MAP, ROOT, publish_html, write, BarNotPinned
 
 PAGES = MAP['pages']
 BY_SLUG = {p['slug']: p for p in PAGES}
@@ -84,13 +84,18 @@ def main():
         if len(near) == 1:
             plan[f] = (live_by_call[near[0]], 'data/extra.json')
 
-    changed, seen, unknown_links = [], set(), {}
+    changed, seen, unknown_links, not_copied = [], set(), {}, []
     for f, (p, rel) in sorted(plan.items(), key=lambda kv: kv[0]):
         # if a page was downloaded twice, the later file (sorted last) wins
         dest = os.path.join(p['path'], rel)
         text = open(f, encoding='utf-8').read()
         if rel.endswith('.html'):
-            text, unk = publish_html(text, p)
+            try:
+                text, unk = publish_html(text, p)
+            except BarNotPinned as e:
+                # the desk page has the new tab bar, which is not public yet: keep the site's copy as it is
+                not_copied.append('%s (%s)' % (dest, e))
+                continue
             if unk:
                 unknown_links[p['path']] = unk
         else:
@@ -104,6 +109,10 @@ def main():
     print('files read: %d · pages and data files written: %d · changed: %d' % (len(files), len(seen), len(changed)))
     for c in changed:
         print('  changed', c)
+    if not_copied:
+        print('NOT COPIED, the public copy stays as it was (the new tab bar is not public yet and could not be replaced):')
+        for n in not_copied:
+            print('  ', n)
     if unmatched:
         print('NOT MATCHED (nothing written for these):', unmatched)
     if unknown_links:

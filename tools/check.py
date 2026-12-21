@@ -2,7 +2,7 @@
 """Checks before the site is pushed. Exit code 1 if anything fails.  Usage: python3 tools/check.py"""
 import glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sitelib import MAP, ROOT
+from sitelib import MAP, ROOT, has_new_bar
 os.chdir(ROOT)
 bad = []
 pages = sorted(glob.glob('**/index.html', recursive=True)) + ['404.html']
@@ -13,6 +13,7 @@ for f in pages:
     if 'fonts.googleapis.com' in s or 'fonts.gstatic.com' in s: bad.append(f + ': loads fonts from Google')
     if re.search(r'<(?:script|link|img|iframe)[^>]+(?:src|href)="https?://', s): bad.append(f + ': loads a script, style, image or frame from another site')
     if 'not personal financial advice' not in s and f not in ('404.html', 'not-public/index.html'): bad.append(f + ': the line "Educational research, not personal financial advice" is missing')
+    if MAP.get('pin_bar') and has_new_bar(s): bad.append(f + ': carries the new two-row tab bar, which is not public yet ("pin_bar" in tools/site-map.json)')
     if re.search(r'Draft · click dummy', s): bad.append(f + ': draft strip still there')
     for h in re.findall(r'href="(/[^"#?]*)', s): local.add(h)
 for h in sorted(local):
