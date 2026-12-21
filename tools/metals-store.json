@@ -1,0 +1,8 @@
+{
+ "note": "Where the private price store of the Metal prices page is kept: an asset of the desk dashboard on claude.ai (not readable without the owner's account). Read it with read_asset(slug, asset, max_bytes=4194304).",
+ "slug": "dd689256-2f48-4076-9098-022dcf904e4c",
+ "asset": "8ab6a93358a57c85f570a185f6351220",
+ "updated": "2026-12-21T11:59Z",
+ "sha256": "a8fef927365d27583e308c9c3685c76fe628be5e69df30f1f292dd03c0d5e1e9",
+ "bytes": 1465950
+}

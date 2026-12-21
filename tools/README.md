@@ -14,7 +14,7 @@ Nothing here changes a private desk page.
 | `home-data.json` | The few hand-kept parts of the landing page: the two advice lines per temperature level, and hand-picked headlines. |
 | `home.tpl.html` | Landing page template. Design changes to the landing page are made here, never in `index.html` (it is rebuilt). |
 | `build_home.py` | Builds `index.html` from the copied desk pages and the files above. |
-| `build_metals.py`, `metals-page.html`, `../metals/data/prices.json` | The full Metal prices page (`/metals/`): the desk dashboard's own page and script (`metals-page.html`), run on a small stand-in for Claude's runtime, fed by the price file in this repository. See "Metal prices page" below. |
+| `build_metals.py`, `metals-page.html`, `metals-store.json` | The full Metal prices page (`/metals/`): the desk dashboard's own page and script (`metals-page.html`), run on a small stand-in for Claude's runtime, drawn at sync time from a price store that is kept private. See "Metal prices page" below. |
 | `check.py` | Checks before a push (no private links, no Google fonts, every link exists, disclaimer on every page). |
 
 ## One sync run, step by step
@@ -40,7 +40,7 @@ Nothing here changes a private desk page.
    and the miners line for the new level from the Market temperature page. Optional: add up to three `news_manual` lines for
    a takeover or a resource update of the past 7 days that the desk's news page shows (company, one plain line with the key
    number, link to the original release). Studies and financings of US$25M or more appear by themselves.
-5. **Build and check.** `python3 tools/build_home.py`, `python3 tools/build_metals.py build`, then `python3 tools/check.py`. Do not push if the check fails.
+5. **Build and check.** `python3 tools/build_home.py`, the metals steps below, then `python3 tools/check.py`. Do not push if the check fails.
 6. **Publish.** `git add -A && git commit -m "Site sync <date>: <what changed>" && git push`. After a few minutes open
    https://chungwin.com/ and one changed page and confirm they show the new state.
 
@@ -66,24 +66,31 @@ feed whose headline is about a study, a resource, a deal, a financing or drill r
 
 ## Metal prices page (`/metals/`, full version since 21 Dec 2026)
 
-The public page shows every chart of the desk's price dashboard (artifact slug in `site-map.json` → `static`). The dashboard
-cannot be copied like the other pages: it reads its prices through Claude's runtime, and its stored history file (6.3 MB) cannot
-be read by a tool. So the site keeps its own price file, `metals/data/prices.json`, and each full sync adds the new days to it.
+The public page shows every chart and figure of the desk's price dashboard (artifact slug in `site-map.json` → `static`).
 
-Do this in every full sync, after step 3. Put the files into one new folder (for example `/tmp/metals-in/`), named as below.
-A source that fails is simply left out: its series keeps its last day, and the page shows the date of every price.
+**What is public and what is not.** The page and its charts are public: the charts are drawings made at sync time, one per
+chart and period (`metals/views-d.json` for wide screens, `metals/views-m.json` for phones). The price history is **not**
+public: the data providers' terms do not allow handing it on. It is one file, the store, kept as a private file (asset) of the
+desk dashboard on claude.ai. `tools/metals-store.json` holds its id. **Never commit a price file; `check.py` refuses it.**
 
-1. **Page.** `db_get(slug, path="files/index.html", as_file=true)`, then `python3 tools/build_metals.py page <saved file>`.
-2. **Gold, silver, S&P 500, USD/CNY** (FMP `chart`, from 40 days back to today, save each result to a file):
+Do this in every full sync, after step 3. Use one new folder for the input files (for example `/tmp/metals-in/`).
+A source that fails is left out: its series keeps its last day, and the page shows the date of every price.
+
+1. **Get the store.** `read_asset(slug, id, max_bytes=4194304)` with `slug` and `asset` from `tools/metals-store.json`. The
+   result is too long to show and is saved to a file; then `python3 tools/build_metals.py store <that file>`. It unpacks the
+   store to `../metals-store/prices.json` (beside the repository, not inside it) and prints how many prices it holds.
+   If this step fails, stop the metals part here: the public page stays as it is.
+2. **Page.** `db_get(slug, path="files/index.html", as_file=true)`, then `python3 tools/build_metals.py page <saved file>`.
+3. **Gold, silver, S&P 500, USD/CNY** (FMP `chart`, from 40 days back to today, save each result to a file):
    `historical-price-eod-full` for `GCUSD` → `gold_fmp.json` and `SIUSD` → `silver_fmp.json` (the volume is needed);
    `historical-price-eod-light` for `^GSPC` → `sp500_fmp.json` and `USDCNY` → `usdcny_fmp.json`.
-3. **Miner ETFs and the real yield** (Fiscal.ai `execute_code`, one call, result saved to a file → `etf.json`): for each of
+4. **Miner ETFs and the real yield** (Fiscal.ai `execute_code`, one call, result saved to a file → `etf.json`): for each of
    GDX, GDXJ, SIL, SILJ, COPX, URA, COPJ, NIKL call `fund_prices({ticker, startDate: <30 days back>})` and
    `fund_distributions({ticker})`; log one JSON object `{"GDX": {"prices": [[date, closePrice, volume], ...],
    "dist": [{"amount", "ex": exDate}, ... of the past 13 months]}, ..., "tips": {"rows": [[date, value], ...], "citation",
    "retrieved"}}`. The `tips` rows are `macro_series_observations({areaCode: "US", seriesId: "treasury_real_yield_10_year",
    startDate: <30 days back>})`.
-4. **Copper, nickel, uranium and the four minor metals** come from the desk's own small price file: `db_get(slug,
+5. **Copper, nickel, uranium and the four minor metals** come from the desk's own small price file: `db_get(slug,
    path="datasets/spot_file")` gives its `source.url` (`/_blob/<id>`), `read_asset(slug, id)` gives the rows. Write only the
    rows that are newer than the store's latest day of that series (`merge` prints "latest day per series") to `spot.json`,
    exactly as they are: `[{"metal", "date", "price", "source"}, ...]`. Copy digits, never round or retype from memory, and
@@ -94,8 +101,16 @@ A source that fails is simply left out: its series keeps its last day, and the p
    `extra.json`: `{"metal": "uranium", "date": "<last day of the month>", "price": <spot>, "source": "Month-end spot, Cameco
    (UxC/TradeTech avg)"}`. The uranium chart compares month-ends and ends at the latest one.
    `read_asset` of the data set `meta` (same way) → `meta.json` when it changed (long-term uranium price, source-page changes).
-5. `python3 tools/build_metals.py merge <folder>` and read its output: it lists every series it changed, every gold or silver
-   day it left out as not final, and every distribution it applied. Then build and check as in step 5 above.
+6. `python3 tools/build_metals.py merge <folder>` and read its output: it lists every series it changed, every gold or silver
+   day it left out as not final, and every distribution it applied.
+7. `python3 tools/build_metals.py build` (about a minute; it draws every chart in a headless browser, so python playwright
+   with Chromium must be installed). Then `check.py`, commit and push as usual.
+8. **Put the store back.** `upload_asset(slug, files=[{"name": "public_page_prices.json", "path": <absolute path of
+   ../metals-store/prices.json>}])` (the path must be under the home folder, not `/tmp`). Then
+   `python3 tools/build_metals.py pointer <the new opaque_id>`, commit `tools/metals-store.json`, and `delete_asset` the old
+   id that the command prints. Never delete any other asset of the dashboard: they are the desk's own price files.
+   If the upload fails, do not commit the page either (`git checkout metals tools/metals-store.json`): page and store must
+   stay in step.
 
 The rules for what counts as a close are in the header of `build_metals.py`. Two to know:
 - **Gold and silver** appear only once FMP shows a traded close (1,000 contracts or more). FMP sometimes shows a bar with
@@ -105,7 +120,8 @@ The rules for what counts as a close are in the header of `build_metals.py`. Two
 
 What the public copy changes against the desk page (list `TEXT` in `build_metals.py`): sentences about live loading and the
 owner's FMP allowance, and "Your exposure" becomes "Related companies the desk follows". If `build` prints "wording changed,
-not adapted", read the new desk sentence and adapt the list. Known gap: molybdenum, manganese ore, neodymium and antimony have
+not adapted", read the new desk sentence and adapt the list. On the public page a reader can switch periods and views, but
+cannot point at a line to read a value or hide a line. Known gap: molybdenum, manganese ore, neodymium and antimony have
 no points from 25 Nov to 17 Dec 2026 (their source shows only the current price); the page says so.
 
 ## Known limits

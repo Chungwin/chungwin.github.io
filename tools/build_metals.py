@@ -1,16 +1,27 @@
 #!/usr/bin/env python3
 """The full Metal prices page of chungwin.com (/metals/), built from the desk's price dashboard.
 
-The desk's dashboard is a Claude "dashboard" page: its own HTML and script, fed by Claude's runtime (dash.*).
-On this site the same HTML and script run on a small stand-in for that runtime, fed by one data file that is
-kept in this repository: metals/data/prices.json. Nothing loads from another website.
+What is public and what is not
+  Public (in this repository): the page, with every figure the desk page shows, and its charts as drawings
+  (metals/views-d.json for wide screens, metals/views-m.json for phones: one drawing per chart and period).
+  Not public: the price history itself. It is one file, the "store", kept as a private file of the desk's
+  dashboard on claude.ai; tools/metals-store.json says which one. No price file may be committed here.
 
-Commands
+How the page is made
+  The desk's dashboard is a Claude "dashboard" page: its own HTML and script, fed by Claude's runtime (dash.*).
+  `build` runs that same HTML and script in a headless browser on this machine, on a small stand-in for the
+  runtime fed by the store, clicks through every period of every chart and saves what was drawn.
+  Needs python playwright with Chromium.
+
+Commands (the store is the local file ../metals-store/prices.json, beside this repository, or $METALS_STORE)
+  python3 tools/build_metals.py store <file>    unpack the store from the saved result of read_asset to the local file
   python3 tools/build_metals.py page <file>     store the dashboard's page (the text of its files/index.html) as
                                                 tools/metals-page.html. <file> is either the saved result of
                                                 db_get(path="files/index.html", as_file=true) or plain HTML.
-  python3 tools/build_metals.py merge <folder>  add new closes from the files in <folder> to metals/data/prices.json
-  python3 tools/build_metals.py build           write metals/index.html
+  python3 tools/build_metals.py merge <folder>  add new closes from the files in <folder> to the local store
+  python3 tools/build_metals.py build           write metals/index.html, metals/views-d.json, metals/views-m.json
+  python3 tools/build_metals.py pointer <asset id>   after upload_asset of the local store: note the new file in
+                                                tools/metals-store.json (prints the old id, to delete)
 
 Files `merge` looks for in <folder> (each is optional; a missing file changes nothing for its series):
   spot.json        the desk's small price file (data set spot_file): [{"metal","date","price","source"?}, ...].
@@ -43,7 +54,8 @@ import datetime, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sitelib import ROOT, publish_html, write
 
-STORE = os.path.join(ROOT, 'metals', 'data', 'prices.json')
+STORE = os.environ.get('METALS_STORE') or os.path.join(os.path.dirname(ROOT), 'metals-store', 'prices.json')  # beside the repository, never inside it
+POINTER = os.path.join(ROOT, 'tools', 'metals-store.json')
 PAGE = os.path.join(ROOT, 'tools', 'metals-page.html')
 DESK_KEYS = ('copper', 'nickel', 'uranium', 'molybdenum', 'manganese', 'rare_earths', 'antimony')
 ETFS = {'GDX': False, 'GDXJ': False, 'SIL': False, 'SILJ': False, 'COPX': False, 'URA': True, 'COPJ': True, 'NIKL': True}  # True = distributions reinvested
@@ -233,9 +245,10 @@ PUBLIC_NOTE = (
     'COPJ and NIKL went ex-distribution on 17 Dec 2026 (US$3.13 and US$0.16 per share), so their earlier closes are scaled down '
     'by 10.6% and 1.7% to show the distribution as reinvested. Molybdenum, manganese ore, neodymium and antimony have no points '
     'from 25 Nov to 17 Dec 2026: their source shows only the current price, and those days were not captured for this copy. '
-    'A gold or silver day appears only once the data provider shows a final close for it.</li>')
+    'A gold or silver day appears only once the data provider shows a final close for it. The charts on this page are drawings made at each site update, '
+    'with up to 320 points per line (170 on a phone), so pointing at a line shows no value and lines cannot be hidden; the figures in the text are calculated from every daily close.</li>')
 
-WRAP = """<!doctype html>
+RENDER_WRAP = """<!doctype html>
 <html lang="en" class="dark">
 <head>
 <meta charset="utf-8">
@@ -245,6 +258,7 @@ WRAP = """<!doctype html>
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
+/*base*/
 :root { color-scheme:dark;
   --color-fg:#E8EBEC; --color-fg-muted:#8D999E; --color-bg:#111517; --color-panel:#181D20; --color-border-line:#262E32;
   --color-ok:#5FB596; --color-warn:#E2B04A; --color-bad:#E0674B;
@@ -318,8 +332,121 @@ __PAGE__
 """
 
 
-def build():
-    store = json.load(open(STORE, encoding='utf-8'))
+
+
+PUBLIC_CSS = """
+.cmp-legend button { pointer-events:none; }
+.cmp-hint, .sp-fresh { display:none !important; }
+.cmp-chart svg, .sp-chart svg { display:block; max-width:100%; height:auto; }
+.cw-wait { color:#8D999E; font-size:13px; padding:28px 0; }
+"""
+
+# Runs in the headless browser: click through every period of every chart and save what was drawn.
+CAPTURE_JS = r"""
+() => {
+  const NUM = ['cx','cy','x','y','x1','y1','x2','y2','width','height'];
+  const r1 = (t) => t.replace(/-?\d+\.\d{2,}/g, (n) => String(Math.round(Number(n) * 10) / 10));
+  const tidy = (e) => {
+    e.querySelectorAll('svg').forEach((s) => {
+      if (!s.getAttribute('viewBox')) { const w = s.getAttribute('width'), h = s.getAttribute('height');
+        if (Number(w) && Number(h)) { s.setAttribute('viewBox', '0 0 ' + w + ' ' + h); s.setAttribute('width', '100%'); s.removeAttribute('height'); } }
+      s.querySelectorAll('*').forEach((n) => {
+        if (n.hasAttribute('d')) n.setAttribute('d', r1(n.getAttribute('d')));
+        if (n.hasAttribute('transform')) n.setAttribute('transform', r1(n.getAttribute('transform')));
+        NUM.forEach((a) => { const v = n.getAttribute(a); if (v && /^-?\d+\.\d{2,}$/.test(v)) n.setAttribute(a, r1(v)); });
+      });
+    });
+    e.querySelectorAll('.sp-tip').forEach((t) => t.remove());
+  };
+  const snap = (ids) => { const o = {}; ids.forEach((id) => { const e = document.getElementById(id); if (!e) return; tidy(e); o[id] = [e.innerHTML, e.hidden ? 1 : 0]; }); return o; };
+  const pressed = (sel, attr) => { const b = document.querySelector(sel + ' button[aria-pressed="true"]'); return b ? b.dataset[attr] : null; };
+  const click = (sel, attr, val) => { const b = [...document.querySelectorAll(sel + ' button')].find((x) => x.dataset[attr] === val); if (b) b.click(); };
+  const vals = (sel, attr) => [...document.querySelectorAll(sel + ' button')].map((b) => b.dataset[attr]);
+  const out = { groups: {}, fails: document.querySelectorAll('.sp-fail').length };
+  document.querySelectorAll('[data-chart]').forEach((e) => { e.id = 'mc-' + e.dataset.chart; });
+  // comparison panels: period x view
+  [...document.querySelectorAll('.cmp-win[id$="-win"]')].map((e) => e.id.slice(0, -4)).filter((p) => p !== 'gt').forEach((pre) => {
+    const ids = ['intro', 'take', 'legend', 'ptake', 'price', 'chart', 'sync'].map((x) => pre + '-' + x);
+    const w0 = pressed('#' + pre + '-win', 'w'), views = vals('#' + pre + '-view', 'v'), v0 = views.length ? (pressed('#' + pre + '-view', 'v') || 'pct') : 'pct';
+    const g = { def: w0 + '|' + v0, a: ['#' + pre + '-win', 'w'], b: views.length ? ['#' + pre + '-view', 'v'] : null, states: {} };
+    (views.length ? views : ['pct']).forEach((v) => { if (views.length) click('#' + pre + '-view', 'v', v);
+      vals('#' + pre + '-win', 'w').forEach((w) => { click('#' + pre + '-win', 'w', w); g.states[w + '|' + v] = snap(ids); }); });
+    if (views.length) click('#' + pre + '-view', 'v', v0); click('#' + pre + '-win', 'w', w0);
+    out.groups[pre] = g;
+  });
+  // gold against the real yield: period x axis direction
+  if (document.getElementById('gt-win')) {
+    const w0 = pressed('#gt-win', 'w'), i0 = pressed('#gt-inv', 'i') || '0';
+    const g = { def: w0 + '|' + i0, a: ['#gt-win', 'w'], b: ['#gt-inv', 'i'], states: {} };
+    vals('#gt-inv', 'i').forEach((i) => { click('#gt-inv', 'i', i); vals('#gt-win', 'w').forEach((w) => { click('#gt-win', 'w', w); g.states[w + '|' + i] = snap(['gt-take', 'gt-legend', 'gt-chart']); }); });
+    click('#gt-inv', 'i', i0); click('#gt-win', 'w', w0);
+    out.groups.gt = g;
+  }
+  // the small cards share one period control
+  { const r0 = pressed('.sp-range', 'r'), ids = [...document.querySelectorAll('[data-chart]')].map((e) => e.id);
+    const g = { def: r0 + '|', a: ['.sp-range', 'r'], b: null, states: {} };
+    vals('.sp-range', 'r').forEach((r) => { click('.sp-range', 'r', r); g.states[r + '|'] = snap(ids); });
+    click('.sp-range', 'r', r0); out.groups.cards = g; }
+  // the page itself, in its opening state, without the script and without the drawings
+  const take = document.getElementById('takeaway');
+  if (take) take.textContent = take.textContent.replace(/^.*?prices are current[^.]*\.\s*/, '') + ' Every price shows its own date.';
+  const root = document.getElementById('dash-root').cloneNode(true);
+  root.querySelectorAll('script').forEach((s) => s.remove());
+  root.querySelectorAll('.cmp-chart, .sp-chart').forEach((e) => { e.innerHTML = '<p class="cw-wait">Loading chart…</p>'; });
+  root.querySelectorAll('.dash-skeleton').forEach((e) => e.classList.remove('dash-skeleton'));
+  out.shell = root.innerHTML;
+  return out;
+}
+"""
+
+SWITCH_JS = r"""
+(function(){
+  var V = null, W = null, cur = {}, mq = window.matchMedia('(max-width: 559px)');
+  function q(sel, attr, val){ var bs = document.querySelectorAll(sel + ' button'); for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', String(bs[i].dataset[attr] === val)); }
+  function show(name){ var g = V[name], key = cur[name] || g.def, st = g.states[key]; if (!st) return; cur[name] = key;
+    Object.keys(st).forEach(function(id){ var e = document.getElementById(id); if (!e) return; e.innerHTML = st[id][0]; e.hidden = !!st[id][1]; });
+    var p = key.split('|'); q(g.a[0], g.a[1], p[0]); if (g.b) q(g.b[0], g.b[1], p[1]); }
+  function wire(name){ var g = V[name];
+    [[g.a, 0], [g.b, 1]].forEach(function(x){ if (!x[0]) return;
+      document.querySelectorAll(x[0][0] + ' button').forEach(function(b){ b.addEventListener('click', function(){
+        var p = (cur[name] || g.def).split('|'); p[x[1]] = b.dataset[x[0][1]]; cur[name] = p.join('|'); show(name); }); }); }); }
+  var wired = false;
+  function load(){ var w = mq.matches ? 'm' : 'd'; if (w === W) return; W = w;
+    fetch('views-' + w + '.json?v=__VERSION__').then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){
+      V = j; if (!wired) { Object.keys(V).forEach(wire); wired = true; } Object.keys(V).forEach(show);
+    }).catch(function(){ document.querySelectorAll('.cw-wait').forEach(function(e){ e.textContent = 'The chart could not be loaded.'; }); }); }
+  document.querySelectorAll('[data-chart]').forEach(function(e){ e.id = 'mc-' + e.dataset.chart; });
+  load(); (mq.addEventListener ? mq.addEventListener('change', load) : mq.addListener(load));
+})();
+"""
+
+PUBLIC_WRAP = """<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Metal prices · Chung Huynh</title>
+<meta name="description" content="Daily prices of gold, silver, copper, nickel, uranium and four minor metals, each next to the shares of its miners and the S&amp;P 500.">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+__CSS__
+</style>
+</head>
+<body>
+<div id="dash-root">
+__PAGE__
+</div>
+<footer class="cw-foot"><span>© __YEAR__ Chung Huynh · <a href="https://github.com/Chungwin">GitHub</a></span><span>Educational research, not personal financial advice. Prices as of the dates shown; sources are listed under “Sources and reliability”.</span></footer>
+<script>__JS__</script>
+</body>
+</html>
+"""
+
+VIEWPORTS = {'d': (1000, 900, 320), 'm': (390, 844, 170)}   # width, height, most points drawn per line
+
+
+def adapted_page(store):
     t = open(PAGE, encoding='utf-8').read()
     for old, new in TEXT:
         if old in t:
@@ -333,17 +460,105 @@ def build():
         for field, swap in META.items():
             if m.get(field) in swap:
                 m[field] = swap[m[field]]
-    json.dump(store, open(STORE, 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
-    html = (WRAP.replace('__PAGE__', t.strip()).replace('__VERSION__', re.sub(r'\D', '', store.get('updated', '0')))
+    return t.strip()
+
+
+def build():
+    import functools, http.server, shutil, tempfile, threading
+    from playwright.sync_api import sync_playwright
+    store = json.load(open(STORE, encoding='utf-8'))
+    t = adapted_page(store)
+    assert t.count('/ 700)') == 3, 'the point-thinning rule of the dashboard script changed; check VIEWPORTS'
+    version = re.sub(r'\D', '', store.get('updated', '0'))
+    css = RENDER_WRAP[RENDER_WRAP.index('/*base*/'):RENDER_WRAP.index('</style>')] + PUBLIC_CSS
+    tmp = tempfile.mkdtemp(prefix='metals-render-')
+    try:
+        os.makedirs(os.path.join(tmp, 'metals', 'data'))
+        shutil.copytree(os.path.join(ROOT, 'assets'), os.path.join(tmp, 'assets'))
+        json.dump(store, open(os.path.join(tmp, 'metals', 'data', 'prices.json'), 'w', encoding='utf-8'), separators=(',', ':'))
+        class Quiet(http.server.SimpleHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+        handler = functools.partial(Quiet, directory=tmp)
+        srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        shell, sizes = None, {}
+        with sync_playwright() as pw:
+            b = pw.chromium.launch()
+            for name, (w, h, pts) in VIEWPORTS.items():
+                html = (RENDER_WRAP.replace('__PAGE__', t.replace('/ 700)', '/ %d)' % pts)).replace('__VERSION__', version)
+                        .replace('__YEAR__', '').replace('<style id="desk-tabs-css">@import', '<style id="desk-tabs-css">/*@import'))
+                html, _ = publish_html(html, {'tab': 'Metal prices'})
+                open(os.path.join(tmp, 'metals', 'index.html'), 'w', encoding='utf-8').write(html)
+                pg = b.new_page(viewport={'width': w, 'height': h})
+                errs = []
+                pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
+                pg.on('console', lambda m: m.type == 'error' and errs.append(m.text[:300]))
+                pg.goto('http://127.0.0.1:%d/metals/' % srv.server_address[1])
+                pg.wait_for_function("() => !document.getElementById('cw-loading') && document.querySelectorAll('svg').length > 5", timeout=30000)
+                pg.wait_for_timeout(400)
+                out = pg.evaluate(CAPTURE_JS)
+                pg.close()
+                assert not errs, 'the page reported errors while drawing: %s' % errs[:3]
+                assert not out['fails'], 'a chart failed to load'
+                empty = [g + ' ' + k for g, v in out['groups'].items() for k, st in v['states'].items()
+                         if not any('<svg' in x[0] for x in st.values()) and not any('sp-empty' in x[0] for x in st.values())]
+                # a period a series does not reach back to has no drawing; that is the desk page's own behaviour
+                views = json.dumps(out['groups'], separators=(',', ':'), ensure_ascii=False)
+                write('metals/views-%s.json' % name, views)
+                sizes[name] = (len(views), sum(len(v['states']) for v in out['groups'].values()), len(empty))
+                if name == 'd':
+                    shell = out['shell']
+            b.close()
+        srv.shutdown()
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    html = (PUBLIC_WRAP.replace('__CSS__', css).replace('__PAGE__', shell).replace('__JS__', SWITCH_JS.replace('__VERSION__', version))
             .replace('__YEAR__', str(datetime.date.today().year)))
     html, unknown = publish_html(html, {'tab': 'Metal prices'})
     if unknown:
         print('Links to desk pages that are not public: %s' % ', '.join(unknown))
+    assert 'prices.json' not in html and 'dash.calc(' not in html, 'the public page must not load the price file'
     ch = write('metals/index.html', html)
     latest = {k: v['d'][-1][0] for k, v in store['series'].items() if v['d']}
-    print('metals/index.html %s · %d series, %d prices, latest day %s (oldest latest day: %s %s)' % (
-        'changed' if ch else 'unchanged', len(latest), sum(len(v['d']) for v in store['series'].values()), max(latest.values()),
-        min(latest, key=latest.get), min(latest.values())))
+    print('metals/index.html %s · latest day %s (oldest latest day: %s %s)' % ('changed' if ch else 'unchanged', max(latest.values()), min(latest, key=latest.get), min(latest.values())))
+    for name, (n, states, empty) in sizes.items():
+        print('views-%s.json: %d drawings sets, %.0f KB, %d without a chart' % (name, states, n / 1024, empty))
+
+
+def unpack_store(src):
+    """The saved result of read_asset is a JSON list of text blocks; the store is the block wrapped in <untrusted-document-…>."""
+    raw = open(src, encoding='utf-8').read()
+    try:
+        blocks = json.loads(raw)
+        texts = [b['text'] for b in blocks if isinstance(b, dict) and 'text' in b] if isinstance(blocks, list) else [raw]
+    except Exception:
+        texts = [raw]
+    for t in texts:
+        m = re.search(r'<untrusted-document-[0-9a-f]+>(.*)</untrusted-document-[0-9a-f]+>', t, re.S)
+        body = (m.group(1) if m else t).strip()
+        if body.startswith('{"') and '"series"' in body[:200000]:
+            store = json.loads(body)
+            assert len(store['series']) >= 18 and sum(len(v['d']) for v in store['series'].values()) > 60000, 'the store looks incomplete'
+            os.makedirs(os.path.dirname(STORE), exist_ok=True)
+            json.dump(store, open(STORE, 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
+            print('store unpacked to %s: %d series, %d prices, updated %s' % (STORE, len(store['series']), sum(len(v['d']) for v in store['series'].values()), store.get('updated')))
+            return
+    sys.exit('no price store found in %s' % src)
+
+
+def pointer(asset_id):
+    import hashlib
+    assert re.fullmatch(r'[0-9a-f]{32}', asset_id), 'the asset id is the 32 characters upload_asset returned as opaque_id'
+    old = json.load(open(POINTER, encoding='utf-8')) if os.path.exists(POINTER) else {}
+    store = json.load(open(STORE, encoding='utf-8'))
+    new = {'note': 'Where the private price store of the Metal prices page is kept: an asset of the desk dashboard on claude.ai (not readable without the owner\'s account). Read it with read_asset(slug, asset, max_bytes=4194304).',
+           'slug': 'dd689256-2f48-4076-9098-022dcf904e4c', 'asset': asset_id, 'updated': store.get('updated'),
+           'sha256': hashlib.sha256(open(STORE, 'rb').read()).hexdigest(), 'bytes': os.path.getsize(STORE)}
+    json.dump(new, open(POINTER, 'w', encoding='utf-8'), indent=1)
+    print('tools/metals-store.json now points to %s' % asset_id)
+    if old.get('asset') and old['asset'] != asset_id:
+        print('old store asset, delete it now with delete_asset: %s' % old['asset'])
 
 
 if __name__ == '__main__':
@@ -352,6 +567,10 @@ if __name__ == '__main__':
         page(sys.argv[2])
     elif cmd == 'merge' and len(sys.argv) == 3:
         merge(sys.argv[2])
+    elif cmd == 'store' and len(sys.argv) == 3:
+        unpack_store(sys.argv[2])
+    elif cmd == 'pointer' and len(sys.argv) == 3:
+        pointer(sys.argv[2])
     elif cmd == 'build':
         build()
     else:

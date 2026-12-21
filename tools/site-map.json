@@ -21,6 +21,6 @@
     {"short": "2paYo3uVdRkvo5BfNcmeu4", "slug": "0ebdc549-057f-4742-b2ab-7d16468872af", "path": "companies/hecla-mining", "title": "Hecla Mining · deep dive"}
   ],
   "static": [
-    {"short": "ULkKVYfpRgzvUKrkFvwqNB", "slug": "dd689256-2f48-4076-9098-022dcf904e4c", "path": "metals", "why": "Dashboard-type page: its page and script are copied (tools/metals-page.html), but they run on a small stand-in for Claude's runtime and read the price file kept in this repository (metals/data/prices.json). Built by tools/build_metals.py."}
+    {"short": "ULkKVYfpRgzvUKrkFvwqNB", "slug": "dd689256-2f48-4076-9098-022dcf904e4c", "path": "metals", "why": "Dashboard-type page: its page and script are copied (tools/metals-page.html) and run at sync time in a headless browser; only the drawn charts and the figures are published. The price history stays private (tools/metals-store.json). Built by tools/build_metals.py."}
   ]
 }
