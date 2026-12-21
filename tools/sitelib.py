@@ -5,6 +5,9 @@ What publish_html() changes, and nothing else:
      as listed in tools/site-map.json. A desk page that is not public goes to /not-public/.
   2. Fonts are loaded from this site (/assets/fonts/fonts.css), never from Google.
   3. Links inside the site open in the same tab.
+  4. The browser-tab title becomes "<page name> · Chung Huynh" (21 Dec 2026). The page name is the page's
+     "tab" in tools/site-map.json if it has one, otherwise the desk page's own title. A page with several
+     views in its tab bar (News, Financings, Studies, Entry plans) names the view that is open.
 """
 import json, os, re
 
@@ -23,7 +26,35 @@ def routes():
 _ART = re.compile(r'https://claude\.ai/(?:code/)?artifact/([A-Za-z0-9]{12,}|[0-9a-f]{8}-[0-9a-f-]{27})')
 
 
-def publish_html(s):
+SITE_NAME = 'Chung Huynh'
+_TITLE = re.compile(r'<title>(.*?)</title>', re.S)
+VIEW_TITLE = ('<script id="site-title">(function(){var S=" \\u00b7 %s";function t(){var a=document.querySelector('
+              "'nav.dtabs a.dt[data-view][aria-current=page] .dt-w');if(a)document.title=a.textContent+S;}"
+              "t();window.addEventListener('hashchange',function(){setTimeout(t,0);});"
+              "document.addEventListener('click',function(){setTimeout(t,0);});})();</script>" % SITE_NAME)
+
+
+def retitle(s, page=None):
+    """Browser-tab title for the public page. Safe to run twice."""
+    suffix = ' · ' + SITE_NAME
+    titles = list(_TITLE.finditer(s[:400000]))
+    if not titles:
+        return s
+    name = (page or {}).get('tab')
+    if not name:
+        name = re.sub(r'\s+', ' ', titles[-1].group(1)).strip()
+        if name.endswith(suffix):
+            name = name[:-len(suffix)]
+    new = '<title>' + name + suffix + '</title>'
+    for m in reversed(titles):
+        s = s[:m.start()] + new + s[m.end():]
+    if 'a class="dt" data-view=' in s and 'id="site-title"' not in s:
+        i = s.rfind('</body>')
+        s = s[:i] + VIEW_TITLE + '\n' + s[i:] if i >= 0 else s + VIEW_TITLE
+    return s
+
+
+def publish_html(s, page=None):
     r = routes()
     by_slug = {p['slug']: '/' + p['path'].strip('/') + '/' for p in MAP['pages'] + MAP.get('static', [])}
     unknown = set()
@@ -59,6 +90,7 @@ def publish_html(s):
     if 'id="site-fix"' not in s and 'nav class="dtabs"' in s:
         s = s.replace('</head>', '<style id="site-fix">nav.dtabs .dt-x{display:none}</style>\n</head>', 1)
     assert 'fonts.googleapis.com' not in s and 'fonts.gstatic.com' not in s, 'a Google Fonts reference is left'
+    s = retitle(s, page)
     return s, sorted(unknown)
 
 

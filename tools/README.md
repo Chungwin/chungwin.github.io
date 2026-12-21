@@ -9,7 +9,7 @@ Nothing here changes a private desk page.
 | File | What it does |
 |---|---|
 | `site-map.json` | Which desk page is published at which address. |
-| `ingest.py` | Copies downloaded desk pages into the site: links between desk pages become site addresses, fonts are loaded from this site (never from Google), pages that are not public point to `/not-public/`. |
+| `ingest.py` | Copies downloaded desk pages into the site: links between desk pages become site addresses, fonts are loaded from this site (never from Google), pages that are not public point to `/not-public/`, the browser-tab title becomes "<page name> · Chung Huynh" (page name = `tab` in `site-map.json`, else the desk page's own title). |
 | `prices.json`, `prices.py` | Daily closes for the landing page chart: S&P 500, gold, silver, copper. `prices.py` adds one day. |
 | `home-data.json` | The few hand-kept parts of the landing page: the two advice lines per temperature level, and hand-picked headlines. |
 | `home.tpl.html`, `metals.tpl.html` | Page templates. Design changes to the landing page are made in `home.tpl.html`, never in `index.html` (it is rebuilt). |

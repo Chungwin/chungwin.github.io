@@ -1,10 +1,10 @@
 {
-  "note": "Which private desk page (claude.ai artifact) is published at which address on chungwin.com. short = the id in the page's claude.ai link; slug = the artifact's id for the tools; data = extra files the page loads.",
+  "note": "Which private desk page (claude.ai artifact) is published at which address on chungwin.com. short = the id in the page's claude.ai link; slug = the artifact's id for the tools; data = extra files the page loads; tab = the page name in the browser tab on chungwin.com (if absent, the desk page's own title), always followed by \" · Chung Huynh\".",
   "home_short": "RHNmiVepmDex7AjKUYf35G",
   "pages": [
-    {"short": "2QeyVHDyYpQ9zhYUhYC2vT", "slug": "0b66a5cb-3689-45d8-b4b0-6b07b3d93728", "path": "temperature", "title": "Market Temperature"},
+    {"short": "2QeyVHDyYpQ9zhYUhYC2vT", "slug": "0b66a5cb-3689-45d8-b4b0-6b07b3d93728", "path": "temperature", "title": "Market Temperature", "tab": "Market temperature"},
     {"short": "TjubEazZSXH1gaQS9uMjDG", "slug": "d88b40de-2c31-41f9-a370-02edcac96ecf", "path": "gold-calendar", "title": "Gold calendar 2027", "data": ["data/events.json"]},
-    {"short": "4XVnN6WJ3LSDZVhXjqeU1u", "slug": "1c8d7779-9f5a-435d-883d-d6d6d0248d88", "path": "news", "title": "Desk v2 · Newsflow", "data": ["data/deals.json", "data/entry-plans.json", "data/meta.json", "data/studies.json", "data/news/<every month from 2026-01 to the current month>.json"]},
+    {"short": "4XVnN6WJ3LSDZVhXjqeU1u", "slug": "1c8d7779-9f5a-435d-883d-d6d6d0248d88", "path": "news", "title": "Desk v2 · Newsflow", "tab": "News", "data": ["data/deals.json", "data/entry-plans.json", "data/meta.json", "data/studies.json", "data/news/<every month from 2026-01 to the current month>.json"]},
     {"short": "7VwadPmk9BThVmbh9UqRXU", "slug": "34a14b23-42cb-4e23-8c62-69a9a951ca77", "path": "experts", "title": "Experts"},
     {"short": "7DL2Rm4FUVqL6ByxeY6KVX", "slug": "324f7b45-5df3-4af9-9784-966432d90696", "path": "experts/ai-trade", "title": "The AI trade: thesis and positions"},
     {"short": "KsiAiqZS27ch8M8qwRcn3j", "slug": "98d90e08-b53a-4d12-a570-17a794d6242a", "path": "experts/howard-marks", "title": "Howard Marks for investors"},

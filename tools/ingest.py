@@ -90,7 +90,7 @@ def main():
         dest = os.path.join(p['path'], rel)
         text = open(f, encoding='utf-8').read()
         if rel.endswith('.html'):
-            text, unk = publish_html(text)
+            text, unk = publish_html(text, p)
             if unk:
                 unknown_links[p['path']] = unk
         else:
