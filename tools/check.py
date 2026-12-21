@@ -25,6 +25,17 @@ for p in MAP['pages']:
 for f in glob.glob('**/*.json', recursive=True):
     try: json.load(open(f, encoding='utf-8'))
     except Exception as e: bad.append('%s is not valid JSON (%s)' % (f, e))
+try:
+    mp = json.load(open('metals/data/prices.json', encoding='utf-8'))
+    m = open('metals/index.html', encoding='utf-8').read()
+    need = ['gold', 'silver', 'copper', 'nickel', 'uranium', 'sp500', 'gdx', 'gdxj', 'sil', 'silj', 'copx', 'copj', 'nikl', 'ura', 'molybdenum', 'manganese', 'rare_earths', 'antimony']
+    miss = [k for k in need if not mp['series'].get(k, {}).get('d')]
+    if miss: bad.append('metals/data/prices.json: no prices for ' + ', '.join(miss))
+    if 'window.dash' not in m or 'dash.calc(' not in m: bad.append('metals/index.html is not the full price page (run tools/build_metals.py build)')
+    if 'Your exposure' in m: bad.append('metals/index.html: owner-only wording is left')
+    if not os.path.isfile('assets/js/d3-7.9.0.min.js'): bad.append('assets/js/d3-7.9.0.min.js is missing')
+except Exception as e:
+    bad.append('metals page or its price file could not be checked (%s)' % e)
 s = open('index.html', encoding='utf-8').read()
 if '<!--@' in s: bad.append('index.html: an unfilled part is left')
 print('%d pages checked' % len(pages))

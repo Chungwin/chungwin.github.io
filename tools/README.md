@@ -12,8 +12,9 @@ Nothing here changes a private desk page.
 | `ingest.py` | Copies downloaded desk pages into the site: links between desk pages become site addresses, fonts are loaded from this site (never from Google), pages that are not public point to `/not-public/`, the browser-tab title becomes "<page name> · Chung Huynh" (page name = `tab` in `site-map.json`, else the desk page's own title). |
 | `prices.json`, `prices.py` | Daily closes for the landing page chart: S&P 500, gold, silver, copper. `prices.py` adds one day. |
 | `home-data.json` | The few hand-kept parts of the landing page: the two advice lines per temperature level, and hand-picked headlines. |
-| `home.tpl.html`, `metals.tpl.html` | Page templates. Design changes to the landing page are made in `home.tpl.html`, never in `index.html` (it is rebuilt). |
-| `build_home.py` | Builds `index.html` and `metals/index.html` from the copied desk pages and the files above. |
+| `home.tpl.html` | Landing page template. Design changes to the landing page are made here, never in `index.html` (it is rebuilt). |
+| `build_home.py` | Builds `index.html` from the copied desk pages and the files above. |
+| `build_metals.py`, `metals-page.html`, `../metals/data/prices.json` | The full Metal prices page (`/metals/`): the desk dashboard's own page and script (`metals-page.html`), run on a small stand-in for Claude's runtime, fed by the price file in this repository. See "Metal prices page" below. |
 | `check.py` | Checks before a push (no private links, no Google fonts, every link exists, disclaimer on every page). |
 
 ## One sync run, step by step
@@ -39,7 +40,7 @@ Nothing here changes a private desk page.
    and the miners line for the new level from the Market temperature page. Optional: add up to three `news_manual` lines for
    a takeover or a resource update of the past 7 days that the desk's news page shows (company, one plain line with the key
    number, link to the original release). Studies and financings of US$25M or more appear by themselves.
-5. **Build and check.** `python3 tools/build_home.py` then `python3 tools/check.py`. Do not push if the check fails.
+5. **Build and check.** `python3 tools/build_home.py`, `python3 tools/build_metals.py build`, then `python3 tools/check.py`. Do not push if the check fails.
 6. **Publish.** `git add -A && git commit -m "Site sync <date>: <what changed>" && git push`. After a few minutes open
    https://chungwin.com/ and one changed page and confirm they show the new state.
 
@@ -63,9 +64,53 @@ change once a day (FRED publishes the ICE BofA index a day late). The crash sign
 "Latest from the desk" shows ten lines: the lines picked by rule or by hand first, then recent releases from the news
 feed whose headline is about a study, a resource, a deal, a financing or drill results. A phone shows six.
 
+## Metal prices page (`/metals/`, full version since 21 Dec 2026)
+
+The public page shows every chart of the desk's price dashboard (artifact slug in `site-map.json` → `static`). The dashboard
+cannot be copied like the other pages: it reads its prices through Claude's runtime, and its stored history file (6.3 MB) cannot
+be read by a tool. So the site keeps its own price file, `metals/data/prices.json`, and each full sync adds the new days to it.
+
+Do this in every full sync, after step 3. Put the files into one new folder (for example `/tmp/metals-in/`), named as below.
+A source that fails is simply left out: its series keeps its last day, and the page shows the date of every price.
+
+1. **Page.** `db_get(slug, path="files/index.html", as_file=true)`, then `python3 tools/build_metals.py page <saved file>`.
+2. **Gold, silver, S&P 500, USD/CNY** (FMP `chart`, from 40 days back to today, save each result to a file):
+   `historical-price-eod-full` for `GCUSD` → `gold_fmp.json` and `SIUSD` → `silver_fmp.json` (the volume is needed);
+   `historical-price-eod-light` for `^GSPC` → `sp500_fmp.json` and `USDCNY` → `usdcny_fmp.json`.
+3. **Miner ETFs and the real yield** (Fiscal.ai `execute_code`, one call, result saved to a file → `etf.json`): for each of
+   GDX, GDXJ, SIL, SILJ, COPX, URA, COPJ, NIKL call `fund_prices({ticker, startDate: <30 days back>})` and
+   `fund_distributions({ticker})`; log one JSON object `{"GDX": {"prices": [[date, closePrice, volume], ...],
+   "dist": [{"amount", "ex": exDate}, ... of the past 13 months]}, ..., "tips": {"rows": [[date, value], ...], "citation",
+   "retrieved"}}`. The `tips` rows are `macro_series_observations({areaCode: "US", seriesId: "treasury_real_yield_10_year",
+   startDate: <30 days back>})`.
+4. **Copper, nickel, uranium and the four minor metals** come from the desk's own small price file: `db_get(slug,
+   path="datasets/spot_file")` gives its `source.url` (`/_blob/<id>`), `read_asset(slug, id)` gives the rows. Write only the
+   rows that are newer than the store's latest day of that series (`merge` prints "latest day per series") to `spot.json`,
+   exactly as they are: `[{"metal", "date", "price", "source"}, ...]`. Copy digits, never round or retype from memory, and
+   compare the count that `merge` reports with the rows you wrote. If the desk file has no new copper or nickel row, read the
+   Westmetall tables (`...field=LME_Cu_cash`, `...field=LME_Ni_cash`) and write those rows with the source
+   `LME cash settlement (Westmetall)`.
+   Once a month, when Cameco has published a new month-end (https://www.cameco.com/invest/markets/uranium-price), add it through
+   `extra.json`: `{"metal": "uranium", "date": "<last day of the month>", "price": <spot>, "source": "Month-end spot, Cameco
+   (UxC/TradeTech avg)"}`. The uranium chart compares month-ends and ends at the latest one.
+   `read_asset` of the data set `meta` (same way) → `meta.json` when it changed (long-term uranium price, source-page changes).
+5. `python3 tools/build_metals.py merge <folder>` and read its output: it lists every series it changed, every gold or silver
+   day it left out as not final, and every distribution it applied. Then build and check as in step 5 above.
+
+The rules for what counts as a close are in the header of `build_metals.py`. Two to know:
+- **Gold and silver** appear only once FMP shows a traded close (1,000 contracts or more). FMP sometimes shows a bar with
+  little or no volume for a day or two; that bar is not stored.
+- **COPJ, NIKL and URA** are stored with distributions reinvested. When `merge` reports "history rescaled", update the
+  sentence about distributions in `PUBLIC_NOTE` (in `build_metals.py`) so the page names the new distribution.
+
+What the public copy changes against the desk page (list `TEXT` in `build_metals.py`): sentences about live loading and the
+owner's FMP allowance, and "Your exposure" becomes "Related companies the desk follows". If `build` prints "wording changed,
+not adapted", read the new desk sentence and adapt the list. Known gap: molybdenum, manganese ore, neodymium and antimony have
+no points from 25 Nov to 17 Dec 2026 (their source shows only the current price); the page says so.
+
 ## Known limits
 
-- **Metal prices** (`/metals/`) is a short plain page built here. The desk's full price dashboard needs Claude's own
-  runtime and cannot be copied as a plain page.
-- Chart lines before 17 Dec 2026 were read back from the earlier drawing (about 0.1 percentage point precise).
+- The landing page chart still uses its own small file (`prices.json`) and needs all four closes of a day; the Metal prices
+  page shows each series up to its own latest day, so the two can differ by a day.
+- Landing page chart lines before 17 Dec 2026 were read back from the earlier drawing (about 0.1 percentage point precise).
   Figures shown as numbers are exact closes. From 1 Jan 2027 the chart is built from exact closes only.

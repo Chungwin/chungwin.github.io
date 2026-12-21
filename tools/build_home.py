@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the landing page (index.html) and the plain Metal prices page (metals/index.html).
+"""Build the landing page (index.html). The Metal prices page (metals/index.html) is built by tools/build_metals.py.
 
 Usage:  python3 tools/build_home.py            (writes both pages, prints what it used)
 
@@ -446,11 +446,8 @@ def main():
     page = re.sub(r'<!--@(\w+)-->', lambda m: parts[m.group(1)], tpl)
     assert page.count('<div') == page.count('</div>'), 'unbalanced <div> in the built page'
     ch = write('index.html', page)
-    mt = R('tools/metals.tpl.html')
-    mpage = re.sub(r'<!--@(\w+)-->', lambda m: parts[m.group(1)], mt)
-    ch2 = write('metals/index.html', mpage)
     print('\n'.join(log))
-    print('index.html %s · metals/index.html %s' % ('changed' if ch else 'unchanged', 'changed' if ch2 else 'unchanged'))
+    print('index.html %s (metals/index.html is built by tools/build_metals.py)' % ('changed' if ch else 'unchanged'))
 
 
 if __name__ == '__main__':
